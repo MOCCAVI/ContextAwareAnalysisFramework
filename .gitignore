@@ -12,3 +12,12 @@ bundles/org.dataflowanalysis.contextawareframework.metamodel*/plugin.properties
 bundles/org.dataflowanalysis.contextawareframework.metamodel*/build.properties
 bundles/org.dataflowanalysis.contextawareframework.metamodel*/META-INF/
 bundles/org.dataflowanalysis.contextawareframework.metamodel*/icons/
+
+# IDE & OS specific files
+.target/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.DS_Store

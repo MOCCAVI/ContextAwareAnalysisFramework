@@ -16,5 +16,6 @@
 		<module>org.dataflowanalysis.contextawareframework.metamodel.edit</module>
 		<module>org.dataflowanalysis.contextawareframework.metamodel.editor</module>
 		<module>org.dataflowanalysis.contextawareframework.analysis</module>
+		<module>org.dataflowanalysis.contextawareframework.transformation</module>
 	</modules>
 </project>

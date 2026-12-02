@@ -389,8 +389,8 @@
 	</profile>
  </profiles>
 
- <modules>
-		<module>bundles</module>
-    <module>tests</module>
- </modules>
+     <modules>
+            <module>bundles</module>
+            <module>tests</module>
+     </modules>
 </project>
