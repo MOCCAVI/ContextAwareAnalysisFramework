@@ -10,23 +10,23 @@ import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import java.util.*;
 
 public class DFDAddContext {
-    private final ContextFactory factory = ContextFactory.eINSTANCE;
+    private final ContextFactory contextFactory = ContextFactory.eINSTANCE;
 
     public Context convert(DataFlowDiagram dfd, DataDictionary dataDictionary, Set<String> contextLabelTypes, boolean removeFromNodes) {
-        Context context = factory.createContext();
+        Context context = contextFactory.createContext();
 
         for (LabelType labelType : dataDictionary.getLabelTypes()) {
             if (!contextLabelTypes.contains(labelType.getEntityName())) {
                 continue;
             }
 
-            ContextType contextType = factory.createContextType();
+            ContextType contextType = contextFactory.createContextType();
             contextType.setName(labelType.getEntityName());
             context.getContextTypes().add(contextType);
 
             Map<Label, ContextValue> valueByLabel = new LinkedHashMap<>();
             for (Label label : labelType.getLabel()) {
-                ContextValue value = factory.createContextValue();
+                ContextValue value = contextFactory.createContextValue();
                 value.setName(label.getEntityName());
                 contextType.getContextValue().add(value);
                 valueByLabel.put(label, value);
@@ -43,7 +43,7 @@ public class DFDAddContext {
                     continue;
                 }
 
-                DFDNodeContextApplication application = factory.createDFDNodeContextApplication();
+                DFDNodeContextApplication application = contextFactory.createDFDNodeContextApplication();
                 application.setContextType(contextType);
                 application.setNode(node);
                 context.getContextDefinitions().add(application);
@@ -51,12 +51,12 @@ public class DFDAddContext {
                 for (Label label : matching) {
                     ContextValue value = valueByLabel.get(label);
                     ContextBinding binding = bindingByValue.computeIfAbsent(value, v -> {
-                        ContextBinding b = factory.createContextBinding();
+                        ContextBinding b = contextFactory.createContextBinding();
                         b.setContextValue(v);
                         context.getContextBindings().add(b);
                         return b;
                     });
-                    NodeNameContextBindingPredicate predicate = factory.createNodeNameContextBindingPredicate();
+                    NodeNameContextBindingPredicate predicate = contextFactory.createNodeNameContextBindingPredicate();
                     predicate.setName(node.getEntityName());
                     binding.getContextBindingPredicates().add(predicate);
                 }
