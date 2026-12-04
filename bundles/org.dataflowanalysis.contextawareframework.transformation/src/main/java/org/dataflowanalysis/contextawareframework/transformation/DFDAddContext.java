@@ -2,70 +2,111 @@ package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.*;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
-import org.dataflowanalysis.dfd.datadictionary.Label;
-import org.dataflowanalysis.dfd.datadictionary.LabelType;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 
-import java.util.*;
+import java.util.List;
 
 public class DFDAddContext {
     private final ContextFactory contextFactory = ContextFactory.eINSTANCE;
 
-    public Context convert(DataFlowDiagram dfd, DataDictionary dataDictionary, Set<String> contextLabelTypes, boolean removeFromNodes) {
+    public Context convert(DataFlowDiagram dfd, DataDictionary dataDictionary, List<NodeContextAssignment> assignments) {
         Context context = contextFactory.createContext();
+        for (NodeContextAssignment assignment : assignments) {
+            Node node = assignment.node();
 
-        for (LabelType labelType : dataDictionary.getLabelTypes()) {
-            if (!contextLabelTypes.contains(labelType.getEntityName())) {
-                continue;
+            ContextType contextType = getOrCreateContextType(context, assignment.contextType());
+            ContextValue contextValue = getOrCreateContextValue(contextType, assignment.contextValue());
+
+            // Node mit Kontexttyp speichern (Application)
+            addApplicationIfMissing(context, node, contextType);
+
+            // Value mit Anwendung speichern
+            ContextBinding binding = getOrCreateBinding(context, contextValue);
+
+            // Anwendung als Node
+            addPredicateIfMissing(binding, node);
+        }
+
+        return context;
+    }
+
+    private ContextType getOrCreateContextType(Context context, String typeName) {
+        // Typ erstellen, aber nur wenn es im Kontext noch nicht existiert
+        ContextType contextType = null;
+        for (ContextType existingType : context.getContextTypes()) {
+            if (existingType.getName().equals(typeName)) {
+                contextType = existingType;
+                break;
             }
-
-            ContextType contextType = contextFactory.createContextType();
-            contextType.setName(labelType.getEntityName());
+        }
+        if (contextType == null) {
+            contextType = contextFactory.createContextType();
+            contextType.setName(typeName);
             context.getContextTypes().add(contextType);
+        }
+        return contextType;
+    }
 
-            Map<Label, ContextValue> valueByLabel = new LinkedHashMap<>();
-            for (Label label : labelType.getLabel()) {
-                ContextValue value = contextFactory.createContextValue();
-                value.setName(label.getEntityName());
-                contextType.getContextValue().add(value);
-                valueByLabel.put(label, value);
+    private ContextValue getOrCreateContextValue(ContextType contextType, String valueName) {
+        // Value erstellen, aber nur wenn es im Kontexttyp noch nicht existiert
+        ContextValue contextValue = null;
+        for (ContextValue existingValue : contextType.getContextValue()) {
+            if (existingValue.getName().equals(valueName)) {
+                contextValue = existingValue;
+                break;
             }
+        }
+        if (contextValue == null) {
+            contextValue = contextFactory.createContextValue();
+            contextValue.setName(valueName);
+            contextType.getContextValue().add(contextValue);
+        }
 
-            Map<ContextValue, ContextBinding> bindingByValue = new LinkedHashMap<>();
+        return contextValue;
+    }
 
-            for (Node node : dfd.getNodes()) {
-                List<Label> matching = new ArrayList<>(node.getProperties()
-                        .stream()
-                        .filter(valueByLabel::containsKey)
-                        .toList());
-                if (matching.isEmpty()) {
-                    continue;
-                }
-
-                DFDNodeContextApplication application = contextFactory.createDFDNodeContextApplication();
-                application.setContextType(contextType);
-                application.setNode(node);
-                context.getContextDefinitions().add(application);
-
-                for (Label label : matching) {
-                    ContextValue value = valueByLabel.get(label);
-                    ContextBinding binding = bindingByValue.computeIfAbsent(value, v -> {
-                        ContextBinding b = contextFactory.createContextBinding();
-                        b.setContextValue(v);
-                        context.getContextBindings().add(b);
-                        return b;
-                    });
-                    NodeNameContextBindingPredicate predicate = contextFactory.createNodeNameContextBindingPredicate();
-                    predicate.setName(node.getEntityName());
-                    binding.getContextBindingPredicates().add(predicate);
-                }
-
-                if (removeFromNodes) {
-                    node.getProperties().removeAll(matching);
+    private void addApplicationIfMissing(Context context, Node node, ContextType contextType) {
+        // ContextApplication nur erstellen, wenn es nicht schon in Context vorhanden ist
+        for (ContextApplication existingApplication : context.getContextDefinitions()) {
+            if (existingApplication instanceof DFDNodeContextApplication nodeApplication) {
+                if (nodeApplication.getNode() == node && nodeApplication.getContextType() == contextType) {
+                    return;
                 }
             }
         }
-        return context;
+
+        // Neue ContextApplication erstellen, wenn fehlt
+        DFDNodeContextApplication application = contextFactory.createDFDNodeContextApplication();
+        application.setNode(node);
+        application.setContextType(contextType);
+        context.getContextDefinitions().add(application);
+    }
+
+    private void addPredicateIfMissing(ContextBinding binding, Node node) {
+        // Prädikat nur erstellen, wenn der Knoten im Binding noch nicht vorkommt
+        for (ContextBindingPredicate p : binding.getContextBindingPredicates()) {
+            if (p instanceof NodeNameContextBindingPredicate n
+                    && n.getName().equals(node.getEntityName())) {
+                return;
+            }
+        }
+        NodeNameContextBindingPredicate predicate = contextFactory.createNodeNameContextBindingPredicate();
+        predicate.setName(node.getEntityName());
+        binding.getContextBindingPredicates().add(predicate);
+    }
+
+    private ContextBinding getOrCreateBinding(Context context, ContextValue contextValue) {
+        // Contextbinding nur erstellen, wenn der nicht schon existiert
+        ContextBinding binding = contextValue.getContextBinding();
+
+        // Wenn kein ContextBinding vorhanden, Neues erstellen
+        if (binding == null) {
+            binding = contextFactory.createContextBinding();
+            binding.setContextValue(contextValue);
+            context.getContextBindings().add(binding);
+        }
+
+        return binding;
     }
 }
