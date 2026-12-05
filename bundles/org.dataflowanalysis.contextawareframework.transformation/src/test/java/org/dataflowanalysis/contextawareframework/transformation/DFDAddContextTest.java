@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -54,7 +53,7 @@ public class DFDAddContextTest {
         List<NodeContextAssignment> nodeContextAssignments = Collections.emptyList();
 
         // Transformation aufrufen
-        Context result = transformation.convert(dfd, dd, nodeContextAssignments);
+        Context result = transformation.convert(dfd, dd);
 
         // Überprüfen, ob das Ergebnis den Erwartungen entspricht
         assertNotNull(result, "Context should not be null");
@@ -67,7 +66,7 @@ public class DFDAddContextTest {
         List<NodeContextAssignment> nodeContextAssignments = Collections.emptyList();
 
         // Transformation aufrufen
-        Context result = transformation.convert(this.dfd, this.dd, nodeContextAssignments);
+        Context result = transformation.convert(this.dfd, this.dd);
 
         assertNotNull(result, "Context should not be null");
         assertTrue(result.getContextTypes().isEmpty(), "An empty DFD should not create context types");
@@ -95,7 +94,7 @@ public class DFDAddContextTest {
         List<NodeContextAssignment> assignments = List.of(assignment1, assignment2);
 
         // Transformation aufrufen
-        Context result = transformation.convert(dfd, dd, assignments);
+        Context result = transformation.convert(dfd, dd);
 
         // Prüfen, ob der Kontext erstellt wurde
         assertNotNull(result, "Context should not be null");
