@@ -127,6 +127,10 @@
 				<artifactId>exec-maven-plugin</artifactId>
 				<executions>
 					<execution>
+						<!-- Skipped by Eclipse m2e: exec:java runs Mwe2Launcher inside the IDE JVM, where
+						     ${maven.multiModuleProjectDirectory} is unset; on failure Mwe2Launcher calls
+						     System.exit(1) and kills Eclipse. Plain mvn / IntelliJ ignore this marker. -->
+						<?m2e ignore?>
 						<id>generate-model-code</id>
 						<phase>generate-sources</phase>
 						<goals>
