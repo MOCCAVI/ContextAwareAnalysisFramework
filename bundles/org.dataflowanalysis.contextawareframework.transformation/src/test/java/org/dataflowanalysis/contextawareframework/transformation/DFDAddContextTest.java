@@ -1,10 +1,14 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
+import org.dataflowanalysis.analysis.dfd.DFDDataFlowAnalysisBuilder;
+import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
+import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
 import org.dataflowanalysis.contextawareframework.analysis.resource.ContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.analysis.testmodels.Activator;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
+import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
@@ -14,11 +18,15 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DFDAddContextTest {
 
     private DFDAddContext transformation;
+    private static final String PROJECT = "org.dataflowanalysis.contextawareframework.analysis.testmodels";
+
 
     @BeforeEach
     public void setUp() {
@@ -50,6 +58,7 @@ public class DFDAddContextTest {
 
         analysis.initializeAnalysis();
 
+        // get the DataFlowDiagram and DataDictionary
         ContextAwareResourceProvider provider = analysis.getResourceProvider();
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
@@ -58,11 +67,49 @@ public class DFDAddContextTest {
 
         assertNotNull(result, "Context should not be null");
         assertEquals(1, result.getContextTypes().size());
-        ContextType location1 = result.getContextTypes().getFirst();
-        assertEquals("Location", location1.getName());
+        ContextType location = result.getContextTypes().getFirst();
+        assertEquals("Location", location.getName());
         assertEquals(1, result.getContextDefinitions().size());
         assertEquals("EU", result.getContextBindings().getFirst().getContextValue().getName());
-        assertEquals("User", ((NodeNameContextBindingPredicate) location1.getContextValue().getFirst()
+        assertEquals("User", ((NodeNameContextBindingPredicate) location.getContextValue().getFirst()
                 .getContextBinding().getContextBindingPredicates().getFirst()).getName());
+    }
+
+    @Test
+    public void testConvertWithOnlineShopDataWithoutContext() {
+        // create own provider
+        var provider = new DFDURIResourceProvider(
+                ResourceUtils.createRelativePluginURI("models/OnlineShopOriginal/default.dataflowdiagram", PROJECT),
+                ResourceUtils.createRelativePluginURI("models/OnlineShopOriginal/default.datadictionary", PROJECT));
+
+        // get OnlineShop model data using custom provider
+        var analysis = new DFDDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(PROJECT)
+                .usePluginActivator(Activator.class)
+                .useCustomResourceProvider(provider)
+                .build();
+
+        analysis.initializeAnalysis();
+
+        // get the DataFlowDiagram and the DataDictionary
+        DataFlowDiagram dfd = provider.getDataFlowDiagram();
+        DataDictionary dd = provider.getDataDictionary();
+
+        Context result = transformation.convert(dfd, dd);
+
+        assertNotNull(result, "Context should not be null");
+        assertEquals(1, result.getContextTypes().size());
+        ContextType location = result.getContextTypes().getFirst();
+        assertEquals("Location", location.getName());
+        assertEquals(List.of("EU", "nonEU"),
+                location.getContextValue().stream().map(ContextValue::getName).toList());
+        assertEquals(2, result.getContextDefinitions().size());
+        assertEquals("User", nodeNameOf(location.getContextValue().get(0)));
+        assertEquals("Database", nodeNameOf(location.getContextValue().get(1)));
+    }
+
+    private static String nodeNameOf(ContextValue value) {
+        return ((NodeNameContextBindingPredicate) value.getContextBinding()
+                .getContextBindingPredicates().getFirst()).getName();
     }
 }
