@@ -2,7 +2,6 @@ package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.Label;
-import org.dataflowanalysis.dfd.datadictionary.LabelType;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 
@@ -10,19 +9,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DFDFindContextLabels {
-    public List<NodeContextApplication> identifyContextLabelApplications(DataFlowDiagram dfd, DataDictionary dataDictionary) {
+    /**
+     * Identify the labels which are context-dependent and their application to DFD components.
+     *
+     * @param dfd
+     * @param dataDictionary
+     * @return
+     */
+    public List<NodeContextApplication> findContextLabelApplications(DataFlowDiagram dfd, DataDictionary dataDictionary) {
         // some magic to identify the labels
         List<NodeContextApplication> applications = new ArrayList<>();
 
-        // temporarily put ALL labels in the list
+        // temporarily put ALL node labels in the list
         List<Node> dfdNodes = dfd.getNodes();
         for (Node node : dfdNodes) {
             for (Label label : node.getProperties()) {
-                LabelType type = (LabelType) label.eContainer();
-                NodeContextApplication application = new NodeContextApplication(node, type.getEntityName(), label.getEntityName());
+                NodeContextApplication application = new NodeContextApplication(node, label);
                 applications.add(application);
             }
         }
+
         return applications;
     }
 }

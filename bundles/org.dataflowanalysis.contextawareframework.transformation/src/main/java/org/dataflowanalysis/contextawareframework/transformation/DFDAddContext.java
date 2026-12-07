@@ -10,19 +10,43 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.xmi.XMLResource;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * This class provides functionality to add context to a DFD.
+ */
 public class DFDAddContext {
     private final ContextFactory contextFactory = ContextFactory.eINSTANCE;
 
-    public Context addContext(DataFlowDiagram dfd, DataDictionary dd, List<NodeContextApplication> assignments) {
-        Context context = contextFactory.createContext();
-        for (NodeContextApplication assignment : assignments) {
-            Node node = assignment.node();
+    /**
+     * Creates a new context data flow diagram, where a list of contexts is stored.
+     *
+     * @param dfd
+     * @param dd
+     * @param applications
+     * @return
+     */
+    public ContextDataFlowDiagram createContextDataFlowDiagram(DataFlowDiagram dfd, DataDictionary dd, List<NodeContextApplication> applications) {
+        Context context = createContext(applications);
+        removeContextLabels(applications);
+        return new ContextDataFlowDiagram(dfd, dd, List.of(context));
+    }
 
-            ContextType contextType = getOrCreateContextType(context, assignment.contextType());
-            ContextValue contextValue = getOrCreateContextValue(contextType, assignment.contextValue());
+    public void removeContextLabels(List<NodeContextApplication> applications) {
+        for (NodeContextApplication application : applications) {
+            application.node().getProperties().remove(application.label());
+        }
+    }
+
+    public Context createContext(List<NodeContextApplication> applications) {
+        Context context = contextFactory.createContext();
+        for (NodeContextApplication application : applications) {
+            Node node = application.node();
+
+            ContextType contextType = getOrCreateContextType(context, application.contextType());
+            ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
 
             // link a node to an active context type
             addApplicationNodeIfMissing(context, node, contextType);
@@ -34,20 +58,6 @@ public class DFDAddContext {
         }
 
         return context;
-    }
-
-    public void save(Context context, DataFlowDiagram dfd, String contextFileName) throws IOException {
-        // the resource the DFD was loaded from
-        Resource dfdResource = dfd.eResource();
-        ResourceSet resourceSet = dfdResource.getResourceSet();
-
-        URI contextUri = dfdResource.getURI()
-                .trimSegments(1)
-                .appendSegment(contextFileName);
-
-        Resource contextResource = resourceSet.createResource(contextUri);
-        contextResource.getContents().add(context);
-        contextResource.save(Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));
     }
 
     private ContextType getOrCreateContextType(Context context, String typeName) {
@@ -121,5 +131,19 @@ public class DFDAddContext {
             context.getContextBindings().add(binding);
         }
         return binding;
+    }
+
+    public void save(Context context, DataFlowDiagram dfd, String contextFileName) throws IOException {
+        // the resource the DFD was loaded from
+        Resource dfdResource = dfd.eResource();
+        ResourceSet resourceSet = dfdResource.getResourceSet();
+
+        URI contextUri = dfdResource.getURI()
+                .trimSegments(1)
+                .appendSegment(contextFileName);
+
+        Resource contextResource = resourceSet.createResource(contextUri);
+        contextResource.getContents().add(context);
+        contextResource.save(Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));
     }
 }
