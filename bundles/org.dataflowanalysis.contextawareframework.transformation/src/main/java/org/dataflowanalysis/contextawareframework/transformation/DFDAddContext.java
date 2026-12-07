@@ -2,8 +2,6 @@ package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.*;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
-import org.dataflowanalysis.dfd.datadictionary.Label;
-import org.dataflowanalysis.dfd.datadictionary.LabelType;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import org.eclipse.emf.common.util.URI;
@@ -12,18 +10,15 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.xmi.XMLResource;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class DFDAddContext {
     private final ContextFactory contextFactory = ContextFactory.eINSTANCE;
 
-    public Context convert(DataFlowDiagram dfd, DataDictionary dd) {
-        List<NodeContextAssignment> assignments = identifyLabels(dfd, dd);
-
+    public Context addContext(DataFlowDiagram dfd, DataDictionary dd, List<NodeContextApplication> assignments) {
         Context context = contextFactory.createContext();
-        for (NodeContextAssignment assignment : assignments) {
+        for (NodeContextApplication assignment : assignments) {
             Node node = assignment.node();
 
             ContextType contextType = getOrCreateContextType(context, assignment.contextType());
@@ -53,23 +48,6 @@ public class DFDAddContext {
         Resource contextResource = resourceSet.createResource(contextUri);
         contextResource.getContents().add(context);
         contextResource.save(Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));
-    }
-
-
-    private List<NodeContextAssignment> identifyLabels(DataFlowDiagram dfd, DataDictionary dataDictionary) {
-        // some magic to identify the labels
-        List<NodeContextAssignment> assignments = new ArrayList<>();
-
-        // temporarily put ALL labels in the list
-        List<Node> dfdNodes = dfd.getNodes();
-        for (Node node : dfdNodes) {
-            for (Label label : node.getProperties()) {
-                LabelType type = (LabelType) label.eContainer();
-                NodeContextAssignment assignment = new NodeContextAssignment(node, type.getEntityName(), label.getEntityName());
-                assignments.add(assignment);
-            }
-        }
-        return assignments;
     }
 
     private ContextType getOrCreateContextType(Context context, String typeName) {

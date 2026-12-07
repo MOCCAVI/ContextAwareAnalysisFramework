@@ -11,6 +11,8 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
+import org.dataflowanalysis.contextawareframework.transformation.DFDFindContextLabels;
+import org.dataflowanalysis.contextawareframework.transformation.NodeContextApplication;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
@@ -26,12 +28,14 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DFDAddContextTest {
 
     private DFDAddContext transformation;
+    private DFDFindContextLabels findContextLabels;
     private static final String PROJECT = "org.dataflowanalysis.contextawareframework.analysis.testmodels";
 
 
     @BeforeEach
     public void setUp() {
         this.transformation = new DFDAddContext();
+        this.findContextLabels = new DFDFindContextLabels();
     }
 
     @Test
@@ -40,7 +44,8 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = dataflowdiagramFactory.eINSTANCE.createDataFlowDiagram();
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
 
-        Context result = transformation.convert(dfd, dd);
+        List<NodeContextApplication>  assignments = findContextLabels.identifyContextLabelApplications(dfd, dd);
+        Context result = transformation.addContext(dfd, dd, assignments);
 
         assertNotNull(result, "Context should not be null");
         assertTrue(result.getContextTypes().isEmpty(), "An empty DFD should not create context types");
@@ -64,7 +69,8 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
 
-        Context result = transformation.convert(dfd, dd);
+        List<NodeContextApplication>  assignments = findContextLabels.identifyContextLabelApplications(dfd, dd);
+        Context result = transformation.addContext(dfd, dd, assignments);
 
         assertNotNull(result, "Context should not be null");
         assertEquals(1, result.getContextTypes().size());
@@ -96,7 +102,8 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
 
-        Context result = transformation.convert(dfd, dd);
+        List<NodeContextApplication>  assignments = findContextLabels.identifyContextLabelApplications(dfd, dd);
+        Context result = transformation.addContext(dfd, dd, assignments);
 
         assertNotNull(result, "Context should not be null");
         assertEquals(1, result.getContextTypes().size());
@@ -134,6 +141,7 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
 
-        Context result = transformation.convert(dfd, dd);
+        List<NodeContextApplication>  assignments = findContextLabels.identifyContextLabelApplications(dfd, dd);
+        Context result = transformation.addContext(dfd, dd, assignments);
     }
 }
