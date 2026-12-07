@@ -1,4 +1,4 @@
-package org.dataflowanalysis.contextawareframework.transformation;
+package org.contextawareframework.analysis.tests;
 
 import org.dataflowanalysis.analysis.dfd.DFDDataFlowAnalysisBuilder;
 import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
@@ -10,6 +10,7 @@ import org.dataflowanalysis.contextawareframework.analysis.testmodels.Activator;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
+import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
@@ -111,5 +112,28 @@ public class DFDAddContextTest {
     private static String nodeNameOf(ContextValue value) {
         return ((NodeNameContextBindingPredicate) value.getContextBinding()
                 .getContextBindingPredicates().getFirst()).getName();
+    }
+
+    @Test
+    public void testConvertHospitalNoViolationWithoutContext() {
+        // create own provider
+        var provider = new DFDURIResourceProvider(
+                ResourceUtils.createRelativePluginURI("models/IF-Hospital-violation/diagram.dataflowdiagram", PROJECT),
+                ResourceUtils.createRelativePluginURI("models/IF-Hospital-violation/diagram.datadictionary", PROJECT));
+
+        // get Hospital model data using custom provider
+        var analysis = new DFDDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(PROJECT)
+                .usePluginActivator(Activator.class)
+                .useCustomResourceProvider(provider)
+                .build();
+
+        analysis.initializeAnalysis();
+
+        // get the DataFlowDiagram and the DataDictionary
+        DataFlowDiagram dfd = provider.getDataFlowDiagram();
+        DataDictionary dd = provider.getDataDictionary();
+
+        Context result = transformation.convert(dfd, dd);
     }
 }
