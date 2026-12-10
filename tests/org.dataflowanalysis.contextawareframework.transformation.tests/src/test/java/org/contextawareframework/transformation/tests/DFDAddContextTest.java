@@ -1,4 +1,4 @@
-package org.contextawareframework.analysis.tests;
+package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.dfd.DFDDataFlowAnalysisBuilder;
 import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
@@ -12,8 +12,8 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
-import org.dataflowanalysis.contextawareframework.transformation.DFDFindContextLabels;
-import org.dataflowanalysis.contextawareframework.transformation.NodeContextApplication;
+import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
+import org.dataflowanalysis.contextawareframework.transformation.NodeContextLabelApplication;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
@@ -29,14 +29,14 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DFDAddContextTest {
 
     private DFDAddContext addContext;
-    private DFDFindContextLabels findContextLabels;
+    private ContextLabelFinder findContextLabels;
     private static final String PROJECT = "org.dataflowanalysis.contextawareframework.analysis.testmodels";
 
 
     @BeforeEach
     public void setUp() {
         this.addContext = new DFDAddContext();
-        this.findContextLabels = new DFDFindContextLabels();
+        this.findContextLabels = new ContextLabelFinder();
     }
 
     @Test
@@ -45,7 +45,7 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = dataflowdiagramFactory.eINSTANCE.createDataFlowDiagram();
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
 
-        List<NodeContextApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -71,7 +71,7 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
 
-        List<NodeContextApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -105,7 +105,7 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
 
-        List<NodeContextApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -145,7 +145,7 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
 
-        List<NodeContextApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
     }
 }

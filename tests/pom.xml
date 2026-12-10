@@ -13,5 +13,6 @@
 	<modules>
 		<module>org.dataflowanalysis.contextawareframework.analysis.testmodels</module>
 		<module>org.dataflowanalysis.contextawareframework.analysis.tests</module>
+		<module>org.dataflowanalysis.contextawareframework.transformation.tests</module>
 	</modules>
 </project>

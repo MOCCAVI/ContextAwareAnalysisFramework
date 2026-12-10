@@ -10,7 +10,6 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.xmi.XMLResource;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -21,28 +20,30 @@ public class DFDAddContext {
     private final ContextFactory contextFactory = ContextFactory.eINSTANCE;
 
     /**
-     * Creates a new context data flow diagram, where a list of contexts is stored.
+     * Creates a context from the given label applications and removes those labels from their nodes.
+     * <p>
+     * Note: the given {@code dfd} is modified in place.
      *
-     * @param dfd
-     * @param dd
-     * @param applications
-     * @return
+     * @param dfd          the data flow diagram; its nodes lose the converted labels
+     * @param dd           the data dictionary; it is left unchanged
+     * @param applications the node labels to turn into context
+     * @return the DFD together with the created context
      */
-    public ContextDataFlowDiagram createContextDataFlowDiagram(DataFlowDiagram dfd, DataDictionary dd, List<NodeContextApplication> applications) {
+    public ContextDataFlowDiagram createContextDataFlowDiagram(DataFlowDiagram dfd, DataDictionary dd, List<NodeContextLabelApplication> applications) {
         Context context = createContext(applications);
         removeContextLabels(applications);
         return new ContextDataFlowDiagram(dfd, dd, List.of(context));
     }
 
-    public void removeContextLabels(List<NodeContextApplication> applications) {
-        for (NodeContextApplication application : applications) {
+    public void removeContextLabels(List<NodeContextLabelApplication> applications) {
+        for (NodeContextLabelApplication application : applications) {
             application.node().getProperties().remove(application.label());
         }
     }
 
-    public Context createContext(List<NodeContextApplication> applications) {
+    public Context createContext(List<NodeContextLabelApplication> applications) {
         Context context = contextFactory.createContext();
-        for (NodeContextApplication application : applications) {
+        for (NodeContextLabelApplication application : applications) {
             Node node = application.node();
 
             ContextType contextType = getOrCreateContextType(context, application.contextType());

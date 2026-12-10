@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ContextDataFlowDiagram {
-    private final List<Context> contexts;
     private final DataFlowDiagram dfd;
     private final DataDictionary dd;
+    private final List<Context> contexts;
 
     public ContextDataFlowDiagram(DataFlowDiagram dfd, DataDictionary dd, List<Context> contexts) {
         this.dfd = dfd;

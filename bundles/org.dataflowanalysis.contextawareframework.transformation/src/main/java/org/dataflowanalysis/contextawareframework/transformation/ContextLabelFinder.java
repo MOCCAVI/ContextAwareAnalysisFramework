@@ -8,7 +8,7 @@ import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DFDFindContextLabels {
+public class ContextLabelFinder {
     /**
      * Identify the labels which are context-dependent and their application to DFD components.
      *
@@ -16,15 +16,15 @@ public class DFDFindContextLabels {
      * @param dataDictionary
      * @return
      */
-    public List<NodeContextApplication> findContextLabelApplications(DataFlowDiagram dfd, DataDictionary dataDictionary) {
+    public List<NodeContextLabelApplication> findContextLabelApplications(DataFlowDiagram dfd, DataDictionary dataDictionary) {
         // some magic to identify the labels
-        List<NodeContextApplication> applications = new ArrayList<>();
+        List<NodeContextLabelApplication> applications = new ArrayList<>();
 
         // temporarily put ALL node labels in the list
         List<Node> dfdNodes = dfd.getNodes();
         for (Node node : dfdNodes) {
             for (Label label : node.getProperties()) {
-                NodeContextApplication application = new NodeContextApplication(node, label);
+                NodeContextLabelApplication application = new NodeContextLabelApplication(node, label);
                 applications.add(application);
             }
         }
