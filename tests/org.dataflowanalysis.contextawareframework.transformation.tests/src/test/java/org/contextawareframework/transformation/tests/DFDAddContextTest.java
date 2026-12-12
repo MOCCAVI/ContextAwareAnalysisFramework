@@ -2,9 +2,12 @@ package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.dfd.DFDDataFlowAnalysisBuilder;
 import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
+import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
+import org.dataflowanalysis.analysis.dsl.constraint.ConstraintDSL;
 import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
+import org.dataflowanalysis.contextawareframework.analysis.core.ContextAwareFlowGraphCollection;
 import org.dataflowanalysis.contextawareframework.analysis.resource.ContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
@@ -105,10 +108,12 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
         DataDictionary dd = provider.getDataDictionary();
 
+        // create contexts in the DFD
         List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
+        // check contexts
         assertNotNull(firstContext, "Context should not be null");
         assertEquals(1, firstContext.getContextTypes().size());
         ContextType location = firstContext.getContextTypes().getFirst();
@@ -118,6 +123,56 @@ public class DFDAddContextTest {
         assertEquals(2, firstContext.getContextDefinitions().size());
         assertEquals("User", nodeNameOf(location.getContextValue().get(0)));
         assertEquals("Database", nodeNameOf(location.getContextValue().get(1)));
+
+        // load the first context which should find a violation with the constraint
+        var contextProvider = new ContextAwareModelResourceProvider(
+                contextDFD.getDfd(), contextDFD.getDd(), firstContext);
+
+        ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(PROJECT)
+                .usePluginActivator(Activator.class)
+                .useCustomResourceProvider(contextProvider)
+                .build();
+
+        contextAnalysis.initializeAnalysis();
+
+        ContextAwareFlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
+        flowGraphs.evaluate();
+
+        AnalysisConstraint constraint = new ConstraintDSL().ofData()
+                .withLabel("Sensitivity", "Personal")
+                .neverFlows()
+                .toVertex()
+                .withCharacteristic("Location", "nonEU")
+                .create();
+
+        var violations = constraint.findViolations(flowGraphs);
+        assertFalse(violations.isEmpty());
+
+        // load the second context which should find no violation with the constraint
+        contextProvider = new ContextAwareModelResourceProvider(
+                contextDFD.getDfd(), contextDFD.getDd(), firstContext);
+
+        contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(PROJECT)
+                .usePluginActivator(Activator.class)
+                .useCustomResourceProvider(contextProvider)
+                .build();
+
+        contextAnalysis.initializeAnalysis();
+
+        flowGraphs = contextAnalysis.findFlowGraphs();
+        flowGraphs.evaluate();
+
+        constraint = new ConstraintDSL().ofData()
+                .withLabel("Sensitivity", "Personal")
+                .neverFlows()
+                .toVertex()
+                .withCharacteristic("Location", "EU")
+                .create();
+
+        violations = constraint.findViolations(flowGraphs);
+        assertTrue(violations.isEmpty());
     }
 
     private static String nodeNameOf(ContextValue value) {
