@@ -6,7 +6,6 @@ import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
 import org.dataflowanalysis.contextawareframework.analysis.resource.ContextAwareResourceProvider;
-import org.dataflowanalysis.contextawareframework.analysis.testmodels.Activator;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
@@ -14,6 +13,7 @@ import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlow
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
 import org.dataflowanalysis.contextawareframework.transformation.NodeContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.testmodels.Activator;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
@@ -30,7 +30,7 @@ public class DFDAddContextTest {
 
     private DFDAddContext addContext;
     private ContextLabelFinder findContextLabels;
-    private static final String PROJECT = "org.dataflowanalysis.contextawareframework.analysis.testmodels";
+    private static final String PROJECT = "org.dataflowanalysis.contextawareframework.transformation.testmodels";
 
 
     @BeforeEach
@@ -58,7 +58,7 @@ public class DFDAddContextTest {
         // get OnlineShop model data
         ContextAwareDataFlowAnalysis analysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
                 .modelProjectName("org.dataflowanalysis.contextawareframework.analysis.testmodels")
-                .usePluginActivator(Activator.class)
+                .usePluginActivator(org.dataflowanalysis.contextawareframework.analysis.testmodels.Activator.class)
                 .useDataFlowDiagram("models/OnlineShop/default.dataflowdiagram")
                 .useDataDictionary("models/OnlineShop/default.datadictionary")
                 .useContext("models/OnlineShop/violation.context")
