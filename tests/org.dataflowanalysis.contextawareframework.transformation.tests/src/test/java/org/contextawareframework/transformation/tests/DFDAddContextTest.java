@@ -55,8 +55,17 @@ public class DFDAddContextTest {
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
+        assertTrue(applications.isEmpty(), "An empty DFD should not contain context label applications");
+
+        assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         assertNotNull(firstContext, "Context should not be null");
         assertTrue(firstContext.getContextTypes().isEmpty(), "An empty DFD should not create context types");
+        assertTrue(firstContext.getContextDefinitions().isEmpty(), "An empty DFD should not create context definitions");
+        assertTrue(firstContext.getContextBindings().isEmpty(), "An empty DFD should not create context bindings");
+        assertTrue(firstContext.getContextRequirements().isEmpty(), "An empty DFD should not create context requirements");
+
+        assertSame(dfd, contextDFD.getDfd(), "The given DFD should be used, not a copy");
+        assertSame(dd, contextDFD.getDd(), "The given data dictionary should be used, not a copy");
     }
 
     @Test
@@ -126,15 +135,27 @@ public class DFDAddContextTest {
                 .getContextBindingPredicates().getFirst()).getName();
     }
 
+    /**
+     * Checks that the found violations are exactly the expected violations of the example model.
+     * Violations are compared by the ID of the violating node, not by the flow graph index,
+     * because the context-aware analysis may order its flow graphs differently.
+     *
+     * @param example    the example model that defines the expected violations
+     * @param violations the violations found by the analysis
+     */
     private static void assertExpectedViolations(DFDExampleModelResult example, List<DSLResult> violations) {
+        // collect the violating vertices of all flow graphs
         List<AbstractVertex<?>> violatingVertices = violations.stream()
                 .<AbstractVertex<?>>flatMap(result -> result.getMatchedVertices().stream())
                 .toList();
 
+        // every expected violation must be found (nothing missing)
         for (ExpectedViolation expected : example.getExpectedViolations()) {
             assertTrue(violatingVertices.stream().anyMatch(vertex -> expected.getIdentifier().matches(vertex)),
                     "Missing expected violation: " + expected);
         }
+
+        // every found violation must be expected (nothing extra)
         for (AbstractVertex<?> vertex : violatingVertices) {
             assertTrue(example.getExpectedViolations().stream()
                             .anyMatch(expected -> expected.getIdentifier().matches(vertex)),
