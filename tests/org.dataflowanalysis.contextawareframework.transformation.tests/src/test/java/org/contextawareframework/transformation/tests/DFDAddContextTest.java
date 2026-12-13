@@ -16,12 +16,14 @@ import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlow
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
 import org.dataflowanalysis.contextawareframework.transformation.NodeContextLabelApplication;
-import org.dataflowanalysis.contextawareframework.transformation.testmodels.Activator;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.dataflowdiagramFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
+import org.dataflowanalysis.examplemodels.results.dfd.scenarios.IFHospitalViolationResult;
+import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -33,7 +35,6 @@ public class DFDAddContextTest {
 
     private DFDAddContext addContext;
     private ContextLabelFinder findContextLabels;
-    private static final String PROJECT = "org.dataflowanalysis.contextawareframework.transformation.testmodels";
 
 
     @BeforeEach
@@ -56,6 +57,7 @@ public class DFDAddContextTest {
         assertTrue(firstContext.getContextTypes().isEmpty(), "An empty DFD should not create context types");
     }
 
+    // maybe remove
     @Test
     public void testConvertWithOnlineShopData() {
         // get OnlineShop model data
@@ -90,15 +92,18 @@ public class DFDAddContextTest {
 
     @Test
     public void testConvertWithOnlineShopDataWithoutContext() {
+        // OnlineShop model from the DataFlowAnalysis example models
+        DFDExampleModelResult example = new OnlineShopResult();
+
         // create own provider
         var provider = new DFDURIResourceProvider(
-                ResourceUtils.createRelativePluginURI("models/OnlineShopOriginal/default.dataflowdiagram", PROJECT),
-                ResourceUtils.createRelativePluginURI("models/OnlineShopOriginal/default.datadictionary", PROJECT));
+                ResourceUtils.createRelativePluginURI(example.getDataFlowDiagram(), example.getModelProjectName()),
+                ResourceUtils.createRelativePluginURI(example.getDataDictionary(), example.getModelProjectName()));
 
         // get OnlineShop model data using custom provider
         var analysis = new DFDDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(PROJECT)
-                .usePluginActivator(Activator.class)
+                .modelProjectName(example.getModelProjectName())
+                .usePluginActivator(example.getPluginActivator())
                 .useCustomResourceProvider(provider)
                 .build();
 
@@ -129,8 +134,8 @@ public class DFDAddContextTest {
                 contextDFD.getDfd(), contextDFD.getDd(), firstContext);
 
         ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(PROJECT)
-                .usePluginActivator(Activator.class)
+                .modelProjectName(example.getModelProjectName())
+                .usePluginActivator(example.getPluginActivator())
                 .useCustomResourceProvider(contextProvider)
                 .build();
 
@@ -154,8 +159,8 @@ public class DFDAddContextTest {
                 contextDFD.getDfd(), contextDFD.getDd(), firstContext);
 
         contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(PROJECT)
-                .usePluginActivator(Activator.class)
+                .modelProjectName(example.getModelProjectName())
+                .usePluginActivator(example.getPluginActivator())
                 .useCustomResourceProvider(contextProvider)
                 .build();
 
@@ -182,15 +187,18 @@ public class DFDAddContextTest {
 
     @Test
     public void testConvertHospitalViolationWithoutContext() {
+        // Hospital model from the DataFlowAnalysis example models
+        DFDExampleModelResult example = new IFHospitalViolationResult();
+
         // create own provider
         var provider = new DFDURIResourceProvider(
-                ResourceUtils.createRelativePluginURI("models/IF-Hospital-violation/diagram.dataflowdiagram", PROJECT),
-                ResourceUtils.createRelativePluginURI("models/IF-Hospital-violation/diagram.datadictionary", PROJECT));
+                ResourceUtils.createRelativePluginURI(example.getDataFlowDiagram(), example.getModelProjectName()),
+                ResourceUtils.createRelativePluginURI(example.getDataDictionary(), example.getModelProjectName()));
 
         // get Hospital model data using custom provider
         var analysis = new DFDDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(PROJECT)
-                .usePluginActivator(Activator.class)
+                .modelProjectName(example.getModelProjectName())
+                .usePluginActivator(example.getPluginActivator())
                 .useCustomResourceProvider(provider)
                 .build();
 

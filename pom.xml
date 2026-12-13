@@ -221,6 +221,11 @@
 			<artifactId>dfd</artifactId>
 			<version>${dfa.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>${dfa.groupId}</groupId>
+			<artifactId>examplemodels</artifactId>
+			<version>${dfa.version}</version>
+		</dependency>
 
 		<!-- DataFlowAnalysis's vendored P2-only dependencies, also published via GitHub Packages -->
 		<dependency>

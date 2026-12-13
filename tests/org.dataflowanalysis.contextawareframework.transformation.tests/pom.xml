@@ -52,6 +52,17 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>${dfa.groupId}</groupId>
+            <artifactId>examplemodels</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>${dfa.groupId}</groupId>
+                    <artifactId>pcm</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
             <groupId>org.dataflowanalysis.contextawareframework</groupId>
             <artifactId>contextawareframework.metamodel</artifactId>
             <version>${project.version}</version>
