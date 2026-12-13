@@ -10,6 +10,7 @@ import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
 import org.dataflowanalysis.contextawareframework.analysis.core.ContextAwareFlowGraphCollection;
+import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
@@ -30,6 +31,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -69,23 +72,10 @@ public class DFDAddContextTest {
     }
 
     @Test
-    public void testConvertOnlineShopDataWithoutContext() {
+    public void testTransformedOnlineShopFindsExpectedViolations() {
         // OnlineShop model from the DataFlowAnalysis example models
         DFDExampleModelResult example = new OnlineShopResult();
-
-        // create own provider
-        var provider = new DFDURIResourceProvider(
-                ResourceUtils.createRelativePluginURI(example.getDataFlowDiagram(), example.getModelProjectName()),
-                ResourceUtils.createRelativePluginURI(example.getDataDictionary(), example.getModelProjectName()));
-
-        // get OnlineShop model data using custom provider
-        DFDConfidentialityAnalysis analysis = new DFDDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(example.getModelProjectName())
-                .usePluginActivator(example.getPluginActivator())
-                .useCustomResourceProvider(provider)
-                .build();
-
-        analysis.initializeAnalysis();
+        DFDURIResourceProvider provider = loadExampleModel(example);
 
         // get the DataFlowDiagram and the DataDictionary
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
@@ -93,7 +83,10 @@ public class DFDAddContextTest {
 
         // create contexts in the DFD
         List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        assertEquals(2, applications.size(), "OnlineShop should have two node labels: User -> EU and Database -> nonEU");
+
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
+        assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         Context firstContext = contextDFD.getContexts().getFirst();
 
         // check context
@@ -101,33 +94,31 @@ public class DFDAddContextTest {
         assertEquals(1, firstContext.getContextTypes().size());
         ContextType location = firstContext.getContextTypes().getFirst();
         assertEquals("Location", location.getName());
-        assertEquals(List.of("EU", "nonEU"),
-                location.getContextValue().stream().map(ContextValue::getName).toList());
         assertEquals(2, firstContext.getContextDefinitions().size());
-        assertEquals("User", nodeNameOf(location.getContextValue().get(0)));
-        assertEquals("Database", nodeNameOf(location.getContextValue().get(1)));
+        assertEquals(2, firstContext.getContextBindings().size());
+        assertTrue(firstContext.getContextRequirements().isEmpty());
 
-        // analyze the transformed DFD which should find a violation with the constraint
-        var contextProvider = new ContextAwareModelResourceProvider(
-                contextDFD.getDfd(), contextDFD.getDd(), firstContext);
+        // each context value must be bound to the node that had the label, independent of the order
+        Map<String, String> nodeByValue = location.getContextValue().stream()
+                .collect(Collectors.toMap(ContextValue::getName, DFDAddContextTest::nodeNameOf));
+        assertEquals(Map.of("EU", "User", "nonEU", "Database"), nodeByValue);
 
-        ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(example.getModelProjectName())
-                .usePluginActivator(example.getPluginActivator())
-                .useCustomResourceProvider(contextProvider)
-                .build();
-
-        contextAnalysis.initializeAnalysis();
-
-        ContextAwareFlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
-        flowGraphs.evaluate();
+        // the labels must be moved from the nodes into the context
+        assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
+                "All node labels should have been moved into the context");
 
         // data labeled Sensitivity = Personal must never reach a node with Location = nonEU
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
 
-        List<DSLResult> violations = constraint.findViolations(flowGraphs);
+        // analyze the transformed DFD which should find the expected violation with the constraint
+        List<DSLResult> violations = analyzeWithContext(example, contextDFD, firstContext, constraint);
         assertFalse(violations.isEmpty());
         assertExpectedViolations(example, violations);
+
+        // without the context the nodes have no location, so the violation must disappear
+        Context emptyContext = ContextFactory.eINSTANCE.createContext();
+        List<DSLResult> violationsWithoutContext = analyzeWithContext(example, contextDFD, emptyContext, constraint);
+        assertTrue(violationsWithoutContext.isEmpty(), "The violation should come from the context");
     }
 
     private static String nodeNameOf(ContextValue value) {
@@ -163,17 +154,19 @@ public class DFDAddContextTest {
         }
     }
 
-    @Test
-    public void testConvertHospitalViolationWithoutContext() {
-        // Hospital model from the DataFlowAnalysis example models
-        DFDExampleModelResult example = new IFHospitalViolationResult();
-
+    /**
+     * Loads the data flow diagram and data dictionary of an example model.
+     *
+     * @param example the example model to load
+     * @return the provider containing the loaded models
+     */
+    private static DFDURIResourceProvider loadExampleModel(DFDExampleModelResult example) {
         // create own provider
         var provider = new DFDURIResourceProvider(
                 ResourceUtils.createRelativePluginURI(example.getDataFlowDiagram(), example.getModelProjectName()),
                 ResourceUtils.createRelativePluginURI(example.getDataDictionary(), example.getModelProjectName()));
 
-        // get Hospital model data using custom provider
+        // load the model data using the custom provider
         DFDConfidentialityAnalysis analysis = new DFDDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(example.getModelProjectName())
                 .usePluginActivator(example.getPluginActivator())
@@ -181,6 +174,40 @@ public class DFDAddContextTest {
                 .build();
 
         analysis.initializeAnalysis();
+        return provider;
+    }
+
+    /**
+     * Runs the context-aware analysis on a transformed DFD with the given context.
+     *
+     * @param example    the example model the DFD was loaded from
+     * @param contextDFD the transformed DFD
+     * @param context    the context to analyze with
+     * @param constraint the constraint to check
+     * @return the violations of the constraint
+     */
+    private static List<DSLResult> analyzeWithContext(DFDExampleModelResult example, ContextDataFlowDiagram contextDFD,
+                                                      Context context, AnalysisConstraint constraint) {
+        var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getDfd(), contextDFD.getDd(), context);
+
+        ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(example.getModelProjectName())
+                .usePluginActivator(example.getPluginActivator())
+                .useCustomResourceProvider(contextProvider)
+                .build();
+
+        contextAnalysis.initializeAnalysis();
+
+        ContextAwareFlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
+        flowGraphs.evaluate();
+        return constraint.findViolations(flowGraphs);
+    }
+
+    @Test
+    public void testConvertHospitalViolationWithoutContext() {
+        // Hospital model from the DataFlowAnalysis example models
+        DFDExampleModelResult example = new IFHospitalViolationResult();
+        DFDURIResourceProvider provider = loadExampleModel(example);
 
         // get the DataFlowDiagram and the DataDictionary
         DataFlowDiagram dfd = provider.getDataFlowDiagram();
