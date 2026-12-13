@@ -3,6 +3,8 @@ package org.contextawareframework.transformation.tests;
 import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.dfd.DFDConfidentialityAnalysis;
 import org.dataflowanalysis.analysis.dfd.DFDDataFlowAnalysisBuilder;
+import org.dataflowanalysis.analysis.dfd.core.DFDFlowGraphCollection;
+import org.dataflowanalysis.analysis.dfd.resource.DFDModelResourceProvider;
 import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.analysis.dsl.result.DSLResult;
@@ -16,9 +18,12 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
+import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
+import org.dataflowanalysis.contextawareframework.transformation.DFDRemoveContext;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
 import org.dataflowanalysis.contextawareframework.transformation.NodeContextLabelApplication;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
+import org.dataflowanalysis.dfd.datadictionary.Label;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
@@ -41,12 +46,14 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DFDAddContextTest {
 
     private DFDAddContext addContext;
+    private DFDRemoveContext removeContext;
     private ContextLabelFinder findContextLabels;
 
 
     @BeforeEach
     public void setUp() {
         this.addContext = new DFDAddContext();
+        this.removeContext = new DFDRemoveContext();
         this.findContextLabels = new ContextLabelFinder();
     }
 
@@ -103,9 +110,7 @@ public class DFDAddContextTest {
         // each context value must be bound to the node that had the label, independent of the order
         assertEquals(Map.of("EU", Set.of("User"), "nonEU", Set.of("Database")), nodeNamesByValue(location));
 
-        // the labels must be moved from the nodes into the context
-        assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
-                "All node labels should have been moved into the context");
+        assertLabelsRemoved(contextDFD);
 
         // data labeled Sensitivity = Personal must never reach a node with Location = nonEU
         assertContextCausesExpectedViolations(example, contextDFD, firstContext);
@@ -144,12 +149,75 @@ public class DFDAddContextTest {
                 .collect(Collectors.toSet());
         assertEquals(Map.of("Trust", trustedNodes, "Attack", Set.of("Attacker")), nodeNamesByValue(zone));
 
-        // the labels must be moved from the nodes into the context
-        assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
-                "All node labels should have been moved into the context");
+        assertLabelsRemoved(contextDFD);
 
         // data labeled Level = High must never reach a node with Zone = Attack
         assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+    }
+
+    @Test
+    public void testOnlineShopRoundTripRestoresLabels() {
+        assertRoundTripRestoresLabels(new OnlineShopResult());
+    }
+
+    @Test
+    public void testHospitalRoundTripRestoresLabels() {
+        assertRoundTripRestoresLabels(new IFHospitalViolationResult());
+    }
+
+    /**
+     * Transforms an example model into a context DFD and back. Checks that every node has exactly its original labels
+     * again and that the analysis of the restored DFD still finds the expected violations.
+     *
+     * @param example the example model to transform
+     */
+    private void assertRoundTripRestoresLabels(DFDExampleModelResult example) {
+        DFDURIResourceProvider provider = loadExampleModel(example);
+        DataFlowDiagram dfd = provider.getDataFlowDiagram();
+        DataDictionary dd = provider.getDataDictionary();
+
+        // remember the original labels, because the transformation removes them in place
+        Map<String, Set<String>> originalLabels = labelIdsByNodeId(dfd);
+
+        // transform into a context DFD
+        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
+        assertLabelsRemoved(contextDFD);
+
+        // transform back into a DFD with labels
+        DFDModel restored = removeContext.createDataFlowDiagram(contextDFD);
+        assertSame(dfd, restored.dfd(), "The given DFD should be restored, not a copy");
+        assertSame(dd, restored.dd(), "The data dictionary should stay the same");
+
+        // every node must have exactly its original labels again
+        assertEquals(originalLabels, labelIdsByNodeId(restored.dfd()));
+
+        // the restored DFD must give the same violations as the original one
+        List<DSLResult> violations = analyze(example, restored);
+        assertExpectedViolations(example, violations);
+    }
+
+    /**
+     * Checks that the transformation moved all node labels into the context.
+     *
+     * @param contextDFD the transformed DFD
+     */
+    private static void assertLabelsRemoved(ContextDataFlowDiagram contextDFD) {
+        assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
+                "All node labels should have been moved into the context");
+    }
+
+    /**
+     * Collects for each node of a DFD the IDs of its labels.
+     *
+     * @param dfd the data flow diagram
+     * @return the label IDs per node ID
+     */
+    private static Map<String, Set<String>> labelIdsByNodeId(DataFlowDiagram dfd) {
+        return dfd.getNodes().stream()
+                .collect(Collectors.toMap(Node::getId, node -> node.getProperties().stream()
+                        .map(Label::getId)
+                        .collect(Collectors.toSet())));
     }
 
     /**
@@ -264,5 +332,28 @@ public class DFDAddContextTest {
         ContextAwareFlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
         flowGraphs.evaluate();
         return constraint.findViolations(flowGraphs);
+    }
+
+    /**
+     * Runs the normal DFD analysis on a DFD with labels and checks the first constraint of the example model.
+     *
+     * @param example the example model the DFD was loaded from
+     * @param model   the DFD and data dictionary to analyze
+     * @return the violations of the constraint
+     */
+    private static List<DSLResult> analyze(DFDExampleModelResult example, DFDModel model) {
+        var provider = new DFDModelResourceProvider(model.dd(), model.dfd());
+
+        DFDConfidentialityAnalysis analysis = new DFDDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(example.getModelProjectName())
+                .usePluginActivator(example.getPluginActivator())
+                .useCustomResourceProvider(provider)
+                .build();
+
+        analysis.initializeAnalysis();
+
+        DFDFlowGraphCollection flowGraphs = analysis.findFlowGraphs();
+        flowGraphs.evaluate();
+        return example.getDSLConstraints().getFirst().findViolations(flowGraphs);
     }
 }
