@@ -21,6 +21,7 @@ import org.dataflowanalysis.contextawareframework.transformation.NodeContextLabe
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
+import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import org.dataflowanalysis.dfd.dataflowdiagram.dataflowdiagramFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.examplemodels.results.ExpectedViolation;
@@ -32,6 +33,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -99,31 +101,92 @@ public class DFDAddContextTest {
         assertTrue(firstContext.getContextRequirements().isEmpty());
 
         // each context value must be bound to the node that had the label, independent of the order
-        Map<String, String> nodeByValue = location.getContextValue().stream()
-                .collect(Collectors.toMap(ContextValue::getName, DFDAddContextTest::nodeNameOf));
-        assertEquals(Map.of("EU", "User", "nonEU", "Database"), nodeByValue);
+        assertEquals(Map.of("EU", Set.of("User"), "nonEU", Set.of("Database")), nodeNamesByValue(location));
 
         // the labels must be moved from the nodes into the context
         assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
                 "All node labels should have been moved into the context");
 
         // data labeled Sensitivity = Personal must never reach a node with Location = nonEU
+        assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+    }
+
+    @Test
+    public void testTransformedHospitalFindsExpectedViolations() {
+        // Hospital model from the DataFlowAnalysis example models
+        DFDExampleModelResult example = new IFHospitalViolationResult();
+        DFDURIResourceProvider provider = loadExampleModel(example);
+
+        // get the DataFlowDiagram and the DataDictionary
+        DataFlowDiagram dfd = provider.getDataFlowDiagram();
+        DataDictionary dd = provider.getDataDictionary();
+
+        // create contexts in the DFD
+        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        assertEquals(14, applications.size(), "Each of the 14 Hospital nodes should have one Zone label");
+
+        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
+        assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
+        Context firstContext = contextDFD.getContexts().getFirst();
+
+        // check context
+        assertEquals(1, firstContext.getContextTypes().size());
+        ContextType zone = firstContext.getContextTypes().getFirst();
+        assertEquals("Zone", zone.getName());
+        assertEquals(14, firstContext.getContextDefinitions().size(), "Each node should get its own context application");
+        assertEquals(2, firstContext.getContextBindings().size(), "Nodes with the same label should share one binding");
+        assertTrue(firstContext.getContextRequirements().isEmpty());
+
+        // only the Attacker is in the attack zone, all other nodes are trusted
+        Set<String> trustedNodes = dfd.getNodes().stream()
+                .map(Node::getEntityName)
+                .filter(name -> !name.equals("Attacker"))
+                .collect(Collectors.toSet());
+        assertEquals(Map.of("Trust", trustedNodes, "Attack", Set.of("Attacker")), nodeNamesByValue(zone));
+
+        // the labels must be moved from the nodes into the context
+        assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
+                "All node labels should have been moved into the context");
+
+        // data labeled Level = High must never reach a node with Zone = Attack
+        assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+    }
+
+    /**
+     * Collects for each value of a context type the names of the nodes bound to it.
+     *
+     * @param contextType the context type whose values are collected
+     * @return the node names per context value name
+     */
+    private static Map<String, Set<String>> nodeNamesByValue(ContextType contextType) {
+        return contextType.getContextValue().stream()
+                .collect(Collectors.toMap(ContextValue::getName, value -> value.getContextBinding()
+                        .getContextBindingPredicates().stream()
+                        .map(predicate -> ((NodeNameContextBindingPredicate) predicate).getName())
+                        .collect(Collectors.toSet())));
+    }
+
+    /**
+     * Checks that the analysis of the transformed DFD finds exactly the expected violations of the example model,
+     * and that these violations disappear when the analysis runs with an empty context.
+     *
+     * @param example    the example model that defines the constraint and the expected violations
+     * @param contextDFD the transformed DFD
+     * @param context    the context created by the transformation
+     */
+    private static void assertContextCausesExpectedViolations(DFDExampleModelResult example,
+                                                              ContextDataFlowDiagram contextDFD, Context context) {
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
 
-        // analyze the transformed DFD which should find the expected violation with the constraint
-        List<DSLResult> violations = analyzeWithContext(example, contextDFD, firstContext, constraint);
+        // analyze the transformed DFD which should find the expected violations with the constraint
+        List<DSLResult> violations = analyzeWithContext(example, contextDFD, context, constraint);
         assertFalse(violations.isEmpty());
         assertExpectedViolations(example, violations);
 
-        // without the context the nodes have no location, so the violation must disappear
+        // without the context the nodes have no labels, so the violations must disappear
         Context emptyContext = ContextFactory.eINSTANCE.createContext();
         List<DSLResult> violationsWithoutContext = analyzeWithContext(example, contextDFD, emptyContext, constraint);
-        assertTrue(violationsWithoutContext.isEmpty(), "The violation should come from the context");
-    }
-
-    private static String nodeNameOf(ContextValue value) {
-        return ((NodeNameContextBindingPredicate) value.getContextBinding()
-                .getContextBindingPredicates().getFirst()).getName();
+        assertTrue(violationsWithoutContext.isEmpty(), "The violations should come from the context");
     }
 
     /**
@@ -201,19 +264,5 @@ public class DFDAddContextTest {
         ContextAwareFlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
         flowGraphs.evaluate();
         return constraint.findViolations(flowGraphs);
-    }
-
-    @Test
-    public void testConvertHospitalViolationWithoutContext() {
-        // Hospital model from the DataFlowAnalysis example models
-        DFDExampleModelResult example = new IFHospitalViolationResult();
-        DFDURIResourceProvider provider = loadExampleModel(example);
-
-        // get the DataFlowDiagram and the DataDictionary
-        DataFlowDiagram dfd = provider.getDataFlowDiagram();
-        DataDictionary dd = provider.getDataDictionary();
-
-        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
     }
 }
