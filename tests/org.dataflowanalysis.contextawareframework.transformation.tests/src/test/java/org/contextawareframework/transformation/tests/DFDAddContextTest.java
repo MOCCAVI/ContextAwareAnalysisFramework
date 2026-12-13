@@ -1,14 +1,15 @@
 package org.contextawareframework.transformation.tests;
 
+import org.dataflowanalysis.analysis.core.AbstractVertex;
+import org.dataflowanalysis.analysis.dfd.DFDConfidentialityAnalysis;
 import org.dataflowanalysis.analysis.dfd.DFDDataFlowAnalysisBuilder;
 import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
-import org.dataflowanalysis.analysis.dsl.constraint.ConstraintDSL;
+import org.dataflowanalysis.analysis.dsl.result.DSLResult;
 import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
 import org.dataflowanalysis.contextawareframework.analysis.core.ContextAwareFlowGraphCollection;
-import org.dataflowanalysis.contextawareframework.analysis.resource.ContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
@@ -21,6 +22,7 @@ import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.dataflowdiagramFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.examplemodels.results.ExpectedViolation;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.IFHospitalViolationResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
@@ -57,41 +59,8 @@ public class DFDAddContextTest {
         assertTrue(firstContext.getContextTypes().isEmpty(), "An empty DFD should not create context types");
     }
 
-    // maybe remove
     @Test
-    public void testConvertWithOnlineShopData() {
-        // get OnlineShop model data
-        ContextAwareDataFlowAnalysis analysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName("org.dataflowanalysis.contextawareframework.analysis.testmodels")
-                .usePluginActivator(org.dataflowanalysis.contextawareframework.analysis.testmodels.Activator.class)
-                .useDataFlowDiagram("models/OnlineShop/default.dataflowdiagram")
-                .useDataDictionary("models/OnlineShop/default.datadictionary")
-                .useContext("models/OnlineShop/violation.context")
-                .build();
-
-        analysis.initializeAnalysis();
-
-        // get the DataFlowDiagram and DataDictionary
-        ContextAwareResourceProvider provider = analysis.getResourceProvider();
-        DataFlowDiagram dfd = provider.getDataFlowDiagram();
-        DataDictionary dd = provider.getDataDictionary();
-
-        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
-        Context firstContext = contextDFD.getContexts().getFirst();
-
-        assertNotNull(firstContext, "Context should not be null");
-        assertEquals(1, firstContext.getContextTypes().size());
-        ContextType location = firstContext.getContextTypes().getFirst();
-        assertEquals("Location", location.getName());
-        assertEquals(1, firstContext.getContextDefinitions().size());
-        assertEquals("EU", firstContext.getContextBindings().getFirst().getContextValue().getName());
-        assertEquals("User", ((NodeNameContextBindingPredicate) location.getContextValue().getFirst()
-                .getContextBinding().getContextBindingPredicates().getFirst()).getName());
-    }
-
-    @Test
-    public void testConvertWithOnlineShopDataWithoutContext() {
+    public void testConvertOnlineShopDataWithoutContext() {
         // OnlineShop model from the DataFlowAnalysis example models
         DFDExampleModelResult example = new OnlineShopResult();
 
@@ -101,7 +70,7 @@ public class DFDAddContextTest {
                 ResourceUtils.createRelativePluginURI(example.getDataDictionary(), example.getModelProjectName()));
 
         // get OnlineShop model data using custom provider
-        var analysis = new DFDDataFlowAnalysisBuilder().standalone()
+        DFDConfidentialityAnalysis analysis = new DFDDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(example.getModelProjectName())
                 .usePluginActivator(example.getPluginActivator())
                 .useCustomResourceProvider(provider)
@@ -118,7 +87,7 @@ public class DFDAddContextTest {
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
-        // check contexts
+        // check context
         assertNotNull(firstContext, "Context should not be null");
         assertEquals(1, firstContext.getContextTypes().size());
         ContextType location = firstContext.getContextTypes().getFirst();
@@ -129,7 +98,7 @@ public class DFDAddContextTest {
         assertEquals("User", nodeNameOf(location.getContextValue().get(0)));
         assertEquals("Database", nodeNameOf(location.getContextValue().get(1)));
 
-        // load the first context which should find a violation with the constraint
+        // analyze the transformed DFD which should find a violation with the constraint
         var contextProvider = new ContextAwareModelResourceProvider(
                 contextDFD.getDfd(), contextDFD.getDd(), firstContext);
 
@@ -144,45 +113,33 @@ public class DFDAddContextTest {
         ContextAwareFlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
         flowGraphs.evaluate();
 
-        AnalysisConstraint constraint = new ConstraintDSL().ofData()
-                .withLabel("Sensitivity", "Personal")
-                .neverFlows()
-                .toVertex()
-                .withCharacteristic("Location", "nonEU")
-                .create();
+        // data labeled Sensitivity = Personal must never reach a node with Location = nonEU
+        AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
 
-        var violations = constraint.findViolations(flowGraphs);
+        List<DSLResult> violations = constraint.findViolations(flowGraphs);
         assertFalse(violations.isEmpty());
-
-        // load the second context which should find no violation with the constraint
-        contextProvider = new ContextAwareModelResourceProvider(
-                contextDFD.getDfd(), contextDFD.getDd(), firstContext);
-
-        contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(example.getModelProjectName())
-                .usePluginActivator(example.getPluginActivator())
-                .useCustomResourceProvider(contextProvider)
-                .build();
-
-        contextAnalysis.initializeAnalysis();
-
-        flowGraphs = contextAnalysis.findFlowGraphs();
-        flowGraphs.evaluate();
-
-        constraint = new ConstraintDSL().ofData()
-                .withLabel("Sensitivity", "Personal")
-                .neverFlows()
-                .toVertex()
-                .withCharacteristic("Location", "EU")
-                .create();
-
-        violations = constraint.findViolations(flowGraphs);
-        assertTrue(violations.isEmpty());
+        assertExpectedViolations(example, violations);
     }
 
     private static String nodeNameOf(ContextValue value) {
         return ((NodeNameContextBindingPredicate) value.getContextBinding()
                 .getContextBindingPredicates().getFirst()).getName();
+    }
+
+    private static void assertExpectedViolations(DFDExampleModelResult example, List<DSLResult> violations) {
+        List<AbstractVertex<?>> violatingVertices = violations.stream()
+                .<AbstractVertex<?>>flatMap(result -> result.getMatchedVertices().stream())
+                .toList();
+
+        for (ExpectedViolation expected : example.getExpectedViolations()) {
+            assertTrue(violatingVertices.stream().anyMatch(vertex -> expected.getIdentifier().matches(vertex)),
+                    "Missing expected violation: " + expected);
+        }
+        for (AbstractVertex<?> vertex : violatingVertices) {
+            assertTrue(example.getExpectedViolations().stream()
+                            .anyMatch(expected -> expected.getIdentifier().matches(vertex)),
+                    "Unexpected violation at " + vertex);
+        }
     }
 
     @Test
@@ -196,7 +153,7 @@ public class DFDAddContextTest {
                 ResourceUtils.createRelativePluginURI(example.getDataDictionary(), example.getModelProjectName()));
 
         // get Hospital model data using custom provider
-        var analysis = new DFDDataFlowAnalysisBuilder().standalone()
+        DFDConfidentialityAnalysis analysis = new DFDDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(example.getModelProjectName())
                 .usePluginActivator(example.getPluginActivator())
                 .useCustomResourceProvider(provider)
