@@ -26,7 +26,7 @@ public class DFDRemoveContext {
      * so it should not be analyzed together with that context again.
      *
      * @param contextDFD the transformed DFD with at least one context
-     * @return the DFD with the restored node labels together with its data dictionary
+     * @return the model of {@code contextDFD}, now with the restored node labels
      * @throws UnsupportedOperationException if the context contains applications or predicates
      *                                       that {@link DFDAddContext} does not create
      * @throws IllegalStateException         if a context value has no matching label in the data dictionary
@@ -50,7 +50,7 @@ public class DFDRemoveContext {
             }
         }
 
-        return new DFDModel(contextDFD.getDfd(), dd);
+        return contextDFD.getModel();
     }
 
     /**

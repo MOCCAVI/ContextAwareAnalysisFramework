@@ -11,20 +11,17 @@ import java.util.List;
  * A data flow diagram whose node labels were moved into contexts, together with its data dictionary and contexts.
  */
 public class ContextDataFlowDiagram {
-    private final DataFlowDiagram dfd;
-    private final DataDictionary dd;
+    private final DFDModel model;
     private final List<Context> contexts;
 
     /**
      * Creates a context data flow diagram.
      *
-     * @param dfd      the data flow diagram
-     * @param dd       the data dictionary referenced by the diagram
+     * @param model    the data flow diagram and its data dictionary
      * @param contexts the contexts of the diagram; the list is copied
      */
-    public ContextDataFlowDiagram(DataFlowDiagram dfd, DataDictionary dd, List<Context> contexts) {
-        this.dfd = dfd;
-        this.dd = dd;
+    public ContextDataFlowDiagram(DFDModel model, List<Context> contexts) {
+        this.model = model;
         this.contexts = new ArrayList<>(contexts);
     }
 
@@ -47,20 +44,29 @@ public class ContextDataFlowDiagram {
     }
 
     /**
-     * Returns the data flow diagram.
+     * Returns the data flow diagram together with its data dictionary.
+     *
+     * @return the model
+     */
+    public DFDModel getModel() {
+        return model;
+    }
+
+    /**
+     * Returns the data flow diagram. Shortcut for {@code getModel().dfd()}.
      *
      * @return the data flow diagram
      */
     public DataFlowDiagram getDfd() {
-        return dfd;
+        return model.dfd();
     }
 
     /**
-     * Returns the data dictionary referenced by the diagram.
+     * Returns the data dictionary referenced by the diagram. Shortcut for {@code getModel().dd()}.
      *
      * @return the data dictionary
      */
     public DataDictionary getDd() {
-        return dd;
+        return model.dd();
     }
 }

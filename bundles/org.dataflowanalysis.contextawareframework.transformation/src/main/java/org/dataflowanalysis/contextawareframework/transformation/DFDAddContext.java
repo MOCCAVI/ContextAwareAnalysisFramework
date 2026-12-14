@@ -1,7 +1,6 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.*;
-import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import org.eclipse.emf.common.util.URI;
@@ -22,17 +21,17 @@ public class DFDAddContext {
     /**
      * Creates a context from the given label applications and removes those labels from their nodes.
      * <p>
-     * Note: the given {@code dfd} is modified in place.
+     * Note: the data flow diagram of the given {@code model} is modified in place.
      *
-     * @param dfd          the data flow diagram; its nodes lose the converted labels
-     * @param dd           the data dictionary; it is left unchanged
+     * @param model        the data flow diagram and its data dictionary; the nodes lose the converted labels,
+     *                     the data dictionary is left unchanged
      * @param applications the node labels to turn into context
-     * @return the DFD together with the created context
+     * @return the model together with the created context
      */
-    public ContextDataFlowDiagram createContextDataFlowDiagram(DataFlowDiagram dfd, DataDictionary dd, List<NodeContextLabelApplication> applications) {
+    public ContextDataFlowDiagram createContextDataFlowDiagram(DFDModel model, List<NodeContextLabelApplication> applications) {
         Context context = createContext(applications);
         removeContextLabels(applications);
-        return new ContextDataFlowDiagram(dfd, dd, List.of(context));
+        return new ContextDataFlowDiagram(model, List.of(context));
     }
 
     /**

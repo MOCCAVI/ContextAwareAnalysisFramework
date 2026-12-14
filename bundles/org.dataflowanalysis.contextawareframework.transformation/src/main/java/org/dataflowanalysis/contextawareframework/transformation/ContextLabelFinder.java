@@ -1,8 +1,6 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
-import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.Label;
-import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 
 import java.util.ArrayList;
@@ -17,16 +15,15 @@ public class ContextLabelFinder {
      * <p>
      * Currently, every node label is treated as context-dependent.
      *
-     * @param dfd            the data flow diagram whose node labels are searched
-     * @param dataDictionary the data dictionary containing the labels
+     * @param model the data flow diagram whose node labels are searched, and its data dictionary
      * @return one application for each label of each node
      */
-    public List<NodeContextLabelApplication> findContextLabelApplications(DataFlowDiagram dfd, DataDictionary dataDictionary) {
+    public List<NodeContextLabelApplication> findContextLabelApplications(DFDModel model) {
         // some magic to identify the labels
         List<NodeContextLabelApplication> applications = new ArrayList<>();
 
         // temporarily put ALL node labels in the list
-        List<Node> dfdNodes = dfd.getNodes();
+        List<Node> dfdNodes = model.dfd().getNodes();
         for (Node node : dfdNodes) {
             for (Label label : node.getProperties()) {
                 NodeContextLabelApplication application = new NodeContextLabelApplication(node, label);

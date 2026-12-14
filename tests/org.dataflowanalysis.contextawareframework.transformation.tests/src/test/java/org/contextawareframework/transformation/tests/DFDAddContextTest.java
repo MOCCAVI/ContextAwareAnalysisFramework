@@ -82,9 +82,10 @@ public class DFDAddContextTest {
         // dummy objects for dfd
         DataFlowDiagram dfd = dataflowdiagramFactory.eINSTANCE.createDataFlowDiagram();
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
+        DFDModel model = new DFDModel(dfd, dd);
 
-        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(dfd, dd);
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
+        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
+        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
         assertTrue(applications.isEmpty(), "An empty DFD should not contain context label applications");
@@ -96,8 +97,7 @@ public class DFDAddContextTest {
         assertTrue(firstContext.getContextBindings().isEmpty(), "An empty DFD should not create context bindings");
         assertTrue(firstContext.getContextRequirements().isEmpty(), "An empty DFD should not create context requirements");
 
-        assertSame(dfd, contextDFD.getDfd(), "The given DFD should be used, not a copy");
-        assertSame(dd, contextDFD.getDd(), "The given data dictionary should be used, not a copy");
+        assertSame(model, contextDFD.getModel(), "The given model should be used, not a copy");
     }
 
     /**
@@ -110,15 +110,11 @@ public class DFDAddContextTest {
         DFDExampleModelResult example = new OnlineShopResult();
         DFDModel model = loadExampleModel(example);
 
-        // get the DataFlowDiagram and the DataDictionary
-        DataFlowDiagram dfd = model.dfd();
-        DataDictionary dd = model.dd();
-
         // create contexts in the DFD
-        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
         assertEquals(2, applications.size(), "OnlineShop should have two node labels: User -> EU and Database -> nonEU");
 
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
+        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -150,15 +146,11 @@ public class DFDAddContextTest {
         DFDExampleModelResult example = new IFHospitalViolationResult();
         DFDModel model = loadExampleModel(example);
 
-        // get the DataFlowDiagram and the DataDictionary
-        DataFlowDiagram dfd = model.dfd();
-        DataDictionary dd = model.dd();
-
         // create contexts in the DFD
-        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
+        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
         assertEquals(14, applications.size(), "Each of the 14 Hospital nodes should have one Zone label");
 
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
+        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -171,7 +163,7 @@ public class DFDAddContextTest {
         assertTrue(firstContext.getContextRequirements().isEmpty());
 
         // only the Attacker is in the attack zone, all other nodes are trusted
-        Set<String> trustedNodes = dfd.getNodes().stream()
+        Set<String> trustedNodes = model.dfd().getNodes().stream()
                 .map(Node::getEntityName)
                 .filter(name -> !name.equals("Attacker"))
                 .collect(Collectors.toSet());
@@ -259,8 +251,7 @@ public class DFDAddContextTest {
 
         // transform back into a DFD with labels
         DFDModel restored = removeContext.createDataFlowDiagram(contextDFD);
-        assertSame(model.dfd(), restored.dfd(), "The given DFD should be restored, not a copy");
-        assertSame(model.dd(), restored.dd(), "The data dictionary should stay the same");
+        assertSame(model, restored, "The given model should be restored, not a copy");
 
         // every node must have exactly its original labels again
         assertEquals(originalLabels, labelIdsByNodeId(restored.dfd()));
@@ -293,9 +284,8 @@ public class DFDAddContextTest {
      * @return the context DFD
      */
     private ContextDataFlowDiagram transform(DFDModel model) {
-        List<NodeContextLabelApplication> applications =
-                findContextLabels.findContextLabelApplications(model.dfd(), model.dd());
-        return addContext.createContextDataFlowDiagram(model.dfd(), model.dd(), applications);
+        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
+        return addContext.createContextDataFlowDiagram(model, applications);
     }
 
     /**
@@ -466,7 +456,7 @@ public class DFDAddContextTest {
      * @return the evaluated flow graphs
      */
     private static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagram contextDFD, Context context) {
-        var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getDfd(), contextDFD.getDd(), context);
+        var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getModel(), context);
 
         ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(EXAMPLE_MODELS_PROJECT)

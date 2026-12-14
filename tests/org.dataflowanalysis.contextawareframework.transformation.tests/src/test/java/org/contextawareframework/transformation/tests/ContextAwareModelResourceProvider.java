@@ -2,6 +2,7 @@ package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.contextawareframework.analysis.resource.ContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 
@@ -9,21 +10,17 @@ import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
  * Resource provider that uses already loaded (in-memory) models instead of files.
  */
 public class ContextAwareModelResourceProvider extends ContextAwareResourceProvider {
-    private final DataFlowDiagram dataFlowDiagram;
-    private final DataDictionary dataDictionary;
+    private final DFDModel model;
     private final Context context;
 
     /**
      * Creates a provider for models that are already loaded.
      *
-     * @param dataFlowDiagram the data flow diagram
-     * @param dataDictionary  the data dictionary referenced by the diagram
-     * @param context         the context to analyze the diagram with
+     * @param model   the data flow diagram and its data dictionary
+     * @param context the context to analyze the diagram with
      */
-    public ContextAwareModelResourceProvider(DataFlowDiagram dataFlowDiagram,
-                                             DataDictionary dataDictionary, Context context) {
-        this.dataFlowDiagram = dataFlowDiagram;
-        this.dataDictionary = dataDictionary;
+    public ContextAwareModelResourceProvider(DFDModel model, Context context) {
+        this.model = model;
         this.context = context;
     }
 
@@ -33,10 +30,10 @@ public class ContextAwareModelResourceProvider extends ContextAwareResourceProvi
     }
 
     @Override
-    public DataFlowDiagram getDataFlowDiagram() { return dataFlowDiagram; }
+    public DataFlowDiagram getDataFlowDiagram() { return model.dfd(); }
 
     @Override
-    public DataDictionary getDataDictionary() { return dataDictionary; }
+    public DataDictionary getDataDictionary() { return model.dd(); }
 
     @Override
     public Context getContext() { return context; }
