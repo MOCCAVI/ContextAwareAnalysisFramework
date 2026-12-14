@@ -10,7 +10,7 @@ import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlow
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
-import org.dataflowanalysis.contextawareframework.transformation.NodeContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
@@ -55,13 +55,13 @@ public class DFDAddContextTest {
      * An empty DFD should give one empty context and keep the given DFD and data dictionary.
      */
     @Test
-    public void testConvertEmptyDFD() {
+    public void testTransformEmptyDFD() {
         // dummy objects for dfd
         DataFlowDiagram dfd = dataflowdiagramFactory.eINSTANCE.createDataFlowDiagram();
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
         DFDModel model = new DFDModel(dfd, dd);
 
-        List<NodeContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
+        List<ContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -88,7 +88,7 @@ public class DFDAddContextTest {
         DFDModel model = TestModels.loadExampleModel(example);
 
         // create contexts in the DFD
-        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
+        List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
         assertEquals(2, applications.size(), "OnlineShop should have two node labels: User -> EU and Database -> nonEU");
 
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
@@ -124,7 +124,7 @@ public class DFDAddContextTest {
         DFDModel model = TestModels.loadExampleModel(example);
 
         // create contexts in the DFD
-        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
+        List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
         assertEquals(14, applications.size(), "Each of the 14 Hospital nodes should have one Zone label");
 
         ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);

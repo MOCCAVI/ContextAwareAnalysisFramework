@@ -25,53 +25,78 @@ public class DFDAddContext {
      *
      * @param model        the data flow diagram and its data dictionary; the nodes lose the converted labels,
      *                     the data dictionary is left unchanged
-     * @param applications the node labels to turn into context
+     * @param applications the labels to turn into context; currently only node labels are converted
      * @return the model together with the created context
      */
-    public ContextDataFlowDiagram createContextDataFlowDiagram(DFDModel model, List<NodeContextLabelApplication> applications) {
+    public ContextDataFlowDiagram createContextDataFlowDiagram(DFDModel model, List<ContextLabelApplication> applications) {
         Context context = createContext(applications);
         removeContextLabels(applications);
         return new ContextDataFlowDiagram(model, List.of(context));
     }
 
     /**
-     * Removes the given labels from their nodes.
+     * Removes the given labels from their DFD elements.
+     * <p>
+     * Currently only node labels are removed; behavior and flow labels stay in the model.
      *
-     * @param applications the node labels to remove
+     * @param applications the labels to remove
      */
-    public void removeContextLabels(List<NodeContextLabelApplication> applications) {
-        for (NodeContextLabelApplication application : applications) {
-            application.node().getProperties().remove(application.label());
+    public void removeContextLabels(List<ContextLabelApplication> applications) {
+        for (ContextLabelApplication application : applications) {
+            switch (application) {
+                case NodeContextLabelApplication nodeApplication ->
+                        nodeApplication.node().getProperties().remove(nodeApplication.label());
+                // behavior and flow labels are not moved into the context yet
+                case BehaviorContextLabelApplication behaviorApplication -> { }
+                case FlowContextLabelApplication flowApplication -> { }
+            }
         }
     }
 
     /**
-     * Creates a context from the given node labels, without changing the nodes.
+     * Creates a context from the given labels, without changing the DFD.
      * <p>
-     * Each label type becomes a context type and each label a context value. Every node gets a context application
-     * for its context types, and the binding of each value lists the names of the nodes that had the label.
+     * Currently only node labels are turned into context; behavior and flow labels are skipped.
      *
-     * @param applications the node labels to turn into context
+     * @param applications the labels to turn into context
      * @return the created context
      */
-    public Context createContext(List<NodeContextLabelApplication> applications) {
+    public Context createContext(List<ContextLabelApplication> applications) {
         Context context = contextFactory.createContext();
-        for (NodeContextLabelApplication application : applications) {
-            Node node = application.node();
-
-            ContextType contextType = getOrCreateContextType(context, application.contextType());
-            ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
-
-            // link a node to an active context type
-            addApplicationNodeIfMissing(context, node, contextType);
-
-            ContextBinding binding = getOrCreateBinding(context, contextValue);
-
-            // link a node with a context value
-            addNodePredicateIfMissing(binding, node);
+        for (ContextLabelApplication application : applications) {
+            switch (application) {
+                case NodeContextLabelApplication nodeApplication -> addNodeContext(context, nodeApplication);
+                // behavior and flow labels are not turned into context yet
+                case BehaviorContextLabelApplication behaviorApplication -> { }
+                case FlowContextLabelApplication flowApplication -> { }
+            }
         }
 
         return context;
+    }
+
+    /**
+     * Adds the label of a node to the context.
+     * <p>
+     * The label type becomes a context type and the label a context value. The node gets a context application
+     * for the context type, and the binding of the value lists the name of the node.
+     *
+     * @param context     the context to add to
+     * @param application the node label to turn into context
+     */
+    private void addNodeContext(Context context, NodeContextLabelApplication application) {
+        Node node = application.node();
+
+        ContextType contextType = getOrCreateContextType(context, application.contextType());
+        ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
+
+        // link a node to an active context type
+        addApplicationNodeIfMissing(context, node, contextType);
+
+        ContextBinding binding = getOrCreateBinding(context, contextValue);
+
+        // link a node with a context value
+        addNodePredicateIfMissing(binding, node);
     }
 
     /**

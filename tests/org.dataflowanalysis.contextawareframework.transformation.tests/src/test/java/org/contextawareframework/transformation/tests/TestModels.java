@@ -14,7 +14,7 @@ import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlow
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
-import org.dataflowanalysis.contextawareframework.transformation.NodeContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
 import org.dataflowanalysis.examplemodels.Activator;
 import org.dataflowanalysis.examplemodels.TuhhModels;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
@@ -89,7 +89,7 @@ public final class TestModels {
      * @return the context DFD
      */
     public static ContextDataFlowDiagram transform(DFDModel model) {
-        List<NodeContextLabelApplication> applications = new ContextLabelFinder().findContextLabelApplications(model);
+        List<ContextLabelApplication> applications = new ContextLabelFinder().findContextLabelApplications(model);
         return new DFDAddContext().createContextDataFlowDiagram(model, applications);
     }
 
