@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context:Context xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Context="https://dataflowanalysis.org/contextawareframework/metamodel" xmlns:dataflowdiagram="http://dataflowanalysis.org/dfd/dataflowdiagram">
+  <contextTypes name="Zone">
+    <contextValue name="Trust" contextBinding="//@contextBindings.0"/>
+    <contextValue name="Attack" contextBinding="//@contextBindings.1"/>
+  </contextTypes>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#nbsblj"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Store" href="default.dataflowdiagram#rwbqz8"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:External" href="default.dataflowdiagram#ufl6uu"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#u97b9g"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Store" href="default.dataflowdiagram#v4uvbf"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#gdpwp7"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#8z1us"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:External" href="default.dataflowdiagram#x3cwfp"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#ab5fpi"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#0d5i8d"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#3onm28"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#7wsyks"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="default.dataflowdiagram#8h5pxp"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:External" href="default.dataflowdiagram#a5ll3i"/>
+  </contextDefinitions>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="recieve patient list"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="DropBox"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="Employee"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="modify patient list"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="HospitalDS"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="write list"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="request patient list"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="HospitalApp"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="authorize"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="load app code"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="build list request"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="receive patient list"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="Attacker"/>
+  </contextBindings>
+</Context:Context>

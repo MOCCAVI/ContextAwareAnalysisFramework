@@ -9,6 +9,7 @@ import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
 import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
+import org.dataflowanalysis.contextawareframework.analysis.resource.URIContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
@@ -20,7 +21,11 @@ import org.dataflowanalysis.examplemodels.TuhhModels;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.IFHospitalViolationResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
+import org.eclipse.core.runtime.Plugin;
+import org.eclipse.emf.common.util.URI;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -32,6 +37,13 @@ public final class TestModels {
     // all models are loaded from the DataFlowAnalysis example models project
     private static final String EXAMPLE_MODELS_PROJECT = "org.dataflowanalysis.examplemodels";
     private static final String TUHH_LOCATION = "scenarios/dfd/TUHH-Models";
+
+    // the saved transformed example models, one folder per model
+    private static final String TRANSFORMED_MODELS_PROJECT =
+            "org.dataflowanalysis.contextawareframework.transformation.testmodels";
+    private static final Class<? extends Plugin> TRANSFORMED_MODELS_ACTIVATOR =
+            org.dataflowanalysis.contextawareframework.transformation.testmodels.Activator.class;
+    private static final String TRANSFORMED_MODELS_LOCATION = "models";
 
     /**
      * Only static helpers, no instances.
@@ -94,6 +106,69 @@ public final class TestModels {
     }
 
     /**
+     * Saves a context DFD into a folder with {@link DFDAddContext#save(ContextDataFlowDiagram, URI)}.
+     *
+     * @param contextDFD the context DFD to save
+     * @param folder     the folder to save into
+     * @throws IOException if a file cannot be written
+     */
+    public static void save(ContextDataFlowDiagram contextDFD, Path folder) throws IOException {
+        new DFDAddContext().save(contextDFD, URI.createFileURI(folder.toAbsolutePath().normalize().toString()));
+    }
+
+    /**
+     * Loads a context DFD that was saved into a folder.
+     *
+     * @param folder the folder with the saved files
+     * @return the loaded model with its first context
+     */
+    public static ContextDataFlowDiagram loadSavedModel(Path folder) {
+        URI folderUri = URI.createFileURI(folder.toAbsolutePath().normalize().toString());
+        return loadContextModel(new URIContextAwareResourceProvider(
+                folderUri.appendSegment(DFDAddContext.DATA_FLOW_DIAGRAM_FILE),
+                folderUri.appendSegment(DFDAddContext.DATA_DICTIONARY_FILE),
+                folderUri.appendSegment(DFDAddContext.CONTEXT_FILE)), EXAMPLE_MODELS_PROJECT, Activator.class);
+    }
+
+    /**
+     * Loads the saved transformed model of an example from the transformation test models project.
+     *
+     * @param example the example model whose transformed model is loaded
+     * @return the loaded model with its context
+     */
+    public static ContextDataFlowDiagram loadTransformedModel(DFDExampleModelResult example) {
+        return loadContextModel(new URIContextAwareResourceProvider(
+                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDAddContext.DATA_FLOW_DIAGRAM_FILE),
+                        TRANSFORMED_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDAddContext.DATA_DICTIONARY_FILE),
+                        TRANSFORMED_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDAddContext.CONTEXT_FILE),
+                        TRANSFORMED_MODELS_PROJECT)), TRANSFORMED_MODELS_PROJECT, TRANSFORMED_MODELS_ACTIVATOR);
+    }
+
+    /**
+     * Runs the context-aware analysis on the saved transformed model of an example, given by its file paths in the
+     * transformation test models project, the same way as any other context-aware model.
+     *
+     * @param example the example model whose transformed model is analyzed
+     * @return the evaluated flow graphs
+     */
+    public static FlowGraphCollection analyzeTransformedModel(DFDExampleModelResult example) {
+        ContextAwareDataFlowAnalysis analysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(TRANSFORMED_MODELS_PROJECT)
+                .usePluginActivator(TRANSFORMED_MODELS_ACTIVATOR)
+                .useDataFlowDiagram(transformedModelPath(example, DFDAddContext.DATA_FLOW_DIAGRAM_FILE))
+                .useDataDictionary(transformedModelPath(example, DFDAddContext.DATA_DICTIONARY_FILE))
+                .useContext(transformedModelPath(example, DFDAddContext.CONTEXT_FILE))
+                .build();
+        analysis.initializeAnalysis();
+
+        FlowGraphCollection flowGraphs = analysis.findFlowGraphs();
+        flowGraphs.evaluate();
+        return flowGraphs;
+    }
+
+    /**
      * Runs the normal DFD analysis on a DFD with labels.
      *
      * @param model the DFD and data dictionary to analyze
@@ -147,6 +222,40 @@ public final class TestModels {
         // load the model data using the custom provider
         buildAnalysis(provider).initializeAnalysis();
         return new DFDModel(provider.getDataFlowDiagram(), provider.getDataDictionary());
+    }
+
+    /**
+     * Returns the path of a file of the saved transformed model of an example, e.g.
+     * {@code models/OnlineShop/default.context}.
+     *
+     * @param example  the example model
+     * @param fileName the name of the file in the model folder
+     * @return the path inside the transformation test models project
+     */
+    private static String transformedModelPath(DFDExampleModelResult example, String fileName) {
+        return TRANSFORMED_MODELS_LOCATION + "/" + example.getModelName() + "/" + fileName;
+    }
+
+    /**
+     * Loads a context DFD with the given provider, by initializing a context-aware analysis.
+     *
+     * @param provider         the provider of the DFD, data dictionary and context files
+     * @param modelProjectName the project the files are found in
+     * @param activator        the plugin activator of that project
+     * @return the loaded model with its context
+     */
+    private static ContextDataFlowDiagram loadContextModel(URIContextAwareResourceProvider provider,
+                                                           String modelProjectName,
+                                                           Class<? extends Plugin> activator) {
+        new ContextAwareDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(modelProjectName)
+                .usePluginActivator(activator)
+                .useCustomResourceProvider(provider)
+                .build()
+                .initializeAnalysis();
+
+        DFDModel model = new DFDModel(provider.getDataFlowDiagram(), provider.getDataDictionary());
+        return new ContextDataFlowDiagram(model, List.of(provider.getContext()));
     }
 
     /**
