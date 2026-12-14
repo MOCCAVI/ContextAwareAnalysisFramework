@@ -13,6 +13,13 @@ public class ContextAwareModelResourceProvider extends ContextAwareResourceProvi
     private final DataDictionary dataDictionary;
     private final Context context;
 
+    /**
+     * Creates a provider for models that are already loaded.
+     *
+     * @param dataFlowDiagram the data flow diagram
+     * @param dataDictionary  the data dictionary referenced by the diagram
+     * @param context         the context to analyze the diagram with
+     */
     public ContextAwareModelResourceProvider(DataFlowDiagram dataFlowDiagram,
                                              DataDictionary dataDictionary, Context context) {
         this.dataFlowDiagram = dataFlowDiagram;

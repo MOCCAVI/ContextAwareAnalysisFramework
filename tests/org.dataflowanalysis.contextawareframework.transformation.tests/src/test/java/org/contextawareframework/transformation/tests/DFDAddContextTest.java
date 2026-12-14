@@ -50,8 +50,12 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests the transformation of DFDs into context DFDs and back, using the DataFlowAnalysis example models.
+ */
 public class DFDAddContextTest {
 
+    // all models are loaded from the DataFlowAnalysis example models project
     private static final String EXAMPLE_MODELS_PROJECT = "org.dataflowanalysis.examplemodels";
     private static final String TUHH_LOCATION = "scenarios/dfd/TUHH-Models";
 
@@ -60,6 +64,9 @@ public class DFDAddContextTest {
     private ContextLabelFinder findContextLabels;
 
 
+    /**
+     * Creates fresh transformation objects for every test.
+     */
     @BeforeEach
     public void setUp() {
         this.addContext = new DFDAddContext();
@@ -67,6 +74,9 @@ public class DFDAddContextTest {
         this.findContextLabels = new ContextLabelFinder();
     }
 
+    /**
+     * An empty DFD should give one empty context and keep the given DFD and data dictionary.
+     */
     @Test
     public void testConvertEmptyDFD() {
         // dummy objects for dfd
@@ -90,6 +100,10 @@ public class DFDAddContextTest {
         assertSame(dd, contextDFD.getDd(), "The given data dictionary should be used, not a copy");
     }
 
+    /**
+     * Transforms OnlineShop and checks the created Location context. The context-aware analysis of the result must
+     * find the expected violation, and only because of the context.
+     */
     @Test
     public void testTransformedOnlineShopFindsExpectedViolations() {
         // OnlineShop model from the DataFlowAnalysis example models
@@ -126,6 +140,10 @@ public class DFDAddContextTest {
         assertContextCausesExpectedViolations(example, contextDFD, firstContext);
     }
 
+    /**
+     * Transforms IF-Hospital and checks the created Zone context, where many nodes share one value. The context-aware
+     * analysis of the result must find the expected violation, and only because of the context.
+     */
     @Test
     public void testTransformedHospitalFindsExpectedViolations() {
         // Hospital model from the DataFlowAnalysis example models
@@ -165,6 +183,12 @@ public class DFDAddContextTest {
         assertContextCausesExpectedViolations(example, contextDFD, firstContext);
     }
 
+    /**
+     * Transforms an example model into a context DFD and back. The restored DFD must have its original labels and
+     * the normal analysis must still find the expected violations.
+     *
+     * @param example the example model
+     */
     @ParameterizedTest
     @MethodSource("examplesWithExpectedViolations")
     public void testRoundTripKeepsExpectedViolations(DFDExampleModelResult example) {
@@ -175,12 +199,23 @@ public class DFDAddContextTest {
         assertExpectedViolations(example, constraint.findViolations(analyze(restored)));
     }
 
+    /**
+     * Transforms a TUHH model into a context DFD and back. The restored DFD must have exactly its original labels.
+     *
+     * @param modelName the TUHH variant, e.g. {@code sqshq_18}
+     */
     @ParameterizedTest
     @MethodSource("tuhhModels")
     public void testTuhhRoundTripRestoresLabels(String modelName) {
         assertRoundTripRestoresLabels(loadTuhhModel(modelName));
     }
 
+    /**
+     * Transforms a TUHH model into a context DFD. The context-aware analysis must give every node the same vertex
+     * characteristics as the normal analysis of the original model.
+     *
+     * @param modelName the TUHH variant, e.g. {@code sqshq_18}
+     */
     @Disabled("Needs a fix in ContextAwareVertex: only the sink of a flow graph gets its context characteristics")
     @ParameterizedTest
     @MethodSource("tuhhModels")
@@ -190,6 +225,8 @@ public class DFDAddContextTest {
 
     /**
      * Example models with a constraint and expected violations, used by the round-trip test.
+     *
+     * @return the example models
      */
     private static Stream<DFDExampleModelResult> examplesWithExpectedViolations() {
         return Stream.of(new OnlineShopResult(), new IFHospitalViolationResult());
@@ -197,6 +234,8 @@ public class DFDAddContextTest {
 
     /**
      * All variants of the TUHH microservice models, named like {@code sqshq_18}.
+     *
+     * @return the variant names, sorted
      */
     private static Stream<String> tuhhModels() {
         return TuhhModels.getTuhhModels().entrySet().stream()

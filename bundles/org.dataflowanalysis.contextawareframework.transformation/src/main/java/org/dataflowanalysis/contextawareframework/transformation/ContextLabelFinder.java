@@ -8,13 +8,18 @@ import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Finds the node labels of a DFD that should be moved into a context.
+ */
 public class ContextLabelFinder {
     /**
      * Identify the labels which are context-dependent and their application to DFD components.
+     * <p>
+     * Currently, every node label is treated as context-dependent.
      *
-     * @param dfd
-     * @param dataDictionary
-     * @return
+     * @param dfd            the data flow diagram whose node labels are searched
+     * @param dataDictionary the data dictionary containing the labels
+     * @return one application for each label of each node
      */
     public List<NodeContextLabelApplication> findContextLabelApplications(DataFlowDiagram dfd, DataDictionary dataDictionary) {
         // some magic to identify the labels

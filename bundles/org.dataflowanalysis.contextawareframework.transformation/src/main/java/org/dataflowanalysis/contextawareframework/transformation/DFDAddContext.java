@@ -35,12 +35,26 @@ public class DFDAddContext {
         return new ContextDataFlowDiagram(dfd, dd, List.of(context));
     }
 
+    /**
+     * Removes the given labels from their nodes.
+     *
+     * @param applications the node labels to remove
+     */
     public void removeContextLabels(List<NodeContextLabelApplication> applications) {
         for (NodeContextLabelApplication application : applications) {
             application.node().getProperties().remove(application.label());
         }
     }
 
+    /**
+     * Creates a context from the given node labels, without changing the nodes.
+     * <p>
+     * Each label type becomes a context type and each label a context value. Every node gets a context application
+     * for its context types, and the binding of each value lists the names of the nodes that had the label.
+     *
+     * @param applications the node labels to turn into context
+     * @return the created context
+     */
     public Context createContext(List<NodeContextLabelApplication> applications) {
         Context context = contextFactory.createContext();
         for (NodeContextLabelApplication application : applications) {
@@ -61,6 +75,13 @@ public class DFDAddContext {
         return context;
     }
 
+    /**
+     * Returns the context type with the given name, and creates it if the context does not have it yet.
+     *
+     * @param context  the context containing the context types
+     * @param typeName the name of the context type
+     * @return the existing or created context type
+     */
     private ContextType getOrCreateContextType(Context context, String typeName) {
         // only create context type, if not already created
         ContextType contextType = null;
@@ -78,6 +99,13 @@ public class DFDAddContext {
         return contextType;
     }
 
+    /**
+     * Returns the context value with the given name, and creates it if the context type does not have it yet.
+     *
+     * @param contextType the context type containing the values
+     * @param valueName   the name of the context value
+     * @return the existing or created context value
+     */
     private ContextValue getOrCreateContextValue(ContextType contextType, String valueName) {
         // only create context value, if not already created
         ContextValue contextValue = null;
@@ -95,6 +123,13 @@ public class DFDAddContext {
         return contextValue;
     }
 
+    /**
+     * Adds a context application that applies the context type to the node, if the context does not have it yet.
+     *
+     * @param context     the context containing the context definitions
+     * @param node        the node the context type applies to
+     * @param contextType the context type to apply
+     */
     private void addApplicationNodeIfMissing(Context context, Node node, ContextType contextType) {
         // only create a ContextApplication, if not already created in context
         for (ContextApplication existingApplication : context.getContextDefinitions()) {
@@ -110,6 +145,12 @@ public class DFDAddContext {
         context.getContextDefinitions().add(application);
     }
 
+    /**
+     * Adds a predicate that binds the node by its name, if the binding does not contain the node name yet.
+     *
+     * @param binding the binding of a context value
+     * @param node    the node to bind
+     */
     private void addNodePredicateIfMissing(ContextBinding binding, Node node) {
         // only create predicate, if node is not in the binding
         for (ContextBindingPredicate p : binding.getContextBindingPredicates()) {
@@ -123,6 +164,13 @@ public class DFDAddContext {
         binding.getContextBindingPredicates().add(predicate);
     }
 
+    /**
+     * Returns the binding of the context value, and creates it if the value does not have one yet.
+     *
+     * @param context      the context containing the bindings
+     * @param contextValue the context value to bind
+     * @return the existing or created binding
+     */
     private ContextBinding getOrCreateBinding(Context context, ContextValue contextValue) {
         // only create ContextBinding, if not already created in context
         ContextBinding binding = contextValue.getContextBinding();
@@ -134,6 +182,16 @@ public class DFDAddContext {
         return binding;
     }
 
+    /**
+     * Saves the context as a file in the same folder as the data flow diagram.
+     * <p>
+     * The DFD must have been loaded from a resource, because the file location is taken from its resource.
+     *
+     * @param context         the context to save
+     * @param dfd             the data flow diagram the context belongs to
+     * @param contextFileName the file name of the context, e.g. {@code default.context}
+     * @throws IOException if the file cannot be written
+     */
     public void save(Context context, DataFlowDiagram dfd, String contextFileName) throws IOException {
         // the resource the DFD was loaded from
         Resource dfdResource = dfd.eResource();
