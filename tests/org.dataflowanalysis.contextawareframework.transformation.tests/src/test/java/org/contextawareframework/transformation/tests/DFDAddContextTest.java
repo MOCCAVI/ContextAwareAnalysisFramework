@@ -1,17 +1,18 @@
 package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.core.AbstractVertex;
+import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dfd.DFDConfidentialityAnalysis;
 import org.dataflowanalysis.analysis.dfd.DFDDataFlowAnalysisBuilder;
-import org.dataflowanalysis.analysis.dfd.core.DFDFlowGraphCollection;
+import org.dataflowanalysis.analysis.dfd.core.DFDVertex;
 import org.dataflowanalysis.analysis.dfd.resource.DFDModelResourceProvider;
+import org.dataflowanalysis.analysis.dfd.resource.DFDResourceProvider;
 import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.analysis.dsl.result.DSLResult;
 import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
-import org.dataflowanalysis.contextawareframework.analysis.core.ContextAwareFlowGraphCollection;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
@@ -29,21 +30,30 @@ import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import org.dataflowanalysis.dfd.dataflowdiagram.dataflowdiagramFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.examplemodels.Activator;
+import org.dataflowanalysis.examplemodels.TuhhModels;
 import org.dataflowanalysis.examplemodels.results.ExpectedViolation;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.IFHospitalViolationResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DFDAddContextTest {
+
+    private static final String EXAMPLE_MODELS_PROJECT = "org.dataflowanalysis.examplemodels";
+    private static final String TUHH_LOCATION = "scenarios/dfd/TUHH-Models";
 
     private DFDAddContext addContext;
     private DFDRemoveContext removeContext;
@@ -84,11 +94,11 @@ public class DFDAddContextTest {
     public void testTransformedOnlineShopFindsExpectedViolations() {
         // OnlineShop model from the DataFlowAnalysis example models
         DFDExampleModelResult example = new OnlineShopResult();
-        DFDURIResourceProvider provider = loadExampleModel(example);
+        DFDModel model = loadExampleModel(example);
 
         // get the DataFlowDiagram and the DataDictionary
-        DataFlowDiagram dfd = provider.getDataFlowDiagram();
-        DataDictionary dd = provider.getDataDictionary();
+        DataFlowDiagram dfd = model.dfd();
+        DataDictionary dd = model.dd();
 
         // create contexts in the DFD
         List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
@@ -120,11 +130,11 @@ public class DFDAddContextTest {
     public void testTransformedHospitalFindsExpectedViolations() {
         // Hospital model from the DataFlowAnalysis example models
         DFDExampleModelResult example = new IFHospitalViolationResult();
-        DFDURIResourceProvider provider = loadExampleModel(example);
+        DFDModel model = loadExampleModel(example);
 
         // get the DataFlowDiagram and the DataDictionary
-        DataFlowDiagram dfd = provider.getDataFlowDiagram();
-        DataDictionary dd = provider.getDataDictionary();
+        DataFlowDiagram dfd = model.dfd();
+        DataDictionary dd = model.dd();
 
         // create contexts in the DFD
         List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
@@ -155,46 +165,98 @@ public class DFDAddContextTest {
         assertContextCausesExpectedViolations(example, contextDFD, firstContext);
     }
 
-    @Test
-    public void testOnlineShopRoundTripRestoresLabels() {
-        assertRoundTripRestoresLabels(new OnlineShopResult());
+    @ParameterizedTest
+    @MethodSource("examplesWithExpectedViolations")
+    public void testRoundTripKeepsExpectedViolations(DFDExampleModelResult example) {
+        DFDModel restored = assertRoundTripRestoresLabels(loadExampleModel(example));
+
+        // the restored DFD must give the same violations as the original one
+        AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
+        assertExpectedViolations(example, constraint.findViolations(analyze(restored)));
     }
 
-    @Test
-    public void testHospitalRoundTripRestoresLabels() {
-        assertRoundTripRestoresLabels(new IFHospitalViolationResult());
+    @ParameterizedTest
+    @MethodSource("tuhhModels")
+    public void testTuhhRoundTripRestoresLabels(String modelName) {
+        assertRoundTripRestoresLabels(loadTuhhModel(modelName));
+    }
+
+    @Disabled("Needs a fix in ContextAwareVertex: only the sink of a flow graph gets its context characteristics")
+    @ParameterizedTest
+    @MethodSource("tuhhModels")
+    public void testTuhhContextAnalysisKeepsVertexCharacteristics(String modelName) {
+        assertContextAnalysisKeepsVertexCharacteristics(loadTuhhModel(modelName));
     }
 
     /**
-     * Transforms an example model into a context DFD and back. Checks that every node has exactly its original labels
-     * again and that the analysis of the restored DFD still finds the expected violations.
-     *
-     * @param example the example model to transform
+     * Example models with a constraint and expected violations, used by the round-trip test.
      */
-    private void assertRoundTripRestoresLabels(DFDExampleModelResult example) {
-        DFDURIResourceProvider provider = loadExampleModel(example);
-        DataFlowDiagram dfd = provider.getDataFlowDiagram();
-        DataDictionary dd = provider.getDataDictionary();
+    private static Stream<DFDExampleModelResult> examplesWithExpectedViolations() {
+        return Stream.of(new OnlineShopResult(), new IFHospitalViolationResult());
+    }
 
+    /**
+     * All variants of the TUHH microservice models, named like {@code sqshq_18}.
+     */
+    private static Stream<String> tuhhModels() {
+        return TuhhModels.getTuhhModels().entrySet().stream()
+                .flatMap(entry -> entry.getValue().stream().map(variant -> entry.getKey() + "_" + variant))
+                .sorted();
+    }
+
+    /**
+     * Transforms a model into a context DFD and back, and checks that every node has exactly its original labels again.
+     *
+     * @param model the model to transform; it is modified in place
+     * @return the restored model
+     */
+    private DFDModel assertRoundTripRestoresLabels(DFDModel model) {
         // remember the original labels, because the transformation removes them in place
-        Map<String, Set<String>> originalLabels = labelIdsByNodeId(dfd);
+        Map<String, Set<String>> originalLabels = labelIdsByNodeId(model.dfd());
 
         // transform into a context DFD
-        List<NodeContextLabelApplication> applications = findContextLabels.findContextLabelApplications(dfd, dd);
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(dfd, dd, applications);
+        ContextDataFlowDiagram contextDFD = transform(model);
         assertLabelsRemoved(contextDFD);
 
         // transform back into a DFD with labels
         DFDModel restored = removeContext.createDataFlowDiagram(contextDFD);
-        assertSame(dfd, restored.dfd(), "The given DFD should be restored, not a copy");
-        assertSame(dd, restored.dd(), "The data dictionary should stay the same");
+        assertSame(model.dfd(), restored.dfd(), "The given DFD should be restored, not a copy");
+        assertSame(model.dd(), restored.dd(), "The data dictionary should stay the same");
 
         // every node must have exactly its original labels again
         assertEquals(originalLabels, labelIdsByNodeId(restored.dfd()));
+        return restored;
+    }
 
-        // the restored DFD must give the same violations as the original one
-        List<DSLResult> violations = analyze(example, restored);
-        assertExpectedViolations(example, violations);
+    /**
+     * Transforms a model into a context DFD and checks that the context-aware analysis of the context DFD sees the
+     * same vertex characteristics as the analysis of the original model.
+     *
+     * @param model the model to transform; it is modified in place
+     */
+    private void assertContextAnalysisKeepsVertexCharacteristics(DFDModel model) {
+        // analyze the original model first, because the transformation removes the labels in place
+        Map<String, Set<String>> originalCharacteristics = vertexCharacteristicsByNodeId(analyze(model));
+
+        // transform into a context DFD
+        ContextDataFlowDiagram contextDFD = transform(model);
+        assertLabelsRemoved(contextDFD);
+
+        // the context-aware analysis must see the same vertex characteristics as the original analysis
+        FlowGraphCollection contextFlowGraphs = analyzeWithContext(contextDFD, contextDFD.getContexts().getFirst());
+        assertEquals(originalCharacteristics, vertexCharacteristicsByNodeId(contextFlowGraphs));
+    }
+
+    /**
+     * Transforms a model into a context DFD, moving all node labels into one context.
+     *
+     * @param model the model to transform; it is modified in place
+     * @return the context DFD
+     */
+    private ContextDataFlowDiagram transform(DFDModel model) {
+        List<NodeContextLabelApplication> applications =
+                findContextLabels.findContextLabelApplications(model.dfd(), model.dd());
+        return addContext.createContextDataFlowDiagram(model.dfd(), model.dd(), applications);
     }
 
     /**
@@ -218,6 +280,22 @@ public class DFDAddContextTest {
                 .collect(Collectors.toMap(Node::getId, node -> node.getProperties().stream()
                         .map(Label::getId)
                         .collect(Collectors.toSet())));
+    }
+
+    /**
+     * Collects for each node in the evaluated flow graphs its vertex characteristics, written as {@code Type.Value}.
+     *
+     * @param flowGraphs the evaluated flow graphs
+     * @return the vertex characteristics per node ID
+     */
+    private static Map<String, Set<String>> vertexCharacteristicsByNodeId(FlowGraphCollection flowGraphs) {
+        return flowGraphs.getTransposeFlowGraphs().stream()
+                .<AbstractVertex<?>>flatMap(flowGraph -> flowGraph.getVertices().stream())
+                .map(DFDVertex.class::cast)
+                .collect(Collectors.groupingBy(vertex -> vertex.getReferencedElement().getId(),
+                        Collectors.flatMapping(vertex -> vertex.getAllVertexCharacteristics().stream()
+                                        .map(characteristic -> characteristic.getTypeName() + "." + characteristic.getValueName()),
+                                Collectors.toSet())));
     }
 
     /**
@@ -247,13 +325,13 @@ public class DFDAddContextTest {
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
 
         // analyze the transformed DFD which should find the expected violations with the constraint
-        List<DSLResult> violations = analyzeWithContext(example, contextDFD, context, constraint);
+        List<DSLResult> violations = constraint.findViolations(analyzeWithContext(contextDFD, context));
         assertFalse(violations.isEmpty());
         assertExpectedViolations(example, violations);
 
         // without the context the nodes have no labels, so the violations must disappear
         Context emptyContext = ContextFactory.eINSTANCE.createContext();
-        List<DSLResult> violationsWithoutContext = analyzeWithContext(example, contextDFD, emptyContext, constraint);
+        List<DSLResult> violationsWithoutContext = constraint.findViolations(analyzeWithContext(contextDFD, emptyContext));
         assertTrue(violationsWithoutContext.isEmpty(), "The violations should come from the context");
     }
 
@@ -289,71 +367,92 @@ public class DFDAddContextTest {
      * Loads the data flow diagram and data dictionary of an example model.
      *
      * @param example the example model to load
-     * @return the provider containing the loaded models
+     * @return the loaded model
      */
-    private static DFDURIResourceProvider loadExampleModel(DFDExampleModelResult example) {
+    private static DFDModel loadExampleModel(DFDExampleModelResult example) {
+        return loadModel(example.getDataFlowDiagram(), example.getDataDictionary());
+    }
+
+    /**
+     * Loads a variant of the TUHH microservice models.
+     *
+     * @param modelName the name of the variant, e.g. {@code sqshq_18}
+     * @return the loaded model
+     */
+    private static DFDModel loadTuhhModel(String modelName) {
+        // e.g. sqshq_18 lies in TUHH-Models/sqshq/
+        String repository = modelName.substring(0, modelName.lastIndexOf('_'));
+        String path = TUHH_LOCATION + "/" + repository + "/" + modelName;
+        return loadModel(path + ".dataflowdiagram", path + ".datadictionary");
+    }
+
+    /**
+     * Loads a data flow diagram and its data dictionary from the DataFlowAnalysis example models.
+     *
+     * @param dataFlowDiagram the path of the data flow diagram inside the example models project
+     * @param dataDictionary  the path of the data dictionary inside the example models project
+     * @return the loaded model
+     */
+    private static DFDModel loadModel(String dataFlowDiagram, String dataDictionary) {
         // create own provider
         var provider = new DFDURIResourceProvider(
-                ResourceUtils.createRelativePluginURI(example.getDataFlowDiagram(), example.getModelProjectName()),
-                ResourceUtils.createRelativePluginURI(example.getDataDictionary(), example.getModelProjectName()));
+                ResourceUtils.createRelativePluginURI(dataFlowDiagram, EXAMPLE_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(dataDictionary, EXAMPLE_MODELS_PROJECT));
 
         // load the model data using the custom provider
-        DFDConfidentialityAnalysis analysis = new DFDDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(example.getModelProjectName())
-                .usePluginActivator(example.getPluginActivator())
-                .useCustomResourceProvider(provider)
-                .build();
+        buildAnalysis(provider).initializeAnalysis();
+        return new DFDModel(provider.getDataFlowDiagram(), provider.getDataDictionary());
+    }
 
+    /**
+     * Runs the normal DFD analysis on a DFD with labels.
+     *
+     * @param model the DFD and data dictionary to analyze
+     * @return the evaluated flow graphs
+     */
+    private static FlowGraphCollection analyze(DFDModel model) {
+        DFDConfidentialityAnalysis analysis = buildAnalysis(new DFDModelResourceProvider(model.dd(), model.dfd()));
         analysis.initializeAnalysis();
-        return provider;
+
+        FlowGraphCollection flowGraphs = analysis.findFlowGraphs();
+        flowGraphs.evaluate();
+        return flowGraphs;
     }
 
     /**
      * Runs the context-aware analysis on a transformed DFD with the given context.
      *
-     * @param example    the example model the DFD was loaded from
      * @param contextDFD the transformed DFD
      * @param context    the context to analyze with
-     * @param constraint the constraint to check
-     * @return the violations of the constraint
+     * @return the evaluated flow graphs
      */
-    private static List<DSLResult> analyzeWithContext(DFDExampleModelResult example, ContextDataFlowDiagram contextDFD,
-                                                      Context context, AnalysisConstraint constraint) {
+    private static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagram contextDFD, Context context) {
         var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getDfd(), contextDFD.getDd(), context);
 
         ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(example.getModelProjectName())
-                .usePluginActivator(example.getPluginActivator())
+                .modelProjectName(EXAMPLE_MODELS_PROJECT)
+                .usePluginActivator(Activator.class)
                 .useCustomResourceProvider(contextProvider)
                 .build();
 
         contextAnalysis.initializeAnalysis();
 
-        ContextAwareFlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
+        FlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
         flowGraphs.evaluate();
-        return constraint.findViolations(flowGraphs);
+        return flowGraphs;
     }
 
     /**
-     * Runs the normal DFD analysis on a DFD with labels and checks the first constraint of the example model.
+     * Builds the normal DFD analysis for the example models project.
      *
-     * @param example the example model the DFD was loaded from
-     * @param model   the DFD and data dictionary to analyze
-     * @return the violations of the constraint
+     * @param provider the provider of the DFD and data dictionary
+     * @return the analysis, not yet initialized
      */
-    private static List<DSLResult> analyze(DFDExampleModelResult example, DFDModel model) {
-        var provider = new DFDModelResourceProvider(model.dd(), model.dfd());
-
-        DFDConfidentialityAnalysis analysis = new DFDDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(example.getModelProjectName())
-                .usePluginActivator(example.getPluginActivator())
+    private static DFDConfidentialityAnalysis buildAnalysis(DFDResourceProvider provider) {
+        return new DFDDataFlowAnalysisBuilder().standalone()
+                .modelProjectName(EXAMPLE_MODELS_PROJECT)
+                .usePluginActivator(Activator.class)
                 .useCustomResourceProvider(provider)
                 .build();
-
-        analysis.initializeAnalysis();
-
-        DFDFlowGraphCollection flowGraphs = analysis.findFlowGraphs();
-        flowGraphs.evaluate();
-        return example.getDSLConstraints().getFirst().findViolations(flowGraphs);
     }
 }
