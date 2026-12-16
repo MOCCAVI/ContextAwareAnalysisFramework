@@ -11,9 +11,10 @@ import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowA
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
 import org.dataflowanalysis.contextawareframework.analysis.resource.URIContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
-import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
+import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
+import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
 import org.dataflowanalysis.examplemodels.Activator;
@@ -100,20 +101,20 @@ public final class TestModels {
      * @param model the model to transform; it is modified in place
      * @return the context DFD
      */
-    public static ContextDataFlowDiagram transform(DFDModel model) {
+    public static ContextDataFlowDiagramUtil transform(DFDModel model) {
         List<ContextLabelApplication> applications = new ContextLabelFinder().findContextLabelApplications(model);
         return new DFDAddContext().createContextDataFlowDiagram(model, applications);
     }
 
     /**
-     * Saves a context DFD into a folder with {@link DFDAddContext#save(ContextDataFlowDiagram, URI)}.
+     * Saves a context DFD into a folder with {@link DFDSaveContext#save(ContextDataFlowDiagramUtil, URI)}.
      *
      * @param contextDFD the context DFD to save
      * @param folder     the folder to save into
      * @throws IOException if a file cannot be written
      */
-    public static void save(ContextDataFlowDiagram contextDFD, Path folder) throws IOException {
-        new DFDAddContext().save(contextDFD, URI.createFileURI(folder.toAbsolutePath().normalize().toString()));
+    public static void save(ContextDataFlowDiagramUtil contextDFD, Path folder) throws IOException {
+        new DFDSaveContext().save(contextDFD, URI.createFileURI(folder.toAbsolutePath().normalize().toString()));
     }
 
     /**
@@ -122,12 +123,12 @@ public final class TestModels {
      * @param folder the folder with the saved files
      * @return the loaded model with its first context
      */
-    public static ContextDataFlowDiagram loadSavedModel(Path folder) {
+    public static ContextDataFlowDiagramUtil loadSavedModel(Path folder) {
         URI folderUri = URI.createFileURI(folder.toAbsolutePath().normalize().toString());
         return loadContextModel(new URIContextAwareResourceProvider(
-                folderUri.appendSegment(DFDAddContext.DATA_FLOW_DIAGRAM_FILE),
-                folderUri.appendSegment(DFDAddContext.DATA_DICTIONARY_FILE),
-                folderUri.appendSegment(DFDAddContext.CONTEXT_FILE)), EXAMPLE_MODELS_PROJECT, Activator.class);
+                folderUri.appendSegment(DFDSaveContext.DATA_FLOW_DIAGRAM_FILE),
+                folderUri.appendSegment(DFDSaveContext.DATA_DICTIONARY_FILE),
+                folderUri.appendSegment(DFDSaveContext.CONTEXT_FILE)), EXAMPLE_MODELS_PROJECT, Activator.class);
     }
 
     /**
@@ -136,13 +137,13 @@ public final class TestModels {
      * @param example the example model whose transformed model is loaded
      * @return the loaded model with its context
      */
-    public static ContextDataFlowDiagram loadTransformedModel(DFDExampleModelResult example) {
+    public static ContextDataFlowDiagramUtil loadTransformedModel(DFDExampleModelResult example) {
         return loadContextModel(new URIContextAwareResourceProvider(
-                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDAddContext.DATA_FLOW_DIAGRAM_FILE),
+                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDSaveContext.DATA_FLOW_DIAGRAM_FILE),
                         TRANSFORMED_MODELS_PROJECT),
-                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDAddContext.DATA_DICTIONARY_FILE),
+                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDSaveContext.DATA_DICTIONARY_FILE),
                         TRANSFORMED_MODELS_PROJECT),
-                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDAddContext.CONTEXT_FILE),
+                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDSaveContext.CONTEXT_FILE),
                         TRANSFORMED_MODELS_PROJECT)), TRANSFORMED_MODELS_PROJECT, TRANSFORMED_MODELS_ACTIVATOR);
     }
 
@@ -157,9 +158,9 @@ public final class TestModels {
         ContextAwareDataFlowAnalysis analysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(TRANSFORMED_MODELS_PROJECT)
                 .usePluginActivator(TRANSFORMED_MODELS_ACTIVATOR)
-                .useDataFlowDiagram(transformedModelPath(example, DFDAddContext.DATA_FLOW_DIAGRAM_FILE))
-                .useDataDictionary(transformedModelPath(example, DFDAddContext.DATA_DICTIONARY_FILE))
-                .useContext(transformedModelPath(example, DFDAddContext.CONTEXT_FILE))
+                .useDataFlowDiagram(transformedModelPath(example, DFDSaveContext.DATA_FLOW_DIAGRAM_FILE))
+                .useDataDictionary(transformedModelPath(example, DFDSaveContext.DATA_DICTIONARY_FILE))
+                .useContext(transformedModelPath(example, DFDSaveContext.CONTEXT_FILE))
                 .build();
         analysis.initializeAnalysis();
 
@@ -190,7 +191,7 @@ public final class TestModels {
      * @param context    the context to analyze with
      * @return the evaluated flow graphs
      */
-    public static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagram contextDFD, Context context) {
+    public static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
         var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getModel(), context);
 
         ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
@@ -244,9 +245,9 @@ public final class TestModels {
      * @param activator        the plugin activator of that project
      * @return the loaded model with its context
      */
-    private static ContextDataFlowDiagram loadContextModel(URIContextAwareResourceProvider provider,
-                                                           String modelProjectName,
-                                                           Class<? extends Plugin> activator) {
+    private static ContextDataFlowDiagramUtil loadContextModel(URIContextAwareResourceProvider provider,
+                                                               String modelProjectName,
+                                                               Class<? extends Plugin> activator) {
         new ContextAwareDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(modelProjectName)
                 .usePluginActivator(activator)
@@ -255,7 +256,7 @@ public final class TestModels {
                 .initializeAnalysis();
 
         DFDModel model = new DFDModel(provider.getDataFlowDiagram(), provider.getDataDictionary());
-        return new ContextDataFlowDiagram(model, List.of(provider.getContext()));
+        return new ContextDataFlowDiagramUtil(model, List.of(provider.getContext()));
     }
 
     /**

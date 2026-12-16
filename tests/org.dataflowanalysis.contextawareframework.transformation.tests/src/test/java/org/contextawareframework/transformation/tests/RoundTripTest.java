@@ -1,7 +1,7 @@
 package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
-import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
+import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.contextawareframework.transformation.DFDRemoveContext;
 import org.dataflowanalysis.dfd.datadictionary.Label;
@@ -74,7 +74,7 @@ public class RoundTripTest {
         Map<String, Set<String>> originalLabels = labelIdsByNodeId(model.dfd());
 
         // transform into a context DFD
-        ContextDataFlowDiagram contextDFD = TestModels.transform(model);
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         assertLabelsRemoved(contextDFD);
 
         // transform back into a DFD with labels

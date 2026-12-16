@@ -3,8 +3,8 @@ package org.contextawareframework.transformation.tests;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
-import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
-import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
+import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
+import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.eclipse.emf.ecore.resource.Resource;
@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests saving context DFDs with {@link DFDAddContext#save}, and the saved transformed example models in the
+ * Tests saving context DFDs with {@link DFDSaveContext#save}, and the saved transformed example models in the
  * transformation test models project.
  */
 public class SaveTest {
@@ -45,7 +45,7 @@ public class SaveTest {
     @ParameterizedTest
     @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
     public void testSavedModelKeepsExpectedViolations(DFDExampleModelResult example) throws IOException {
-        ContextDataFlowDiagram loaded = assertSavedModelCanBeLoaded(TestModels.loadExampleModel(example));
+        ContextDataFlowDiagramUtil loaded = assertSavedModelCanBeLoaded(TestModels.loadExampleModel(example));
 
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
         Context context = loaded.getContexts().getFirst();
@@ -77,7 +77,7 @@ public class SaveTest {
     public void testSavedFilesMatchTestModels(DFDExampleModelResult example) throws IOException {
         TestModels.save(TestModels.transform(TestModels.loadExampleModel(example)), folder);
 
-        ContextDataFlowDiagram testModel = TestModels.loadTransformedModel(example);
+        ContextDataFlowDiagramUtil testModel = TestModels.loadTransformedModel(example);
         List<Resource> testModelResources = List.of(testModel.getDfd().eResource(), testModel.getDd().eResource(),
                 testModel.getContexts().getFirst().eResource());
 
@@ -109,16 +109,16 @@ public class SaveTest {
      * @return the loaded model
      * @throws IOException if a file cannot be written
      */
-    private ContextDataFlowDiagram assertSavedModelCanBeLoaded(DFDModel model) throws IOException {
-        ContextDataFlowDiagram contextDFD = TestModels.transform(model);
+    private ContextDataFlowDiagramUtil assertSavedModelCanBeLoaded(DFDModel model) throws IOException {
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         TestModels.save(contextDFD, folder);
 
-        for (String fileName : List.of(DFDAddContext.DATA_FLOW_DIAGRAM_FILE, DFDAddContext.DATA_DICTIONARY_FILE,
-                DFDAddContext.CONTEXT_FILE)) {
+        for (String fileName : List.of(DFDSaveContext.DATA_FLOW_DIAGRAM_FILE, DFDSaveContext.DATA_DICTIONARY_FILE,
+                DFDSaveContext.CONTEXT_FILE)) {
             assertTrue(Files.isRegularFile(folder.resolve(fileName)), fileName + " should have been saved");
         }
 
-        ContextDataFlowDiagram loaded = TestModels.loadSavedModel(folder);
+        ContextDataFlowDiagramUtil loaded = TestModels.loadSavedModel(folder);
         Context context = contextDFD.getContexts().getFirst();
         Context loadedContext = loaded.getContexts().getFirst();
 

@@ -3,7 +3,7 @@ package org.contextawareframework.transformation.tests;
 import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dfd.core.DFDVertex;
-import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
+import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -45,7 +45,7 @@ public class ContextAnalysisEquivalenceTest {
         Map<String, Set<String>> originalCharacteristics = vertexCharacteristicsByNodeId(TestModels.analyze(model));
 
         // transform into a context DFD
-        ContextDataFlowDiagram contextDFD = TestModels.transform(model);
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         assertLabelsRemoved(contextDFD);
 
         // the context-aware analysis must see the same vertex characteristics as the original analysis

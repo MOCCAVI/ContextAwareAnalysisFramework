@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * A data flow diagram whose node labels were moved into contexts, together with its data dictionary and contexts.
  */
-public class ContextDataFlowDiagram {
+public class ContextDataFlowDiagramUtil {
     private final DFDModel model;
     private final List<Context> contexts;
 
@@ -20,7 +20,7 @@ public class ContextDataFlowDiagram {
      * @param model    the data flow diagram and its data dictionary
      * @param contexts the contexts of the diagram; the list is copied
      */
-    public ContextDataFlowDiagram(DFDModel model, List<Context> contexts) {
+    public ContextDataFlowDiagramUtil(DFDModel model, List<Context> contexts) {
         this.model = model;
         this.contexts = new ArrayList<>(contexts);
     }

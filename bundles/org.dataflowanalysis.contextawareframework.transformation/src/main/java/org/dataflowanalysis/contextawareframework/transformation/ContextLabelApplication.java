@@ -12,27 +12,14 @@ import org.dataflowanalysis.dfd.datadictionary.LabelType;
 public sealed interface ContextLabelApplication
         permits NodeContextLabelApplication, BehaviorContextLabelApplication, FlowContextLabelApplication {
 
-    /**
-     * Returns the label that becomes a context value.
-     *
-     * @return the label
-     */
     Label label();
 
-    /**
-     * Returns the name of the context type, which is the name of the label type.
-     *
-     * @return the name of the label type, e.g. {@code Location}
-     */
+
     default String contextType() {
         return ((LabelType) label().eContainer()).getEntityName();
     }
 
-    /**
-     * Returns the name of the context value, which is the name of the label.
-     *
-     * @return the name of the label, e.g. {@code nonEU}
-     */
+
     default String contextValue() {
         return label().getEntityName();
     }

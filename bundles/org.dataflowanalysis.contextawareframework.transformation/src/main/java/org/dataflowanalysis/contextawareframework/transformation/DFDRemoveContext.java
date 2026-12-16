@@ -31,7 +31,7 @@ public class DFDRemoveContext {
      *                                       that {@link DFDAddContext} does not create
      * @throws IllegalStateException         if a context value has no matching label in the data dictionary
      */
-    public DFDModel createDataFlowDiagram(ContextDataFlowDiagram contextDFD) {
+    public DFDModel createDataFlowDiagram(ContextDataFlowDiagramUtil contextDFD) {
         Context context = contextDFD.getContexts().getFirst();
         DataDictionary dd = contextDFD.getDd();
 

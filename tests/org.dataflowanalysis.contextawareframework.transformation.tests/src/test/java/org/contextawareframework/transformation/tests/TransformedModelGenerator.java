@@ -20,9 +20,7 @@ public final class TransformedModelGenerator {
     private static final Path TEST_MODELS_PROJECT = Path.of("../org.dataflowanalysis.contextawareframework.transformation.testmodels");
     private static final Path MODELS_FOLDER = TEST_MODELS_PROJECT.resolve("src/main/resources/models");
 
-    /**
-     * Only a main method, no instances.
-     */
+
     private TransformedModelGenerator() {
     }
 

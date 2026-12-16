@@ -6,7 +6,7 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextFacto
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
-import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
+import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
@@ -62,7 +62,7 @@ public class DFDAddContextTest {
         DFDModel model = new DFDModel(dfd, dd);
 
         List<ContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
+        ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         Context firstContext = contextDFD.getContexts().getFirst();
 
         assertTrue(applications.isEmpty(), "An empty DFD should not contain context label applications");
@@ -91,7 +91,7 @@ public class DFDAddContextTest {
         List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
         assertEquals(2, applications.size(), "OnlineShop should have two node labels: User -> EU and Database -> nonEU");
 
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
+        ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -127,7 +127,7 @@ public class DFDAddContextTest {
         List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
         assertEquals(14, applications.size(), "Each of the 14 Hospital nodes should have one Zone label");
 
-        ContextDataFlowDiagram contextDFD = addContext.createContextDataFlowDiagram(model, applications);
+        ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -175,7 +175,7 @@ public class DFDAddContextTest {
      * @param context    the context created by the transformation
      */
     private static void assertContextCausesExpectedViolations(DFDExampleModelResult example,
-                                                              ContextDataFlowDiagram contextDFD, Context context) {
+                                                              ContextDataFlowDiagramUtil contextDFD, Context context) {
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
 
         // analyze the transformed DFD which should find the expected violations with the constraint

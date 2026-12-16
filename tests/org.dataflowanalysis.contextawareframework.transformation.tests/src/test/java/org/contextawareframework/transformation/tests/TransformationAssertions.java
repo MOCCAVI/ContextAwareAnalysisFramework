@@ -2,7 +2,7 @@ package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.dsl.result.DSLResult;
-import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagram;
+import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.examplemodels.results.ExpectedViolation;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 
@@ -26,7 +26,7 @@ public final class TransformationAssertions {
      *
      * @param contextDFD the transformed DFD
      */
-    public static void assertLabelsRemoved(ContextDataFlowDiagram contextDFD) {
+    public static void assertLabelsRemoved(ContextDataFlowDiagramUtil contextDFD) {
         assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
                 "All node labels should have been moved into the context");
     }
