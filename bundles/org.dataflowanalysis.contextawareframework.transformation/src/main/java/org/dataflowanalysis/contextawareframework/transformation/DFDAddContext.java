@@ -1,6 +1,8 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.*;
+import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication.BehaviorContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication.NodeContextLabelApplication;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 
 import java.util.List;
@@ -30,7 +32,7 @@ public class DFDAddContext {
     /**
      * Removes the given labels from their DFD elements.
      * <p>
-     * Currently only node labels are removed; behavior and flow labels stay in the model.
+     * Currently only node labels are removed; behavior labels stay in the model.
      *
      * @param applications the labels to remove
      */
@@ -39,9 +41,8 @@ public class DFDAddContext {
             switch (application) {
                 case NodeContextLabelApplication nodeApplication ->
                         nodeApplication.node().getProperties().remove(nodeApplication.label());
-                // behavior and flow labels are not moved into the context yet
+                // behavior is not moved into the context yet
                 case BehaviorContextLabelApplication behaviorApplication -> { }
-                case FlowContextLabelApplication flowApplication -> { }
             }
         }
     }
@@ -49,7 +50,7 @@ public class DFDAddContext {
     /**
      * Creates a context from the given labels, without changing the DFD.
      * <p>
-     * Currently only node labels are turned into context; behavior and flow labels are skipped.
+     * Currently only node labels are turned into context; behavior labels are skipped.
      *
      * @param applications the labels to turn into context
      * @return the created context
@@ -59,9 +60,8 @@ public class DFDAddContext {
         for (ContextLabelApplication application : applications) {
             switch (application) {
                 case NodeContextLabelApplication nodeApplication -> addNodeContext(context, nodeApplication);
-                // behavior and flow labels are not turned into context yet
+                // behavior labels are not turned into context yet
                 case BehaviorContextLabelApplication behaviorApplication -> { }
-                case FlowContextLabelApplication flowApplication -> { }
             }
         }
 

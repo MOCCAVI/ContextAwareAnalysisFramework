@@ -1,5 +1,6 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
+import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication.NodeContextLabelApplication;
 import org.dataflowanalysis.dfd.datadictionary.Label;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 
