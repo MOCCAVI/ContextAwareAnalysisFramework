@@ -9,10 +9,12 @@ import org.dataflowanalysis.analysis.dfd.resource.DFDURIResourceProvider;
 import org.dataflowanalysis.analysis.utils.ResourceUtils;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysis;
 import org.dataflowanalysis.contextawareframework.analysis.ContextAwareDataFlowAnalysisBuilder;
+import org.dataflowanalysis.contextawareframework.analysis.core.ContextAwareFlowGraphCollection;
 import org.dataflowanalysis.contextawareframework.analysis.resource.URIContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
+import org.dataflowanalysis.contextawareframework.transformation.ContextVariantGenerator;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
@@ -182,8 +184,38 @@ public final class TestModels {
         return flowGraphs;
     }
 
-     // Runs the context-aware analysis on a transformed DFD with the given context.
-     public static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
+    /**
+     * Runs the context-aware analysis on a transformed DFD with the given context.
+     *
+     * @param contextDFD the transformed DFD
+     * @param context    the context to analyze the DFD with
+     * @return the evaluated flow graphs
+     */
+    public static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
+        FlowGraphCollection flowGraphs = initializeContextAnalysis(contextDFD, context).findFlowGraphs();
+        flowGraphs.evaluate();
+        return flowGraphs;
+    }
+
+    /**
+     * Runs the context-aware analysis on a transformed DFD with the given context, and explores the values of its
+     * unbound context types.
+     *
+     * @param contextDFD the transformed DFD
+     * @param context    the context to analyze the DFD with, e.g. with context types unbound by
+     *                   {@link ContextVariantGenerator#unbindContextTypes}
+     * @return the evaluated flow graphs, one copy of each flow graph per combination of explored context values
+     */
+    public static FlowGraphCollection analyzeExploringContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
+        ContextAwareFlowGraphCollection flowGraphs = initializeContextAnalysis(contextDFD, context).findFlowGraphs()
+                .exploreContext();
+        flowGraphs.evaluate();
+        return flowGraphs;
+    }
+
+    // Builds and initializes the context-aware analysis for a transformed DFD with the given context
+    private static ContextAwareDataFlowAnalysis initializeContextAnalysis(ContextDataFlowDiagramUtil contextDFD,
+            Context context) {
         var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getModel(), context);
 
         ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
@@ -193,10 +225,7 @@ public final class TestModels {
                 .build();
 
         contextAnalysis.initializeAnalysis();
-
-        FlowGraphCollection flowGraphs = contextAnalysis.findFlowGraphs();
-        flowGraphs.evaluate();
-        return flowGraphs;
+        return contextAnalysis;
     }
 
     // Loads a data flow diagram and its data dictionary from the DataFlowAnalysis example models
