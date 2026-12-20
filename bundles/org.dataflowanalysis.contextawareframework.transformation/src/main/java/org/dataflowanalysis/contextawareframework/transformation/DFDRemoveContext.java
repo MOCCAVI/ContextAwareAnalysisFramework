@@ -27,7 +27,7 @@ public class DFDRemoveContext {
      *                                       nor a data context application
      * @throws IllegalStateException         if a context value has no matching label in the data dictionary
      */
-    public DataFlowDiagramAndDictionary createDataFlowDiagram(ContextDataFlowDiagramUtil contextDFD) {
+    public DataFlowDiagramAndDictionary retransformToOriginalDFD(ContextDataFlowDiagramUtil contextDFD) {
         Context context = contextDFD.getContexts().getFirst();
         DataDictionary dd = contextDFD.getDd();
 

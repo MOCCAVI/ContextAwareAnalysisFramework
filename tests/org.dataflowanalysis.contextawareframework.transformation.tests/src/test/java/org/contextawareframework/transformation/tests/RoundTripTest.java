@@ -72,7 +72,7 @@ public class RoundTripTest {
         assertLabelsRemoved(contextDFD);
 
         // transform back into a DFD with labels
-        DataFlowDiagramAndDictionary restored = removeContext.createDataFlowDiagram(contextDFD);
+        DataFlowDiagramAndDictionary restored = removeContext.retransformToOriginalDFD(contextDFD);
         assertSame(model, restored, "The given model should be restored, not a copy");
 
         // every node must have exactly its original labels again
