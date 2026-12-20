@@ -69,15 +69,7 @@ public class DFDAddContext {
         }
     }
 
-    /**
-     * Adds the label of a node to the context.
-     * <p>
-     * The label type becomes a context type and the label a context value. The node gets a context application
-     * for the context type, and the binding of the value lists the name of the node.
-     *
-     * @param context     the context to add to
-     * @param application the node label to turn into context
-     */
+    // Adds the label of a node to the context
     private void addNodeContext(Context context, NodeContextLabelApplication application) {
         Node node = application.node();
 
@@ -93,13 +85,7 @@ public class DFDAddContext {
         addNodePredicateIfMissing(binding, node);
     }
 
-    /**
-     * Returns the context type with the given name, and creates it if the context does not have it yet.
-     *
-     * @param context  the context containing the context types
-     * @param typeName the name of the context type
-     * @return the existing or created context type
-     */
+    // Returns the context type with the given name, and creates it if the context does not have it yet
     private ContextType getOrCreateContextType(Context context, String typeName) {
         // only create context type, if not already created
         for (ContextType existingType : context.getContextTypes()) {
@@ -115,13 +101,7 @@ public class DFDAddContext {
         return contextType;
     }
 
-    /**
-     * Returns the context value with the given name, and creates it if the context type does not have it yet.
-     *
-     * @param contextType the context type containing the values
-     * @param valueName   the name of the context value
-     * @return the existing or created context value
-     */
+    // Returns the context value with the given name, and creates it if the context type does not have it yet
     private ContextValue getOrCreateContextValue(ContextType contextType, String valueName) {
         // only create context value, if not already created
         for (ContextValue existingValue : contextType.getContextValue()) {
@@ -137,13 +117,7 @@ public class DFDAddContext {
         return contextValue;
     }
 
-    /**
-     * Adds a context application that applies the context type to the node, if the context does not have it yet.
-     *
-     * @param context     the context containing the context definitions
-     * @param node        the node the context type applies to
-     * @param contextType the context type to apply
-     */
+    // Adds a context application that applies the context type to the node, if the context does not have it yet
     private void addNodeApplicationIfMissing(Context context, Node node, ContextType contextType) {
         // only create a context application, if not already created in the context
         for (ContextApplication existingApplication : context.getContextDefinitions()) {
@@ -160,12 +134,7 @@ public class DFDAddContext {
         context.getContextDefinitions().add(application);
     }
 
-    /**
-     * Adds a predicate that binds the node by its name, if the binding does not contain the node name yet.
-     *
-     * @param binding the binding of a context value
-     * @param node    the node to bind
-     */
+    // Adds a predicate that binds the node by its name, if the binding does not contain the node name yet
     private void addNodePredicateIfMissing(ContextBinding binding, Node node) {
         // only create predicate, if node is not in the binding
         for (ContextBindingPredicate predicate : binding.getContextBindingPredicates()) {
@@ -180,13 +149,7 @@ public class DFDAddContext {
         binding.getContextBindingPredicates().add(predicate);
     }
 
-    /**
-     * Returns the binding of the context value, and creates it if the value does not have one yet.
-     *
-     * @param context      the context containing the bindings
-     * @param contextValue the context value to bind
-     * @return the existing or created binding
-     */
+    // Returns the binding of the context value, and creates it if the value does not have one yet
     private ContextBinding getOrCreateBinding(Context context, ContextValue contextValue) {
         // only create ContextBinding, if not already created in context
         ContextBinding binding = contextValue.getContextBinding();

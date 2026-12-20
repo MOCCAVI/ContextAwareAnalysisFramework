@@ -42,6 +42,7 @@ public class DFDRemoveContext {
         return contextDFD.getModel();
     }
 
+    // Add the missing node labels to the dfd again
     private void addNodeLabels(DFDNodeContextApplication nodeApplication, DataDictionary dd) {
         Node node = nodeApplication.getNode();
         ContextType contextType = nodeApplication.getContextType();
@@ -55,13 +56,7 @@ public class DFDRemoveContext {
     }
 
 
-    /**
-     * Checks whether the binding of the context value contains the name of the node.
-     *
-     * @param contextValue the context value
-     * @param node         the node
-     * @return {@code true} if the value is bound to the node
-     */
+    // Checks whether the binding of the context value contains the name of the node
     private boolean labelIsBoundToNode(ContextValue contextValue, Node node) {
         ContextBinding binding = contextValue.getContextBinding();
 
@@ -72,7 +67,6 @@ public class DFDRemoveContext {
 
         for (ContextBindingPredicate predicate : binding.getContextBindingPredicates()) {
             if (!(predicate instanceof NodeNameContextBindingPredicate nodeNamePredicate)) {
-                // throw new UnsupportedOperationException("Only node name predicates can be turned into labels: " + predicate);
                 // skip the behaviors for now
                 // TODO: integrate behaviors here
                 continue;
@@ -87,15 +81,7 @@ public class DFDRemoveContext {
         return false;
     }
 
-    /**
-     * Finds the label in the data dictionary that belongs to the context value.
-     *
-     * @param dd           the data dictionary containing the labels
-     * @param contextType  the context type, named like the label type
-     * @param contextValue the context value, named like the label
-     * @return the original label
-     * @throws IllegalStateException if the data dictionary has no such label
-     */
+    // Finds the label in the data dictionary that belongs to the context value
     private Label findLabel(DataDictionary dd, ContextType contextType, ContextValue contextValue) {
         // reuse the original label, DFDAddContext leaves the data dictionary unchanged
         for (LabelType labelType : dd.getLabelTypes()) {
@@ -111,12 +97,6 @@ public class DFDRemoveContext {
         throw new IllegalStateException("The data dictionary has no label " + contextType.getName() + "." + contextValue.getName());
     }
 
-    /**
-     * Adds the label to the node, if the node does not have it yet.
-     *
-     * @param node  the node
-     * @param label the label to add
-     */
     private void addLabelIfMissing(Node node, Label label) {
         // only add the label, if the node does not have it already
         if (!node.getProperties().contains(label)) {

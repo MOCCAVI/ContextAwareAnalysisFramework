@@ -81,15 +81,7 @@ public class DFDSaveContext {
         }
     }
 
-    /**
-     * Moves a model into a file: its resource gets the new location, or a new resource is created if the model is
-     * not in a resource yet.
-     *
-     * @param root        the root object of the model
-     * @param uri         the location of the file
-     * @param resourceSet the resource set for a new resource
-     * @return the resource of the model at the new location
-     */
+    // Moves a model into a file: its resource gets the new location, or a new resource is created if the model is not in a resource yet
     private Resource moveToFile(EObject root, URI uri, ResourceSet resourceSet) {
         Resource resource = root.eResource();
 
