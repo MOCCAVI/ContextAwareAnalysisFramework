@@ -96,28 +96,29 @@ public class DFDAddContext {
 
     // Returns the context type with the given name that is applied to nodes, and creates it if the context does not have it yet
     private ContextType getOrCreateNodeContextType(Context context, String typeName) {
-        // only create context type, if no node has it yet; context types of pins may have the same name
-        for (ContextApplication existingApplication : context.getContextDefinitions()) {
-            if (existingApplication instanceof DFDNodeContextApplication
-                    && existingApplication.getContextType().getName().equals(typeName)) {
-                return existingApplication.getContextType();
-            }
-        }
-
-        return createContextType(context, typeName);
+        // only search the context types of nodes; context types of pins may have the same name
+        return context.getContextDefinitions().stream()
+                .filter(DFDNodeContextApplication.class::isInstance)
+                .map(ContextApplication::getContextType)
+                .filter(existingType -> existingType.getName().equals(typeName))
+                .findFirst()
+                .orElseGet(() -> createContextType(context, typeName));
     }
 
     // Returns the context type of the label type that is applied to the output pin of the behavior, and creates it together with its data context application if the context does not have it yet
     private ContextType getOrCreateDataContextType(Context context, BehaviorContextLabelApplication application) {
-        for (ContextApplication existingApplication : context.getContextDefinitions()) {
-            if (existingApplication instanceof DFDDataContextApplication dataApplication
-                    && dataApplication.getBehavior() == application.behavior()
-                    && dataApplication.getPin() == application.pin()
-                    && dataApplication.getContextType().getName().equals(application.contextType())) {
-                return dataApplication.getContextType();
-            }
-        }
+        return context.getContextDefinitions().stream()
+                .filter(existingApplication -> existingApplication instanceof DFDDataContextApplication dataApplication
+                        && dataApplication.getBehavior() == application.behavior()
+                        && dataApplication.getPin() == application.pin())
+                .map(ContextApplication::getContextType)
+                .filter(existingType -> existingType.getName().equals(application.contextType()))
+                .findFirst()
+                .orElseGet(() -> createDataContextType(context, application));
+    }
 
+    // Creates a context type for the label type of the application together with a data context application of its output pin
+    private ContextType createDataContextType(Context context, BehaviorContextLabelApplication application) {
         // named after the label type like all context types, because the analysis finds the labels by that name
         ContextType contextType = createContextType(context, application.contextType());
 
@@ -141,13 +142,14 @@ public class DFDAddContext {
 
     // Returns the context value with the given name, and creates it if the context type does not have it yet
     private ContextValue getOrCreateContextValue(ContextType contextType, String valueName) {
-        // only create context value, if not already created
-        for (ContextValue existingValue : contextType.getContextValue()) {
-            if (existingValue.getName().equals(valueName)) {
-                return existingValue;
-            }
-        }
+        return contextType.getContextValue().stream()
+                .filter(existingValue -> existingValue.getName().equals(valueName))
+                .findFirst()
+                .orElseGet(() -> createContextValue(contextType, valueName));
+    }
 
+    // Creates a context value with the given name in the context type
+    private ContextValue createContextValue(ContextType contextType, String valueName) {
         ContextValue contextValue = contextFactory.createContextValue();
         contextValue.setName(valueName);
         contextType.getContextValue().add(contextValue);
@@ -157,13 +159,11 @@ public class DFDAddContext {
 
     // Adds a context application that applies the context type to the node, if the context does not have it yet
     private void addNodeApplicationIfMissing(Context context, Node node, ContextType contextType) {
-        // only create a context application, if not already created in the context
-        for (ContextApplication existingApplication : context.getContextDefinitions()) {
-            if (existingApplication instanceof DFDNodeContextApplication nodeApplication) {
-                if (nodeApplication.getNode() == node && nodeApplication.getContextType() == contextType) {
-                    return;
-                }
-            }
+        boolean applied = context.getContextDefinitions().stream()
+                .anyMatch(existingApplication -> existingApplication instanceof DFDNodeContextApplication nodeApplication
+                        && nodeApplication.getNode() == node && nodeApplication.getContextType() == contextType);
+        if (applied) {
+            return;
         }
 
         DFDNodeContextApplication application = contextFactory.createDFDNodeContextApplication();
@@ -174,12 +174,11 @@ public class DFDAddContext {
 
     // Adds a predicate that binds the node by its name, if the binding does not contain the node name yet
     private void addNodePredicateIfMissing(ContextBinding binding, Node node) {
-        // only create predicate, if node is not in the binding
-        for (ContextBindingPredicate predicate : binding.getContextBindingPredicates()) {
-            if (predicate instanceof NodeNameContextBindingPredicate nodeNameContextBindingPredicate
-                    && nodeNameContextBindingPredicate.getName().equals(node.getEntityName())) {
-                return;
-            }
+        boolean bound = binding.getContextBindingPredicates().stream()
+                .anyMatch(existingPredicate -> existingPredicate instanceof NodeNameContextBindingPredicate nodeNamePredicate
+                        && nodeNamePredicate.getName().equals(node.getEntityName()));
+        if (bound) {
+            return;
         }
 
         NodeNameContextBindingPredicate predicate = contextFactory.createNodeNameContextBindingPredicate();

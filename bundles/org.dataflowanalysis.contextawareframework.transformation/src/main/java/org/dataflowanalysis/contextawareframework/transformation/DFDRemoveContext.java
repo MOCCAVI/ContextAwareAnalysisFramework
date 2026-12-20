@@ -6,7 +6,6 @@ import org.dataflowanalysis.dfd.datadictionary.AbstractAssignment;
 import org.dataflowanalysis.dfd.datadictionary.Behavior;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.Label;
-import org.dataflowanalysis.dfd.datadictionary.LabelType;
 import org.dataflowanalysis.dfd.datadictionary.Pin;
 import org.dataflowanalysis.dfd.datadictionary.SetAssignment;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
@@ -114,39 +113,22 @@ public class DFDRemoveContext {
     private boolean labelIsBoundToNode(ContextValue contextValue, Node node) {
         ContextBinding binding = contextValue.getContextBinding();
 
-        // no binding with this node at all
-        if (binding == null) {
-            return false;
-        }
-
-        for (ContextBindingPredicate predicate : binding.getContextBindingPredicates()) {
-            if (!(predicate instanceof NodeNameContextBindingPredicate nodeNamePredicate)) {
-                // TODO: other predicates, e.g. flow names, are not supported yet
-                continue;
-            }
-
-            // predicate has the node name
-            if (nodeNamePredicate.getName().equals(node.getEntityName())) {
-                return true;
-            }
-        }
-
-        return false;
+        // TODO: other predicates, e.g. flow names, are not supported yet
+        return binding != null && binding.getContextBindingPredicates().stream()
+                .anyMatch(predicate -> predicate instanceof NodeNameContextBindingPredicate nodeNamePredicate
+                        && nodeNamePredicate.getName().equals(node.getEntityName()));
     }
 
     // Finds the label in the data dictionary that belongs to the context value
     private Label findLabel(DataDictionary dd, ContextType contextType, ContextValue contextValue) {
         // reuse the original label, DFDAddContext keeps the label types of the data dictionary
-        for (LabelType labelType : dd.getLabelTypes()) {
-            if (labelType.getEntityName().equals(contextType.getName())) {
-                for (Label label : labelType.getLabel()) {
-                    if (label.getEntityName().equals(contextValue.getName())) {
-                        return label;
-                    }
-                }
-            }
-        }
-        throw new IllegalStateException("The data dictionary has no label " + contextType.getName() + "." + contextValue.getName());
+        return dd.getLabelTypes().stream()
+                .filter(labelType -> labelType.getEntityName().equals(contextType.getName()))
+                .flatMap(labelType -> labelType.getLabel().stream())
+                .filter(label -> label.getEntityName().equals(contextValue.getName()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "The data dictionary has no label " + contextType.getName() + "." + contextValue.getName()));
     }
 
     private void addLabelIfMissing(Node node, Label label) {

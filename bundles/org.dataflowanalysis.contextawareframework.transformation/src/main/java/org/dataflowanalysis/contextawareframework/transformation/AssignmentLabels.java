@@ -3,6 +3,7 @@ package org.dataflowanalysis.contextawareframework.transformation;
 import org.dataflowanalysis.dfd.datadictionary.AbstractAssignment;
 import org.dataflowanalysis.dfd.datadictionary.Assignment;
 import org.dataflowanalysis.dfd.datadictionary.Label;
+import org.dataflowanalysis.dfd.datadictionary.Pin;
 import org.dataflowanalysis.dfd.datadictionary.SetAssignment;
 import org.dataflowanalysis.dfd.datadictionary.TRUE;
 import org.dataflowanalysis.dfd.datadictionary.UnsetAssignment;
@@ -56,15 +57,11 @@ public final class AssignmentLabels {
      * @return {@code true} if a later assignment of the output pin may remove the label
      */
     public static boolean isRemovedLater(List<AbstractAssignment> assignments, int index, Label label) {
-        AbstractAssignment assignment = assignments.get(index);
-        for (AbstractAssignment laterAssignment : assignments.subList(index + 1, assignments.size())) {
-            boolean mayRemove = laterAssignment instanceof UnsetAssignment
-                    || laterAssignment instanceof Assignment && !AssignmentLabels.isUnconditional(laterAssignment);
-            if (mayRemove && laterAssignment.getOutputPin() == assignment.getOutputPin()
-                    && AssignmentLabels.outputLabels(laterAssignment).contains(label)) {
-                return true;
-            }
-        }
-        return false;
+        Pin outputPin = assignments.get(index).getOutputPin();
+        return assignments.subList(index + 1, assignments.size()).stream()
+                .filter(laterAssignment -> laterAssignment instanceof UnsetAssignment
+                        || laterAssignment instanceof Assignment && !AssignmentLabels.isUnconditional(laterAssignment))
+                .anyMatch(laterAssignment -> laterAssignment.getOutputPin() == outputPin
+                        && AssignmentLabels.outputLabels(laterAssignment).contains(label));
     }
 }
