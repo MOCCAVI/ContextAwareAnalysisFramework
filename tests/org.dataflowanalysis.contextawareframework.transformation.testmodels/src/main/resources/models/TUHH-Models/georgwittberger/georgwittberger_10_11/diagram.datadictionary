@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="ASCII"?>
+<datadictionary:DataDictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:datadictionary="http://dataflowanalysis.org/dfd/datadictionary" id="1">
+  <labelTypes id="8" entityName="Stereotype">
+    <label id="11" entityName="internal"/>
+    <label id="12" entityName="local_logging"/>
+    <label id="20" entityName="infrastructural"/>
+    <label id="21" entityName="logging_server"/>
+    <label id="22" entityName="monitoring_dashboard"/>
+    <label id="25" entityName="web_server"/>
+    <label id="26" entityName="gateway"/>
+    <label id="31" entityName="user_stereotype"/>
+    <label id="32" entityName="entrypoint"/>
+    <label id="33" entityName="exitpoint"/>
+    <label id="40" entityName="restful_http"/>
+    <label id="f5f6c1c8-3501-3285-87ac-7c23e538b325" entityName="log_sanitization"/>
+  </labelTypes>
+  <labelTypes id="13" entityName="Port">
+    <label id="14" entityName="11080"/>
+    <label id="17" entityName="11082"/>
+    <label id="36" entityName="11081"/>
+  </labelTypes>
+  <labelTypes id="27" entityName="WebServer">
+    <label id="28" entityName="Apachehttpd"/>
+  </labelTypes>
+  <behavior id="9">
+    <inPin id="52"/>
+    <outPin id="58"/>
+    <assignment xsi:type="datadictionary:Assignment" id="64" outputPin="58" inputPins="52">
+      <term xsi:type="datadictionary:TRUE" id="65"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="84" outputPin="58" inputPins="52"/>
+  </behavior>
+  <behavior id="15">
+    <inPin id="47"/>
+    <outPin id="45"/>
+    <outPin id="62"/>
+    <assignment xsi:type="datadictionary:Assignment" id="66" outputPin="45" inputPins="47">
+      <term xsi:type="datadictionary:TRUE" id="67"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="68" outputPin="62" inputPins="47">
+      <term xsi:type="datadictionary:TRUE" id="69"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="85" outputPin="45" inputPins="47"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="86" outputPin="62" inputPins="47"/>
+  </behavior>
+  <behavior id="18">
+    <inPin id="55"/>
+  </behavior>
+  <behavior id="23">
+    <inPin id="37"/>
+    <outPin id="42"/>
+    <outPin id="48"/>
+    <outPin id="50"/>
+    <outPin id="53"/>
+    <outPin id="56"/>
+    <assignment xsi:type="datadictionary:Assignment" id="70" outputPin="42" inputPins="37">
+      <term xsi:type="datadictionary:TRUE" id="71"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="72" outputPin="48" inputPins="37">
+      <term xsi:type="datadictionary:TRUE" id="73"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="74" outputPin="50" inputPins="37">
+      <term xsi:type="datadictionary:TRUE" id="75"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="76" outputPin="53" inputPins="37">
+      <term xsi:type="datadictionary:TRUE" id="77"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="78" outputPin="56" inputPins="37">
+      <term xsi:type="datadictionary:TRUE" id="79"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="87" outputPin="42" inputPins="37"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="88" outputPin="48" inputPins="37"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="89" outputPin="50" inputPins="37"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="90" outputPin="53" inputPins="37"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="91" outputPin="56" inputPins="37"/>
+  </behavior>
+  <behavior id="29">
+    <inPin id="41"/>
+    <outPin id="38"/>
+    <assignment xsi:type="datadictionary:Assignment" id="80" outputPin="38" inputPins="41">
+      <term xsi:type="datadictionary:TRUE" id="81"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="92" outputPin="38" inputPins="41"/>
+  </behavior>
+  <behavior id="34">
+    <inPin id="44"/>
+    <outPin id="60"/>
+    <assignment xsi:type="datadictionary:Assignment" id="82" outputPin="60" inputPins="44">
+      <term xsi:type="datadictionary:TRUE" id="83"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="93" outputPin="60" inputPins="44"/>
+  </behavior>
+</datadictionary:DataDictionary>

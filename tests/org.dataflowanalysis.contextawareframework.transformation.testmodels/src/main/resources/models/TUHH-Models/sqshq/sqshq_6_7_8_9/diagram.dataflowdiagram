@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="ASCII"?>
+<dataflowdiagram:DataFlowDiagram xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dataflowdiagram="http://dataflowanalysis.org/dfd/dataflowdiagram" id="0">
+  <flows id="145" entityName="config" sourceNode="5" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#143"/>
+    <sourcePin href="diagram.datadictionary#144"/>
+  </flows>
+  <flows id="150" entityName="config" sourceNode="5" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#148"/>
+    <sourcePin href="diagram.datadictionary#149"/>
+  </flows>
+  <flows id="152" entityName="turbine_stream_service" sourceNode="8" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#143"/>
+    <sourcePin href="diagram.datadictionary#151"/>
+  </flows>
+  <flows id="155" entityName="config" sourceNode="5" destinationNode="8">
+    <destinationPin href="diagram.datadictionary#153"/>
+    <sourcePin href="diagram.datadictionary#154"/>
+  </flows>
+  <flows id="157" entityName="turbine_stream_service" sourceNode="8" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#148"/>
+    <sourcePin href="diagram.datadictionary#156"/>
+  </flows>
+  <flows id="159" entityName="rabbitmq" sourceNode="9" destinationNode="8">
+    <destinationPin href="diagram.datadictionary#153"/>
+    <sourcePin href="diagram.datadictionary#158"/>
+  </flows>
+  <flows id="161" entityName="auth_service" sourceNode="10" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#143"/>
+    <sourcePin href="diagram.datadictionary#160"/>
+  </flows>
+  <flows id="164" entityName="config" sourceNode="5" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#162"/>
+    <sourcePin href="diagram.datadictionary#163"/>
+  </flows>
+  <flows id="166" entityName="account_service" sourceNode="11" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#143"/>
+    <sourcePin href="diagram.datadictionary#165"/>
+  </flows>
+  <flows id="170" entityName="auth_service" sourceNode="10" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#168"/>
+    <sourcePin href="diagram.datadictionary#169"/>
+  </flows>
+  <flows id="174" entityName="account_service" sourceNode="11" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#162"/>
+    <sourcePin href="diagram.datadictionary#173"/>
+  </flows>
+  <flows id="178" entityName="config" sourceNode="5" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#168"/>
+    <sourcePin href="diagram.datadictionary#177"/>
+  </flows>
+  <flows id="181" entityName="account_service" sourceNode="11" destinationNode="9">
+    <destinationPin href="diagram.datadictionary#179"/>
+    <sourcePin href="diagram.datadictionary#180"/>
+  </flows>
+  <flows id="183" entityName="notification_service" sourceNode="12" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#143"/>
+    <sourcePin href="diagram.datadictionary#182"/>
+  </flows>
+  <flows id="186" entityName="auth_service" sourceNode="10" destinationNode="12">
+    <destinationPin href="diagram.datadictionary#184"/>
+    <sourcePin href="diagram.datadictionary#185"/>
+  </flows>
+  <flows id="188" entityName="config" sourceNode="5" destinationNode="12">
+    <destinationPin href="diagram.datadictionary#184"/>
+    <sourcePin href="diagram.datadictionary#187"/>
+  </flows>
+  <flows id="190" entityName="notification_service" sourceNode="12" destinationNode="9">
+    <destinationPin href="diagram.datadictionary#179"/>
+    <sourcePin href="diagram.datadictionary#189"/>
+  </flows>
+  <flows id="193" entityName="notification_service" sourceNode="12" destinationNode="2">
+    <destinationPin href="diagram.datadictionary#191"/>
+    <sourcePin href="diagram.datadictionary#192"/>
+  </flows>
+  <flows id="195" entityName="statistics_service" sourceNode="13" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#143"/>
+    <sourcePin href="diagram.datadictionary#194"/>
+  </flows>
+  <flows id="198" entityName="auth_service" sourceNode="10" destinationNode="13">
+    <destinationPin href="diagram.datadictionary#196"/>
+    <sourcePin href="diagram.datadictionary#197"/>
+  </flows>
+  <flows id="200" entityName="config" sourceNode="5" destinationNode="13">
+    <destinationPin href="diagram.datadictionary#196"/>
+    <sourcePin href="diagram.datadictionary#199"/>
+  </flows>
+  <flows id="202" entityName="statistics_service" sourceNode="13" destinationNode="9">
+    <destinationPin href="diagram.datadictionary#179"/>
+    <sourcePin href="diagram.datadictionary#201"/>
+  </flows>
+  <flows id="204" entityName="external_website" sourceNode="3" destinationNode="13">
+    <destinationPin href="diagram.datadictionary#196"/>
+    <sourcePin href="diagram.datadictionary#203"/>
+  </flows>
+  <flows id="206" entityName="account_service" sourceNode="11" destinationNode="13">
+    <destinationPin href="diagram.datadictionary#196"/>
+    <sourcePin href="diagram.datadictionary#205"/>
+  </flows>
+  <flows id="208" entityName="notification_service" sourceNode="12" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#168"/>
+    <sourcePin href="diagram.datadictionary#207"/>
+  </flows>
+  <flows id="210" entityName="account_mongodb" sourceNode="15" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#168"/>
+    <sourcePin href="diagram.datadictionary#209"/>
+  </flows>
+  <flows id="213" entityName="notification_mongodb" sourceNode="17" destinationNode="12">
+    <destinationPin href="diagram.datadictionary#184"/>
+    <sourcePin href="diagram.datadictionary#212"/>
+  </flows>
+  <flows id="215" entityName="statistics_mongodb" sourceNode="16" destinationNode="13">
+    <destinationPin href="diagram.datadictionary#196"/>
+    <sourcePin href="diagram.datadictionary#214"/>
+  </flows>
+  <flows id="217" entityName="auth_mongodb" sourceNode="14" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#162"/>
+    <sourcePin href="diagram.datadictionary#216"/>
+  </flows>
+  <flows id="220" entityName="registry" sourceNode="6" destinationNode="18">
+    <destinationPin href="diagram.datadictionary#218"/>
+    <sourcePin href="diagram.datadictionary#219"/>
+  </flows>
+  <flows id="222" entityName="user" sourceNode="4" destinationNode="18">
+    <destinationPin href="diagram.datadictionary#218"/>
+    <sourcePin href="diagram.datadictionary#221"/>
+  </flows>
+  <flows id="225" entityName="gateway" sourceNode="18" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#223"/>
+    <sourcePin href="diagram.datadictionary#224"/>
+  </flows>
+  <flows id="227" entityName="config" sourceNode="5" destinationNode="18">
+    <destinationPin href="diagram.datadictionary#218"/>
+    <sourcePin href="diagram.datadictionary#226"/>
+  </flows>
+  <flows id="229" entityName="gateway" sourceNode="18" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#168"/>
+    <sourcePin href="diagram.datadictionary#228"/>
+  </flows>
+  <flows id="231" entityName="gateway" sourceNode="18" destinationNode="13">
+    <destinationPin href="diagram.datadictionary#196"/>
+    <sourcePin href="diagram.datadictionary#230"/>
+  </flows>
+  <flows id="233" entityName="gateway" sourceNode="18" destinationNode="12">
+    <destinationPin href="diagram.datadictionary#184"/>
+    <sourcePin href="diagram.datadictionary#232"/>
+  </flows>
+  <flows id="235" entityName="gateway" sourceNode="18" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#162"/>
+    <sourcePin href="diagram.datadictionary#234"/>
+  </flows>
+  <nodes xsi:type="dataflowdiagram:External" id="2" entityName="mail_server">
+    <behavior href="diagram.datadictionary#101"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:External" id="3" entityName="external_website">
+    <behavior href="diagram.datadictionary#88"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:External" id="4" entityName="user">
+    <behavior href="diagram.datadictionary#113"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="5" entityName="config">
+    <behavior href="diagram.datadictionary#116"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="6" entityName="registry">
+    <behavior href="diagram.datadictionary#24"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="7" entityName="monitoring">
+    <behavior href="diagram.datadictionary#64"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="8" entityName="turbine_stream_service">
+    <behavior href="diagram.datadictionary#128"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="9" entityName="rabbitmq">
+    <behavior href="diagram.datadictionary#70"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="10" entityName="auth_service">
+    <behavior href="diagram.datadictionary#33"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="11" entityName="account_service">
+    <behavior href="diagram.datadictionary#52"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="12" entityName="notification_service">
+    <behavior href="diagram.datadictionary#95"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="13" entityName="statistics_service">
+    <behavior href="diagram.datadictionary#82"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="14" entityName="auth_mongodb">
+    <behavior href="diagram.datadictionary#79"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="15" entityName="account_mongodb">
+    <behavior href="diagram.datadictionary#76"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="16" entityName="statistics_mongodb">
+    <behavior href="diagram.datadictionary#20"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="17" entityName="notification_mongodb">
+    <behavior href="diagram.datadictionary#125"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="18" entityName="gateway">
+    <behavior href="diagram.datadictionary#134"/>
+  </nodes>
+</dataflowdiagram:DataFlowDiagram>

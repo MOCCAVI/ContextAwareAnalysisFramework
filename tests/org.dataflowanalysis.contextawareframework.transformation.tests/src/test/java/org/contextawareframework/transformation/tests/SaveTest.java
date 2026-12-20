@@ -14,8 +14,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -98,7 +96,7 @@ public class SaveTest {
 
         for (Resource expected : testModelResources) {
             String fileName = expected.getURI().lastSegment();
-            assertEquals(SaveTest.readFile(expected), Files.readString(folder.resolve(fileName)),
+            assertEquals(TestModels.readFile(expected), Files.readString(folder.resolve(fileName)),
                     fileName + " differs from the test model, run TransformedModelGenerator if the change is wanted");
         }
     }
@@ -149,13 +147,5 @@ public class SaveTest {
         }
 
         return loaded;
-    }
-
-    // Reads the file of a loaded resource
-    private static String readFile(Resource resource) throws IOException {
-        // the resource set knows where files of the test models project are, also inside a jar
-        try (InputStream input = resource.getResourceSet().getURIConverter().createInputStream(resource.getURI())) {
-            return new String(input.readAllBytes(), StandardCharsets.UTF_8);
-        }
     }
 }

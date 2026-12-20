@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="ASCII"?>
+<dataflowdiagram:DataFlowDiagram xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dataflowdiagram="http://dataflowanalysis.org/dfd/dataflowdiagram" id="0">
+  <flows id="39" entityName="user" sourceNode="2" destinationNode="3">
+    <destinationPin href="diagram.datadictionary#37"/>
+    <sourcePin href="diagram.datadictionary#38"/>
+  </flows>
+  <flows id="43" entityName="apache_server" sourceNode="3" destinationNode="2">
+    <destinationPin href="diagram.datadictionary#41"/>
+    <sourcePin href="diagram.datadictionary#42"/>
+  </flows>
+  <flows id="46" entityName="cart_service" sourceNode="6" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#44"/>
+    <sourcePin href="diagram.datadictionary#45"/>
+  </flows>
+  <flows id="49" entityName="apache_server" sourceNode="3" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#47"/>
+    <sourcePin href="diagram.datadictionary#48"/>
+  </flows>
+  <flows id="51" entityName="apache_server" sourceNode="3" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#44"/>
+    <sourcePin href="diagram.datadictionary#50"/>
+  </flows>
+  <flows id="54" entityName="apache_server" sourceNode="3" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#52"/>
+    <sourcePin href="diagram.datadictionary#53"/>
+  </flows>
+  <flows id="57" entityName="apache_server" sourceNode="3" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#55"/>
+    <sourcePin href="diagram.datadictionary#56"/>
+  </flows>
+  <flows id="59" entityName="content_service" sourceNode="4" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#55"/>
+    <sourcePin href="diagram.datadictionary#58"/>
+  </flows>
+  <flows id="61" entityName="product_service" sourceNode="5" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#55"/>
+    <sourcePin href="diagram.datadictionary#60"/>
+  </flows>
+  <flows id="63" entityName="cart_service" sourceNode="6" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#55"/>
+    <sourcePin href="diagram.datadictionary#62"/>
+  </flows>
+  <nodes xsi:type="dataflowdiagram:External" id="2" entityName="user">
+    <behavior href="diagram.datadictionary#29"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="3" entityName="apache_server">
+    <behavior href="diagram.datadictionary#23"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="4" entityName="content_service">
+    <behavior href="diagram.datadictionary#9"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="5" entityName="product_service">
+    <behavior href="diagram.datadictionary#34"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="6" entityName="cart_service">
+    <behavior href="diagram.datadictionary#15"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="7" entityName="logging_server">
+    <behavior href="diagram.datadictionary#18"/>
+  </nodes>
+</dataflowdiagram:DataFlowDiagram>

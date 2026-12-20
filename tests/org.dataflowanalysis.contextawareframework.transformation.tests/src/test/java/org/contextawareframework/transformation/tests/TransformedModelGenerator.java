@@ -15,14 +15,16 @@ import java.util.List;
 public final class TransformedModelGenerator {
     // relative to the tests module
     private static final Path TEST_MODELS_PROJECT = Path.of("../org.dataflowanalysis.contextawareframework.transformation.testmodels");
-    private static final Path MODELS_FOLDER = TransformedModelGenerator.TEST_MODELS_PROJECT.resolve("src/main/resources/models");
-
+    private static final Path RESOURCES_FOLDER = TransformedModelGenerator.TEST_MODELS_PROJECT.resolve("src/main/resources");
+    private static final Path MODELS_FOLDER = TransformedModelGenerator.RESOURCES_FOLDER.resolve("models");
 
     private TransformedModelGenerator() {
     }
 
     /**
-     * Transforms each example model and saves it into its own folder, e.g. {@code models/OnlineShop/}.
+     * Transforms each example model and saves it into its own folder, e.g. {@code models/OnlineShop/}. Merges each
+     * group of TUHH variants with the same structure and saves it into its own folder, e.g.
+     * {@code models/TUHH-Models/jferrater/jferrater_0_2_7_8/}, with one context per variant.
      *
      * @param args not used
      * @throws IOException if a file cannot be written
@@ -40,6 +42,15 @@ public final class TransformedModelGenerator {
             Files.createDirectories(folder);
 
             TestModels.save(TestModels.transform(TestModels.loadExampleModel(example)), folder);
+            System.out.println("Saved " + folder.toAbsolutePath().normalize());
+        }
+
+        List<List<String>> variantGroups = TestModels.tuhhVariantGroups().toList();
+        for (List<String> variantNames : variantGroups) {
+            Path folder = TransformedModelGenerator.RESOURCES_FOLDER.resolve(TestModels.tuhhCatalogueFolder(variantNames));
+            Files.createDirectories(folder);
+
+            TestModels.saveTuhhVariants(TestModels.mergeTuhhVariants(variantNames), variantNames, folder);
             System.out.println("Saved " + folder.toAbsolutePath().normalize());
         }
     }

@@ -13,6 +13,7 @@ import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -67,8 +68,34 @@ public class DFDSaveContext {
      * @param folder     the folder to save into, as a file URI, e.g. {@code URI.createFileURI("/path/to/OnlineShop")}
      * @param name       the name of the files, without file extension
      * @throws IOException if a file cannot be written
+     * @see #save(ContextDataFlowDiagramUtil, URI, String, List)
      */
     public void save(ContextDataFlowDiagramUtil contextDFD, URI folder, String name) throws IOException {
+        List<String> contextNames = new ArrayList<>();
+        for (int i = 0; i < contextDFD.getContexts().size(); i++) {
+            contextNames.add(i == 0 ? name : name + "-" + i);
+        }
+        save(contextDFD, folder, name, contextNames);
+    }
+
+    /**
+     * Saves a context DFD into a folder like {@link #save(ContextDataFlowDiagramUtil, URI, String)}, but with a name
+     * for each context: e.g. for {@code jferrater_2}, the context is saved as {@code jferrater_2.context}.
+     *
+     * @param contextDFD   the context DFD to save
+     * @param folder       the folder to save into, as a file URI, e.g. {@code URI.createFileURI("/path/to/OnlineShop")}
+     * @param name         the name of the data flow diagram and data dictionary files, without file extension
+     * @param contextNames the names of the context files without file extension, one for each context in its order
+     * @throws IOException              if a file cannot be written
+     * @throws IllegalArgumentException if there is not exactly one name for each context
+     */
+    public void save(ContextDataFlowDiagramUtil contextDFD, URI folder, String name, List<String> contextNames)
+            throws IOException {
+        List<Context> contexts = contextDFD.getContexts();
+        if (contextNames.size() != contexts.size()) {
+            throw new IllegalArgumentException("Expected " + contexts.size() + " context names, but got " + contextNames.size());
+        }
+
         DataFlowDiagram dfd = contextDFD.getDfd();
         DataDictionary dd = contextDFD.getDd();
 
@@ -82,10 +109,8 @@ public class DFDSaveContext {
         ResourceSet resourceSet = dfd.eResource().getResourceSet();
 
         // save the contexts only after the DFD has its new location, so they reference its nodes relatively
-        List<Context> contexts = contextDFD.getContexts();
         for (int i = 0; i < contexts.size(); i++) {
-            String contextName = i == 0 ? name : name + "-" + i;
-            Resource resource = moveToFile(contexts.get(i), folder.appendSegment(contextName + DFDSaveContext.CONTEXT_EXTENSION),
+            Resource resource = moveToFile(contexts.get(i), folder.appendSegment(contextNames.get(i) + DFDSaveContext.CONTEXT_EXTENSION),
                     resourceSet);
             resource.save(Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));
         }

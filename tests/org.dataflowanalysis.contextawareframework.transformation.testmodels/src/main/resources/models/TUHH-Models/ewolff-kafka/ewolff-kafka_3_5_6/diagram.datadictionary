@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="ASCII"?>
+<datadictionary:DataDictionary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:datadictionary="http://dataflowanalysis.org/dfd/datadictionary" id="1">
+  <labelTypes id="11" entityName="Stereotype">
+    <label id="14" entityName="web_server"/>
+    <label id="15" entityName="gateway"/>
+    <label id="16" entityName="infrastructural"/>
+    <label id="23" entityName="authorization_server"/>
+    <label id="26" entityName="configuration_server"/>
+    <label id="31" entityName="internal"/>
+    <label id="32" entityName="local_logging"/>
+    <label id="36" entityName="message_broker"/>
+    <label id="44" entityName="user_stereotype"/>
+    <label id="45" entityName="entrypoint"/>
+    <label id="46" entityName="exitpoint"/>
+    <label id="58" entityName="restful_http"/>
+    <label id="61" entityName="message_producer_kafka"/>
+    <label id="67" entityName="message_consumer_kafka"/>
+    <label id="88" entityName="jdbc"/>
+    <label id="89" entityName="plaintext_credentials_link"/>
+    <label id="606f7aef-042c-39f5-9f8a-6452ef0860e7" entityName="token_validation"/>
+    <label id="35fa8368-27c7-30f3-aed5-d9881176d730" entityName="login_attempts_regulation"/>
+  </labelTypes>
+  <labelTypes id="17" entityName="WebServer">
+    <label id="18" entityName="Apachehttpd"/>
+  </labelTypes>
+  <labelTypes id="19" entityName="Port">
+    <label id="20" entityName="80"/>
+    <label id="33" entityName="8080"/>
+    <label id="39" entityName="9092"/>
+  </labelTypes>
+  <labelTypes id="27" entityName="ConfigurationServer">
+    <label id="28" entityName="ZooKeeper"/>
+  </labelTypes>
+  <labelTypes id="37" entityName="MessageBroker">
+    <label id="38" entityName="Kafka"/>
+  </labelTypes>
+  <labelTypes id="49" entityName="Process">
+    <label id="50" entityName="postgres"/>
+  </labelTypes>
+  <labelTypes id="53" entityName="Endpoints">
+    <label id="54" entityName="order"/>
+  </labelTypes>
+  <labelTypes id="62" entityName="ProducerTopic">
+    <label id="63" entityName="order"/>
+  </labelTypes>
+  <labelTypes id="68" entityName="ConsumerTopic">
+    <label id="69" entityName="order"/>
+  </labelTypes>
+  <labelTypes id="90" entityName="Username">
+    <label id="91" entityName="dbuser"/>
+  </labelTypes>
+  <labelTypes id="92" entityName="Password">
+    <label id="93" entityName="dbpass"/>
+  </labelTypes>
+  <behavior id="12">
+    <inPin id="80"/>
+    <outPin id="74"/>
+    <outPin id="76"/>
+    <outPin id="78"/>
+    <outPin id="84"/>
+    <assignment xsi:type="datadictionary:Assignment" id="111" outputPin="74" inputPins="80">
+      <term xsi:type="datadictionary:TRUE" id="112"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="113" outputPin="76" inputPins="80">
+      <term xsi:type="datadictionary:TRUE" id="114"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="115" outputPin="78" inputPins="80">
+      <term xsi:type="datadictionary:TRUE" id="116"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="117" outputPin="84" inputPins="80">
+      <term xsi:type="datadictionary:TRUE" id="118"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="147" outputPin="74" inputPins="80"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="148" outputPin="76" inputPins="80"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="149" outputPin="78" inputPins="80"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="150" outputPin="84" inputPins="80"/>
+  </behavior>
+  <behavior id="21">
+    <outPin id="99"/>
+    <outPin id="101"/>
+    <outPin id="103"/>
+    <outPin id="105"/>
+    <outPin id="107"/>
+    <outPin id="109"/>
+    <assignment xsi:type="datadictionary:Assignment" id="119" outputPin="99">
+      <term xsi:type="datadictionary:TRUE" id="120"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="121" outputPin="101">
+      <term xsi:type="datadictionary:TRUE" id="122"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="123" outputPin="103">
+      <term xsi:type="datadictionary:TRUE" id="124"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="125" outputPin="105">
+      <term xsi:type="datadictionary:TRUE" id="126"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="127" outputPin="107">
+      <term xsi:type="datadictionary:TRUE" id="128"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="129" outputPin="109">
+      <term xsi:type="datadictionary:TRUE" id="130"/>
+    </assignment>
+  </behavior>
+  <behavior id="24">
+    <inPin id="98"/>
+    <outPin id="56"/>
+    <assignment xsi:type="datadictionary:Assignment" id="131" outputPin="56" inputPins="98">
+      <term xsi:type="datadictionary:TRUE" id="132"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="151" outputPin="56" inputPins="98"/>
+  </behavior>
+  <behavior id="29">
+    <inPin id="70"/>
+  </behavior>
+  <behavior id="34">
+    <inPin id="55"/>
+    <outPin id="65"/>
+    <outPin id="71"/>
+    <assignment xsi:type="datadictionary:Assignment" id="133" outputPin="65" inputPins="55">
+      <term xsi:type="datadictionary:TRUE" id="134"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="135" outputPin="71" inputPins="55">
+      <term xsi:type="datadictionary:TRUE" id="136"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="152" outputPin="65" inputPins="55"/>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="153" outputPin="71" inputPins="55"/>
+  </behavior>
+  <behavior id="40">
+    <inPin id="64"/>
+  </behavior>
+  <behavior id="42">
+    <inPin id="83"/>
+    <outPin id="81"/>
+    <assignment xsi:type="datadictionary:Assignment" id="137" outputPin="81" inputPins="83">
+      <term xsi:type="datadictionary:TRUE" id="138"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="154" outputPin="81" inputPins="83"/>
+  </behavior>
+  <behavior id="47">
+    <outPin id="86"/>
+    <outPin id="94"/>
+    <outPin id="96"/>
+    <assignment xsi:type="datadictionary:Assignment" id="139" outputPin="86">
+      <term xsi:type="datadictionary:TRUE" id="140"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="141" outputPin="94">
+      <term xsi:type="datadictionary:TRUE" id="142"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:Assignment" id="143" outputPin="96">
+      <term xsi:type="datadictionary:TRUE" id="144"/>
+    </assignment>
+  </behavior>
+  <behavior id="51">
+    <inPin id="73"/>
+    <outPin id="59"/>
+    <assignment xsi:type="datadictionary:Assignment" id="145" outputPin="59" inputPins="73">
+      <term xsi:type="datadictionary:TRUE" id="146"/>
+    </assignment>
+    <assignment xsi:type="datadictionary:ForwardingAssignment" id="155" outputPin="59" inputPins="73"/>
+  </behavior>
+</datadictionary:DataDictionary>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="ASCII"?>
+<dataflowdiagram:DataFlowDiagram xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dataflowdiagram="http://dataflowanalysis.org/dfd/dataflowdiagram" id="0">
+  <flows id="86" entityName="admin_dashboard" sourceNode="3" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#84"/>
+    <sourcePin href="diagram.datadictionary#85"/>
+  </flows>
+  <flows id="90" entityName="config_server" sourceNode="6" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#88"/>
+    <sourcePin href="diagram.datadictionary#89"/>
+  </flows>
+  <flows id="93" entityName="config_server" sourceNode="6" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#91"/>
+    <sourcePin href="diagram.datadictionary#92"/>
+  </flows>
+  <flows id="95" entityName="admin_dashboard" sourceNode="3" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#88"/>
+    <sourcePin href="diagram.datadictionary#94"/>
+  </flows>
+  <flows id="98" entityName="admin_dashboard" sourceNode="3" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#96"/>
+    <sourcePin href="diagram.datadictionary#97"/>
+  </flows>
+  <flows id="100" entityName="hystrix_dashboard" sourceNode="7" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#88"/>
+    <sourcePin href="diagram.datadictionary#99"/>
+  </flows>
+  <flows id="103" entityName="admin_dashboard" sourceNode="3" destinationNode="8">
+    <destinationPin href="diagram.datadictionary#101"/>
+    <sourcePin href="diagram.datadictionary#102"/>
+  </flows>
+  <flows id="105" entityName="service_a" sourceNode="8" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#91"/>
+    <sourcePin href="diagram.datadictionary#104"/>
+  </flows>
+  <flows id="107" entityName="config_server" sourceNode="6" destinationNode="8">
+    <destinationPin href="diagram.datadictionary#101"/>
+    <sourcePin href="diagram.datadictionary#106"/>
+  </flows>
+  <flows id="109" entityName="service_a" sourceNode="8" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#88"/>
+    <sourcePin href="diagram.datadictionary#108"/>
+  </flows>
+  <flows id="111" entityName="service_a" sourceNode="8" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#96"/>
+    <sourcePin href="diagram.datadictionary#110"/>
+  </flows>
+  <flows id="114" entityName="admin_dashboard" sourceNode="3" destinationNode="9">
+    <destinationPin href="diagram.datadictionary#112"/>
+    <sourcePin href="diagram.datadictionary#113"/>
+  </flows>
+  <flows id="116" entityName="service_b" sourceNode="9" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#91"/>
+    <sourcePin href="diagram.datadictionary#115"/>
+  </flows>
+  <flows id="118" entityName="config_server" sourceNode="6" destinationNode="9">
+    <destinationPin href="diagram.datadictionary#112"/>
+    <sourcePin href="diagram.datadictionary#117"/>
+  </flows>
+  <flows id="120" entityName="service_b" sourceNode="9" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#88"/>
+    <sourcePin href="diagram.datadictionary#119"/>
+  </flows>
+  <flows id="122" entityName="service_a" sourceNode="8" destinationNode="9">
+    <destinationPin href="diagram.datadictionary#112"/>
+    <sourcePin href="diagram.datadictionary#121"/>
+  </flows>
+  <flows id="126" entityName="zuul" sourceNode="10" destinationNode="2">
+    <destinationPin href="diagram.datadictionary#124"/>
+    <sourcePin href="diagram.datadictionary#125"/>
+  </flows>
+  <flows id="129" entityName="user" sourceNode="2" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#127"/>
+    <sourcePin href="diagram.datadictionary#128"/>
+  </flows>
+  <flows id="131" entityName="zuul" sourceNode="10" destinationNode="8">
+    <destinationPin href="diagram.datadictionary#101"/>
+    <sourcePin href="diagram.datadictionary#130"/>
+  </flows>
+  <flows id="133" entityName="eureka_server" sourceNode="4" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#127"/>
+    <sourcePin href="diagram.datadictionary#132"/>
+  </flows>
+  <flows id="136" entityName="rabbitmq" sourceNode="5" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#134"/>
+    <sourcePin href="diagram.datadictionary#135"/>
+  </flows>
+  <flows id="138" entityName="service_b" sourceNode="9" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#134"/>
+    <sourcePin href="diagram.datadictionary#137"/>
+  </flows>
+  <flows id="140" entityName="service_b" sourceNode="9" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#96"/>
+    <sourcePin href="diagram.datadictionary#139"/>
+  </flows>
+  <flows id="142" entityName="service_a" sourceNode="8" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#134"/>
+    <sourcePin href="diagram.datadictionary#141"/>
+  </flows>
+  <flows id="144" entityName="admin_dashboard" sourceNode="3" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#91"/>
+    <sourcePin href="diagram.datadictionary#143"/>
+  </flows>
+  <flows id="146" entityName="admin_dashboard" sourceNode="3" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#127"/>
+    <sourcePin href="diagram.datadictionary#145"/>
+  </flows>
+  <flows id="148" entityName="zuul" sourceNode="10" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#91"/>
+    <sourcePin href="diagram.datadictionary#147"/>
+  </flows>
+  <flows id="150" entityName="zuul" sourceNode="10" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#134"/>
+    <sourcePin href="diagram.datadictionary#149"/>
+  </flows>
+  <flows id="152" entityName="zuul" sourceNode="10" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#84"/>
+    <sourcePin href="diagram.datadictionary#151"/>
+  </flows>
+  <flows id="155" entityName="authorization_server" sourceNode="12" destinationNode="3">
+    <destinationPin href="diagram.datadictionary#153"/>
+    <sourcePin href="diagram.datadictionary#154"/>
+  </flows>
+  <flows id="157" entityName="authorization_server" sourceNode="12" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#88"/>
+    <sourcePin href="diagram.datadictionary#156"/>
+  </flows>
+  <flows id="159" entityName="authorization_server" sourceNode="12" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#91"/>
+    <sourcePin href="diagram.datadictionary#158"/>
+  </flows>
+  <flows id="161" entityName="authorization_server" sourceNode="12" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#84"/>
+    <sourcePin href="diagram.datadictionary#160"/>
+  </flows>
+  <flows id="163" entityName="authorization_server" sourceNode="12" destinationNode="7">
+    <destinationPin href="diagram.datadictionary#96"/>
+    <sourcePin href="diagram.datadictionary#162"/>
+  </flows>
+  <flows id="165" entityName="authorization_server" sourceNode="12" destinationNode="8">
+    <destinationPin href="diagram.datadictionary#101"/>
+    <sourcePin href="diagram.datadictionary#164"/>
+  </flows>
+  <flows id="167" entityName="authorization_server" sourceNode="12" destinationNode="9">
+    <destinationPin href="diagram.datadictionary#112"/>
+    <sourcePin href="diagram.datadictionary#166"/>
+  </flows>
+  <flows id="169" entityName="authorization_server" sourceNode="12" destinationNode="10">
+    <destinationPin href="diagram.datadictionary#127"/>
+    <sourcePin href="diagram.datadictionary#168"/>
+  </flows>
+  <flows id="171" entityName="authorization_server" sourceNode="12" destinationNode="11">
+    <destinationPin href="diagram.datadictionary#134"/>
+    <sourcePin href="diagram.datadictionary#170"/>
+  </flows>
+  <nodes xsi:type="dataflowdiagram:External" id="2" entityName="user">
+    <behavior href="diagram.datadictionary#64"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="3" entityName="admin_dashboard">
+    <behavior href="diagram.datadictionary#43"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="4" entityName="eureka_server">
+    <behavior href="diagram.datadictionary#37"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="5" entityName="rabbitmq">
+    <behavior href="diagram.datadictionary#69"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="6" entityName="config_server">
+    <behavior href="diagram.datadictionary#31"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="7" entityName="hystrix_dashboard">
+    <behavior href="diagram.datadictionary#75"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="8" entityName="service_a">
+    <behavior href="diagram.datadictionary#49"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="9" entityName="service_b">
+    <behavior href="diagram.datadictionary#18"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="10" entityName="zuul">
+    <behavior href="diagram.datadictionary#55"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="11" entityName="zipkin">
+    <behavior href="diagram.datadictionary#25"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="12" entityName="authorization_server">
+    <behavior href="diagram.datadictionary#14"/>
+  </nodes>
+</dataflowdiagram:DataFlowDiagram>

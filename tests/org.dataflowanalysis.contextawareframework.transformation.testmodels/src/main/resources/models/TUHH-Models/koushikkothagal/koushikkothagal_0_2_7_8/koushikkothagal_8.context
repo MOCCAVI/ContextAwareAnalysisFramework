@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context:Context xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Context="https://dataflowanalysis.org/contextawareframework/metamodel" xmlns:dataflowdiagram="http://dataflowanalysis.org/dfd/dataflowdiagram">
+  <contextTypes name="Stereotype">
+    <contextValue name="external_website" contextBinding="//@contextBindings.0"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.2"/>
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.3"/>
+    <contextValue name="internal" contextBinding="//@contextBindings.6"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.14"/>
+  </contextTypes>
+  <contextTypes name="URL">
+    <contextValue name="httpsapithemoviedborg" contextBinding="//@contextBindings.1"/>
+  </contextTypes>
+  <contextTypes name="Port">
+    <contextValue name="8761" contextBinding="//@contextBindings.4"/>
+    <contextValue name="8083" contextBinding="//@contextBindings.10"/>
+    <contextValue name="8082" contextBinding="//@contextBindings.13"/>
+    <contextValue name="8081" contextBinding="//@contextBindings.17"/>
+  </contextTypes>
+  <contextTypes name="ServiceDiscovery">
+    <contextValue name="Eureka" contextBinding="//@contextBindings.5"/>
+  </contextTypes>
+  <contextTypes name="Endpoints">
+    <contextValue name="ratingsdata" contextBinding="//@contextBindings.7"/>
+    <contextValue name="ratingsdatamoviesmovieId" contextBinding="//@contextBindings.8"/>
+    <contextValue name="ratingsdatauseruserId" contextBinding="//@contextBindings.9"/>
+    <contextValue name="movies" contextBinding="//@contextBindings.11"/>
+    <contextValue name="moviesmovieId" contextBinding="//@contextBindings.12"/>
+    <contextValue name="catalog" contextBinding="//@contextBindings.15"/>
+    <contextValue name="cataloguserId" contextBinding="//@contextBindings.16"/>
+  </contextTypes>
+  <contextTypes name="LoadBalancer">
+    <contextValue name="SpringCloud" contextBinding="//@contextBindings.18"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="external_website" contextBinding="//@contextBindings.19"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.20"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.21"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.22"/>
+    <contextValue name="encrypted_connection" contextBinding="//@contextBindings.23"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.24"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.25"/>
+    <contextValue name="encrypted_connection" contextBinding="//@contextBindings.26"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.27"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.28"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.29"/>
+    <contextValue name="load_balanced_link" contextBinding="//@contextBindings.30"/>
+    <contextValue name="encrypted_connection" contextBinding="//@contextBindings.31"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.32"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.33"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.34"/>
+    <contextValue name="load_balanced_link" contextBinding="//@contextBindings.35"/>
+    <contextValue name="encrypted_connection" contextBinding="//@contextBindings.36"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.37"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.38"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.39"/>
+    <contextValue name="load_balanced_link" contextBinding="//@contextBindings.40"/>
+    <contextValue name="encrypted_connection" contextBinding="//@contextBindings.41"/>
+  </contextTypes>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:External" href="diagram.dataflowdiagram#2"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:External" href="diagram.dataflowdiagram#2"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#3"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.2">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#3"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.3">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#3"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#4"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.4">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#4"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.2">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#4"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#5"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.4">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#5"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.2">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#5"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#6"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.4">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#6"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.2">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#6"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.5">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#6"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.6">
+    <behavior href="diagram.datadictionary#24"/>
+    <pin href="diagram.datadictionary#49"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.7">
+    <behavior href="diagram.datadictionary#36"/>
+    <pin href="diagram.datadictionary#43"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.8">
+    <behavior href="diagram.datadictionary#8"/>
+    <pin href="diagram.datadictionary#46"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.9">
+    <behavior href="diagram.datadictionary#16"/>
+    <pin href="diagram.datadictionary#51"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.10">
+    <behavior href="diagram.datadictionary#16"/>
+    <pin href="diagram.datadictionary#55"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.11">
+    <behavior href="diagram.datadictionary#16"/>
+    <pin href="diagram.datadictionary#57"/>
+  </contextDefinitions>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="external_website"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="external_website"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="discovery_server"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="discovery_server"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.2/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="discovery_server"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.3/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="discovery_server"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_info_service"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.2/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_info_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_info_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.2/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_info_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.5">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.6">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.2/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.5/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.6/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="external_website"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.6/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="external_website"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.7/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.7/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.7/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="ratings_data_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.8/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_info_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.8/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_info_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.8/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_info_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.9/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.9/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.9/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.9/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.9/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.10/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.10/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.10/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.10/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.10/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.11/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.11/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.11/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.11/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.11/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="movie_catalog_service"/>
+  </contextBindings>
+</Context:Context>

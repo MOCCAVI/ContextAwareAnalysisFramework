@@ -1,0 +1,1043 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context:Context xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Context="https://dataflowanalysis.org/contextawareframework/metamodel" xmlns:dataflowdiagram="http://dataflowanalysis.org/dfd/dataflowdiagram">
+  <contextTypes name="Stereotype">
+    <contextValue name="user_stereotype" contextBinding="//@contextBindings.0"/>
+    <contextValue name="entrypoint" contextBinding="//@contextBindings.1"/>
+    <contextValue name="exitpoint" contextBinding="//@contextBindings.2"/>
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.3"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.4"/>
+    <contextValue name="search_engine" contextBinding="//@contextBindings.7"/>
+    <contextValue name="logging_server" contextBinding="//@contextBindings.10"/>
+    <contextValue name="monitoring_dashboard" contextBinding="//@contextBindings.13"/>
+    <contextValue name="message_broker" contextBinding="//@contextBindings.16"/>
+    <contextValue name="plaintext_credentials" contextBinding="//@contextBindings.17"/>
+    <contextValue name="internal" contextBinding="//@contextBindings.22"/>
+    <contextValue name="local_logging" contextBinding="//@contextBindings.23"/>
+    <contextValue name="gateway" contextBinding="//@contextBindings.28"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.29"/>
+    <contextValue name="web_application" contextBinding="//@contextBindings.33"/>
+  </contextTypes>
+  <contextTypes name="Port">
+    <contextValue name="8500" contextBinding="//@contextBindings.5"/>
+    <contextValue name="9200" contextBinding="//@contextBindings.9"/>
+    <contextValue name="5000" contextBinding="//@contextBindings.11"/>
+    <contextValue name="5601" contextBinding="//@contextBindings.15"/>
+    <contextValue name="15672" contextBinding="//@contextBindings.20"/>
+    <contextValue name="8082" contextBinding="//@contextBindings.24"/>
+    <contextValue name="8084" contextBinding="//@contextBindings.25"/>
+    <contextValue name="8080" contextBinding="//@contextBindings.31"/>
+    <contextValue name="4200" contextBinding="//@contextBindings.34"/>
+    <contextValue name="4040" contextBinding="//@contextBindings.37"/>
+  </contextTypes>
+  <contextTypes name="ServiceDiscovery">
+    <contextValue name="Consul" contextBinding="//@contextBindings.6"/>
+  </contextTypes>
+  <contextTypes name="SearchEngine">
+    <contextValue name="Elasticsearch" contextBinding="//@contextBindings.8"/>
+  </contextTypes>
+  <contextTypes name="LoggingServer">
+    <contextValue name="Logstash" contextBinding="//@contextBindings.12"/>
+  </contextTypes>
+  <contextTypes name="MonitoringDashboard">
+    <contextValue name="Kibana" contextBinding="//@contextBindings.14"/>
+    <contextValue name="WeaveScope" contextBinding="//@contextBindings.36"/>
+  </contextTypes>
+  <contextTypes name="MessageBroker">
+    <contextValue name="RabbitMQ" contextBinding="//@contextBindings.18"/>
+  </contextTypes>
+  <contextTypes name="Username">
+    <contextValue name="mudigal" contextBinding="//@contextBindings.19"/>
+  </contextTypes>
+  <contextTypes name="Password">
+    <contextValue name="mudigal" contextBinding="//@contextBindings.21"/>
+  </contextTypes>
+  <contextTypes name="Process">
+    <contextValue name="service_one_db" contextBinding="//@contextBindings.26"/>
+    <contextValue name="service_two_db" contextBinding="//@contextBindings.27"/>
+  </contextTypes>
+  <contextTypes name="Gateway">
+    <contextValue name="Zuul" contextBinding="//@contextBindings.30"/>
+  </contextTypes>
+  <contextTypes name="LoadBalancer">
+    <contextValue name="Ribbon" contextBinding="//@contextBindings.32"/>
+  </contextTypes>
+  <contextTypes name="WebApplication">
+    <contextValue name="Nginx" contextBinding="//@contextBindings.35"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="user_stereotype" contextBinding="//@contextBindings.38"/>
+    <contextValue name="entrypoint" contextBinding="//@contextBindings.39"/>
+    <contextValue name="exitpoint" contextBinding="//@contextBindings.40"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.41"/>
+    <contextValue name="encrypted_connection" contextBinding="//@contextBindings.42"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.43"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.44"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.45"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.46"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.47"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.48"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.49"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.50"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.51"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.52"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.53"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.54"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.55"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.56"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.57"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.58"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.59"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.60"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.61"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.62"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.63"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.64"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.65"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.66"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="service_discovery" contextBinding="//@contextBindings.67"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.68"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.69"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="search_engine" contextBinding="//@contextBindings.70"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.71"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.72"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="search_engine" contextBinding="//@contextBindings.73"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.74"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.75"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="logging_server" contextBinding="//@contextBindings.76"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.77"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.78"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="logging_server" contextBinding="//@contextBindings.79"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.80"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.81"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="monitoring_dashboard" contextBinding="//@contextBindings.82"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.83"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.84"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="message_broker" contextBinding="//@contextBindings.85"/>
+    <contextValue name="plaintext_credentials" contextBinding="//@contextBindings.86"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.87"/>
+    <contextValue name="message_consumer_rabbitmq" contextBinding="//@contextBindings.88"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.89"/>
+  </contextTypes>
+  <contextTypes name="Queue">
+    <contextValue name="commudigalmicroservicessampleserviceone" contextBinding="//@contextBindings.90"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="message_broker" contextBinding="//@contextBindings.91"/>
+    <contextValue name="plaintext_credentials" contextBinding="//@contextBindings.92"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.93"/>
+    <contextValue name="message_consumer_rabbitmq" contextBinding="//@contextBindings.94"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.95"/>
+  </contextTypes>
+  <contextTypes name="Queue">
+    <contextValue name="commudigalmicroservicessampleservicetwo" contextBinding="//@contextBindings.96"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="message_broker" contextBinding="//@contextBindings.97"/>
+    <contextValue name="plaintext_credentials" contextBinding="//@contextBindings.98"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.99"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.100"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.101"/>
+    <contextValue name="local_logging" contextBinding="//@contextBindings.102"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.103"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.104"/>
+    <contextValue name="local_logging" contextBinding="//@contextBindings.105"/>
+    <contextValue name="message_producer_rabbitmq" contextBinding="//@contextBindings.106"/>
+    <contextValue name="plaintext_credentials_link" contextBinding="//@contextBindings.107"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.108"/>
+  </contextTypes>
+  <contextTypes name="RoutingKey">
+    <contextValue name="commudigalmicroservicessampleservice" contextBinding="//@contextBindings.109"/>
+  </contextTypes>
+  <contextTypes name="ProducerExchange">
+    <contextValue name="commudigalmicroservicessampleservicesexchange" contextBinding="//@contextBindings.110"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.111"/>
+    <contextValue name="local_logging" contextBinding="//@contextBindings.112"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.113"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.114"/>
+    <contextValue name="local_logging" contextBinding="//@contextBindings.115"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.116"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.117"/>
+    <contextValue name="local_logging" contextBinding="//@contextBindings.118"/>
+    <contextValue name="message_producer_rabbitmq" contextBinding="//@contextBindings.119"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.120"/>
+    <contextValue name="plaintext_credentials_link" contextBinding="//@contextBindings.121"/>
+  </contextTypes>
+  <contextTypes name="RoutingKey">
+    <contextValue name="commudigalmicroservicessampleservice" contextBinding="//@contextBindings.122"/>
+  </contextTypes>
+  <contextTypes name="ProducerExchange">
+    <contextValue name="commudigalmicroservicessampleservicesexchange" contextBinding="//@contextBindings.123"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="internal" contextBinding="//@contextBindings.124"/>
+    <contextValue name="local_logging" contextBinding="//@contextBindings.125"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.126"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="jdbc" contextBinding="//@contextBindings.127"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="restful_http" contextBinding="//@contextBindings.128"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="jdbc" contextBinding="//@contextBindings.129"/>
+    <contextValue name="plaintext_credentials_link" contextBinding="//@contextBindings.130"/>
+  </contextTypes>
+  <contextTypes name="Username">
+    <contextValue name="servicetwo" contextBinding="//@contextBindings.131"/>
+  </contextTypes>
+  <contextTypes name="Password">
+    <contextValue name="servicetwo" contextBinding="//@contextBindings.132"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="restful_http" contextBinding="//@contextBindings.133"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="gateway" contextBinding="//@contextBindings.134"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.135"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.136"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.137"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="gateway" contextBinding="//@contextBindings.138"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.139"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.140"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.141"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="gateway" contextBinding="//@contextBindings.142"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.143"/>
+    <contextValue name="load_balancer" contextBinding="//@contextBindings.144"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.145"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="web_application" contextBinding="//@contextBindings.146"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.147"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.148"/>
+    <contextValue name="encrypted_connection" contextBinding="//@contextBindings.149"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="web_application" contextBinding="//@contextBindings.150"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.151"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.152"/>
+  </contextTypes>
+  <contextTypes name="Stereotype">
+    <contextValue name="web_application" contextBinding="//@contextBindings.153"/>
+    <contextValue name="infrastructural" contextBinding="//@contextBindings.154"/>
+    <contextValue name="restful_http" contextBinding="//@contextBindings.155"/>
+  </contextTypes>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:External" href="diagram.dataflowdiagram#2"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#3"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#3"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.2">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#3"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#4"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#4"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.2">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#4"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#5"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#5"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.2">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#5"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#6"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.3">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#6"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#6"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#7"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#7"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.4">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#7"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#8"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.5">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#8"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#8"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#9"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.6">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#9"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.7">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#9"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#9"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.8">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#9"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#10"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#10"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#11"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#11"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.9">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#12"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.9">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#13"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#14"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.10">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#14"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#14"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.11">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#14"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#15"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#15"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.12">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#15"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#16"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.5">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#16"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.1">
+    <node xsi:type="dataflowdiagram:Process" href="diagram.dataflowdiagram#16"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.13">
+    <behavior href="diagram.datadictionary#91"/>
+    <pin href="diagram.datadictionary#159"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.14">
+    <behavior href="diagram.datadictionary#50"/>
+    <pin href="diagram.datadictionary#115"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.15">
+    <behavior href="diagram.datadictionary#50"/>
+    <pin href="diagram.datadictionary#135"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.16">
+    <behavior href="diagram.datadictionary#50"/>
+    <pin href="diagram.datadictionary#156"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.17">
+    <behavior href="diagram.datadictionary#50"/>
+    <pin href="diagram.datadictionary#181"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.18">
+    <behavior href="diagram.datadictionary#82"/>
+    <pin href="diagram.datadictionary#99"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.19">
+    <behavior href="diagram.datadictionary#82"/>
+    <pin href="diagram.datadictionary#183"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.20">
+    <behavior href="diagram.datadictionary#96"/>
+    <pin href="diagram.datadictionary#103"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.21">
+    <behavior href="diagram.datadictionary#96"/>
+    <pin href="diagram.datadictionary#106"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.22">
+    <behavior href="diagram.datadictionary#96"/>
+    <pin href="diagram.datadictionary#185"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.23">
+    <behavior href="diagram.datadictionary#41"/>
+    <pin href="diagram.datadictionary#112"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.24">
+    <behavior href="diagram.datadictionary#41"/>
+    <pin href="diagram.datadictionary#189"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.25">
+    <behavior href="diagram.datadictionary#24"/>
+    <pin href="diagram.datadictionary#109"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.26">
+    <behavior href="diagram.datadictionary#24"/>
+    <pin href="diagram.datadictionary#191"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.27">
+    <behavior href="diagram.datadictionary#84"/>
+    <pin href="diagram.datadictionary#187"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.28">
+    <behavior href="diagram.datadictionary#56"/>
+    <pin href="diagram.datadictionary#129"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.29">
+    <behavior href="diagram.datadictionary#56"/>
+    <pin href="diagram.datadictionary#129"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.30">
+    <behavior href="diagram.datadictionary#56"/>
+    <pin href="diagram.datadictionary#141"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.31">
+    <behavior href="diagram.datadictionary#56"/>
+    <pin href="diagram.datadictionary#141"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.32">
+    <behavior href="diagram.datadictionary#56"/>
+    <pin href="diagram.datadictionary#179"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.33">
+    <behavior href="diagram.datadictionary#18"/>
+    <pin href="diagram.datadictionary#118"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.34">
+    <behavior href="diagram.datadictionary#18"/>
+    <pin href="diagram.datadictionary#121"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.35">
+    <behavior href="diagram.datadictionary#18"/>
+    <pin href="diagram.datadictionary#121"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.36">
+    <behavior href="diagram.datadictionary#18"/>
+    <pin href="diagram.datadictionary#121"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.37">
+    <behavior href="diagram.datadictionary#18"/>
+    <pin href="diagram.datadictionary#169"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.38">
+    <behavior href="diagram.datadictionary#47"/>
+    <pin href="diagram.datadictionary#137"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.39">
+    <behavior href="diagram.datadictionary#47"/>
+    <pin href="diagram.datadictionary#139"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.40">
+    <behavior href="diagram.datadictionary#47"/>
+    <pin href="diagram.datadictionary#139"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.41">
+    <behavior href="diagram.datadictionary#47"/>
+    <pin href="diagram.datadictionary#139"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.42">
+    <behavior href="diagram.datadictionary#47"/>
+    <pin href="diagram.datadictionary#173"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.43">
+    <behavior href="diagram.datadictionary#88"/>
+    <pin href="diagram.datadictionary#144"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.44">
+    <behavior href="diagram.datadictionary#88"/>
+    <pin href="diagram.datadictionary#171"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.45">
+    <behavior href="diagram.datadictionary#31"/>
+    <pin href="diagram.datadictionary#147"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.46">
+    <behavior href="diagram.datadictionary#31"/>
+    <pin href="diagram.datadictionary#147"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.47">
+    <behavior href="diagram.datadictionary#31"/>
+    <pin href="diagram.datadictionary#147"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.48">
+    <behavior href="diagram.datadictionary#31"/>
+    <pin href="diagram.datadictionary#175"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.49">
+    <behavior href="diagram.datadictionary#73"/>
+    <pin href="diagram.datadictionary#151"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.50">
+    <behavior href="diagram.datadictionary#73"/>
+    <pin href="diagram.datadictionary#153"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.51">
+    <behavior href="diagram.datadictionary#73"/>
+    <pin href="diagram.datadictionary#167"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.52">
+    <behavior href="diagram.datadictionary#35"/>
+    <pin href="diagram.datadictionary#162"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.53">
+    <behavior href="diagram.datadictionary#35"/>
+    <pin href="diagram.datadictionary#164"/>
+  </contextDefinitions>
+  <contextDefinitions xsi:type="Context:DFDDataContextApplication" contextType="//@contextTypes.54">
+    <behavior href="diagram.datadictionary#35"/>
+    <pin href="diagram.datadictionary#177"/>
+  </contextDefinitions>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="kibana"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="scope"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.2/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.5">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.3/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.6">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.4/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.7">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="kibana"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="scope"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.5/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="kibana"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="kibana"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.8">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.9">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.6/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.7/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.8/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.10">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.11">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.5">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.6">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.9/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.9/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.12">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.13">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.10/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.7">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.11/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.0/@contextValue.14">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.8">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.12/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.5/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="scope"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.1/@contextValue.9">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="scope"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.13/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.13/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.13/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.13/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.13/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="user"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.14/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.14/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.14/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.15/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.15/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.15/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.16/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.16/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.16/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.17/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.17/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.17/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.18/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.18/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.18/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.19/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.19/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.19/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul2"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.20/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.20/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.20/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.21/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.21/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.21/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.22/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.22/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.22/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="consul3"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.23/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.23/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.23/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.24/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.24/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.24/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="elasticsearch"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.25/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.25/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.25/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.26/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.26/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.26/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="logstash"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.27/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="kibana"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.27/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="kibana"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.27/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="kibana"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.28/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.28/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.28/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.28/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.28/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.29/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.30/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.30/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.30/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.30/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.30/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.31/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.32/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.32/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.32/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.32/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="rabbit"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.33/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.33/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.33/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.34/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.34/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.34/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.34/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.34/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.35/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.36/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.37/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.37/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.37/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.38/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.38/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.38/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.39/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.39/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.39/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.39/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.39/@contextValue.4">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.40/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.41/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.42/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.42/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.42/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.43/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.44/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_one_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.45/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.45/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.46/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.47/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.48/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="service_two_db"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.49/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.49/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.49/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.49/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.50/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.50/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.50/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.50/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.51/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.51/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.51/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.51/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="api_gateway"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.52/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.52/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.52/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.52/@contextValue.3">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.53/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.53/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.53/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.54/@contextValue.0">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.54/@contextValue.1">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+  <contextBindings contextValue="//@contextTypes.54/@contextValue.2">
+    <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="web_application"/>
+  </contextBindings>
+</Context:Context>

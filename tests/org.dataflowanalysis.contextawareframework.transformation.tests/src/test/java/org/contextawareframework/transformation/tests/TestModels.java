@@ -17,6 +17,7 @@ import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFin
 import org.dataflowanalysis.contextawareframework.transformation.ContextVariantGenerator;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
+import org.dataflowanalysis.contextawareframework.transformation.DFDVariantMerger;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.examplemodels.Activator;
@@ -26,10 +27,17 @@ import org.dataflowanalysis.examplemodels.results.dfd.scenarios.IFHospitalViolat
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
 import org.eclipse.core.runtime.Plugin;
 import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.resource.Resource;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -46,6 +54,7 @@ public final class TestModels {
     private static final Class<? extends Plugin> TRANSFORMED_MODELS_ACTIVATOR =
             org.dataflowanalysis.contextawareframework.transformation.testmodels.Activator.class;
     private static final String TRANSFORMED_MODELS_LOCATION = "models";
+    private static final String TUHH_CATALOGUE_LOCATION = TestModels.TRANSFORMED_MODELS_LOCATION + "/TUHH-Models";
 
     private TestModels() {
     }
@@ -71,6 +80,26 @@ public final class TestModels {
     }
 
     /**
+     * Groups of TUHH variants of the same repository with the same structure, which {@link DFDVariantMerger} can merge
+     * into one context DFD. Only groups with at least two variants are returned.
+     *
+     * @return the variant names of each group in the order of their numbers, e.g.
+     *         {@code [jferrater_0, jferrater_2, jferrater_7, jferrater_8]}
+     */
+    public static Stream<List<String>> tuhhVariantGroups() {
+        DFDVariantMerger merger = new DFDVariantMerger();
+        Map<List<Object>, List<String>> groups = new LinkedHashMap<>();
+        TuhhModels.getTuhhModels().entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .forEach(entry -> entry.getValue().stream().sorted().forEach(variant -> {
+                    String modelName = entry.getKey() + "_" + variant;
+                    DFDVariantMerger.Structure structure = merger.structureOf(TestModels.loadTuhhModel(modelName).dataFlowDiagram());
+                    groups.computeIfAbsent(List.of(entry.getKey(), structure), key -> new ArrayList<>()).add(modelName);
+                }));
+        return groups.values().stream().filter(group -> group.size() > 1);
+    }
+
+    /**
      * Loads the data flow diagram and data dictionary of an example model.
      *
      * @param example the example model to load
@@ -88,7 +117,7 @@ public final class TestModels {
      */
     public static DataFlowDiagramAndDictionary loadTuhhModel(String modelName) {
         // e.g. sqshq_18 lies in TUHH-Models/sqshq/
-        String repository = modelName.substring(0, modelName.lastIndexOf('_'));
+        String repository = TestModels.repositoryOf(modelName);
         String path = TestModels.TUHH_LOCATION + "/" + repository + "/" + modelName;
         return TestModels.loadModel(path + ".dataflowdiagram", path + ".datadictionary");
     }
@@ -118,6 +147,77 @@ public final class TestModels {
     }
 
     /**
+     * Loads TUHH variants and merges them into one context DFD with {@link DFDVariantMerger}.
+     *
+     * @param variantNames the variants with the same structure, e.g. {@code [jferrater_0, jferrater_2]}
+     * @return the model of the first variant with one context per variant
+     */
+    public static ContextDataFlowDiagramUtil mergeTuhhVariants(List<String> variantNames) {
+        return new DFDVariantMerger().merge(variantNames.stream().map(TestModels::loadTuhhModel).toList());
+    }
+
+    /**
+     * Saves merged TUHH variants like the catalogue models in the transformation test models project: the data flow
+     * diagram and data dictionary as {@code diagram.*}, and the context of each variant named after the variant, e.g.
+     * {@code jferrater_2.context}.
+     *
+     * @param merged       the merged variants
+     * @param variantNames the names of the variants in the order of their contexts
+     * @param folder       the folder to save into
+     * @throws IOException if a file cannot be written
+     */
+    public static void saveTuhhVariants(ContextDataFlowDiagramUtil merged, List<String> variantNames, Path folder)
+            throws IOException {
+        new DFDSaveContext().save(merged, URI.createFileURI(folder.toAbsolutePath().normalize().toString()),
+                DFDSaveContext.DEFAULT_NAME, variantNames);
+    }
+
+    /**
+     * Returns the folder of merged TUHH variants in the transformation test models project, e.g.
+     * {@code models/TUHH-Models/jferrater/jferrater_0_2_7_8}.
+     *
+     * @param variantNames the merged variants
+     * @return the folder, relative to the resources of the test models project
+     */
+    public static String tuhhCatalogueFolder(List<String> variantNames) {
+        String repository = TestModels.repositoryOf(variantNames.getFirst());
+        String variants = variantNames.stream()
+                .map(name -> name.substring(name.lastIndexOf('_') + 1))
+                .collect(Collectors.joining("_"));
+        return TestModels.TUHH_CATALOGUE_LOCATION + "/" + repository + "/" + repository + "_" + variants;
+    }
+
+    /**
+     * Loads merged TUHH variants from the transformation test models project, with the context of one variant.
+     *
+     * @param variantNames the merged variants
+     * @param variantName  the variant whose context is loaded
+     * @return the loaded model with the context of the variant
+     */
+    public static ContextDataFlowDiagramUtil loadTuhhCatalogueModel(List<String> variantNames, String variantName) {
+        String folder = TestModels.tuhhCatalogueFolder(variantNames);
+        return TestModels.loadContextModel(new URIContextAwareResourceProvider(
+                ResourceUtils.createRelativePluginURI(folder + "/" + DFDSaveContext.DATA_FLOW_DIAGRAM_FILE, TestModels.TRANSFORMED_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(folder + "/" + DFDSaveContext.DATA_DICTIONARY_FILE, TestModels.TRANSFORMED_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(folder + "/" + variantName + ".context", TestModels.TRANSFORMED_MODELS_PROJECT)),
+                TestModels.TRANSFORMED_MODELS_PROJECT, TestModels.TRANSFORMED_MODELS_ACTIVATOR);
+    }
+
+    /**
+     * Reads the file of a loaded resource, also when it lies inside a jar.
+     *
+     * @param resource the loaded resource
+     * @return the content of its file
+     * @throws IOException if the file cannot be read
+     */
+    public static String readFile(Resource resource) throws IOException {
+        // the resource set knows where files of the test models project are, also inside a jar
+        try (InputStream input = resource.getResourceSet().getURIConverter().createInputStream(resource.getURI())) {
+            return new String(input.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    /**
      * Saves a context DFD into a folder with {@link DFDSaveContext#save(ContextDataFlowDiagramUtil, URI)}.
      *
      * @param contextDFD the context DFD to save
@@ -135,11 +235,22 @@ public final class TestModels {
      * @return the loaded model with its first context
      */
     public static ContextDataFlowDiagramUtil loadSavedModel(Path folder) {
+        return TestModels.loadSavedModel(folder, DFDSaveContext.CONTEXT_FILE);
+    }
+
+    /**
+     * Loads a context DFD that was saved into a folder, with one of its contexts.
+     *
+     * @param folder      the folder with the saved files
+     * @param contextFile the file name of the context, e.g. {@code diagram-1.context}
+     * @return the loaded model with the context
+     */
+    public static ContextDataFlowDiagramUtil loadSavedModel(Path folder, String contextFile) {
         URI folderUri = URI.createFileURI(folder.toAbsolutePath().normalize().toString());
         return TestModels.loadContextModel(new URIContextAwareResourceProvider(
                 folderUri.appendSegment(DFDSaveContext.DATA_FLOW_DIAGRAM_FILE),
                 folderUri.appendSegment(DFDSaveContext.DATA_DICTIONARY_FILE),
-                folderUri.appendSegment(DFDSaveContext.CONTEXT_FILE)), TestModels.EXAMPLE_MODELS_PROJECT, Activator.class);
+                folderUri.appendSegment(contextFile)), TestModels.EXAMPLE_MODELS_PROJECT, Activator.class);
     }
 
     /**
@@ -251,6 +362,11 @@ public final class TestModels {
         // load the model data using the custom provider
         TestModels.buildAnalysis(provider).initializeAnalysis();
         return new DataFlowDiagramAndDictionary(provider.getDataFlowDiagram(), provider.getDataDictionary());
+    }
+
+    // Returns the repository of a TUHH variant, e.g. sqshq for sqshq_18
+    private static String repositoryOf(String modelName) {
+        return modelName.substring(0, modelName.lastIndexOf('_'));
     }
 
     // Returns the path of a file of the saved transformed model of an example model, e.g. models/OnlineShop/diagram.context

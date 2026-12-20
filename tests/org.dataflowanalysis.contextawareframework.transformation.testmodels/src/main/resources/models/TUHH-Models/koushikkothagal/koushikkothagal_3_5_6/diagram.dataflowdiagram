@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="ASCII"?>
+<dataflowdiagram:DataFlowDiagram xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dataflowdiagram="http://dataflowanalysis.org/dfd/dataflowdiagram" id="0">
+  <flows id="48" entityName="ratings_data_service" sourceNode="4" destinationNode="3">
+    <destinationPin href="diagram.datadictionary#46"/>
+    <sourcePin href="diagram.datadictionary#47"/>
+  </flows>
+  <flows id="51" entityName="movie_info_service" sourceNode="5" destinationNode="3">
+    <destinationPin href="diagram.datadictionary#46"/>
+    <sourcePin href="diagram.datadictionary#50"/>
+  </flows>
+  <flows id="54" entityName="external_website" sourceNode="2" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#52"/>
+    <sourcePin href="diagram.datadictionary#53"/>
+  </flows>
+  <flows id="56" entityName="movie_catalog_service" sourceNode="6" destinationNode="3">
+    <destinationPin href="diagram.datadictionary#46"/>
+    <sourcePin href="diagram.datadictionary#55"/>
+  </flows>
+  <flows id="60" entityName="movie_catalog_service" sourceNode="6" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#58"/>
+    <sourcePin href="diagram.datadictionary#59"/>
+  </flows>
+  <flows id="62" entityName="movie_catalog_service" sourceNode="6" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#52"/>
+    <sourcePin href="diagram.datadictionary#61"/>
+  </flows>
+  <flows id="64" entityName="auth_server" sourceNode="7" destinationNode="3">
+    <destinationPin href="diagram.datadictionary#46"/>
+    <sourcePin href="diagram.datadictionary#63"/>
+  </flows>
+  <flows id="66" entityName="auth_server" sourceNode="7" destinationNode="5">
+    <destinationPin href="diagram.datadictionary#52"/>
+    <sourcePin href="diagram.datadictionary#65"/>
+  </flows>
+  <flows id="69" entityName="auth_server" sourceNode="7" destinationNode="6">
+    <destinationPin href="diagram.datadictionary#67"/>
+    <sourcePin href="diagram.datadictionary#68"/>
+  </flows>
+  <flows id="71" entityName="auth_server" sourceNode="7" destinationNode="4">
+    <destinationPin href="diagram.datadictionary#58"/>
+    <sourcePin href="diagram.datadictionary#70"/>
+  </flows>
+  <nodes xsi:type="dataflowdiagram:External" id="2" entityName="external_website">
+    <behavior href="diagram.datadictionary#25"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="3" entityName="discovery_server">
+    <behavior href="diagram.datadictionary#30"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="4" entityName="ratings_data_service">
+    <behavior href="diagram.datadictionary#37"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="5" entityName="movie_info_service">
+    <behavior href="diagram.datadictionary#9"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="6" entityName="movie_catalog_service">
+    <behavior href="diagram.datadictionary#17"/>
+  </nodes>
+  <nodes xsi:type="dataflowdiagram:Process" id="7" entityName="auth_server">
+    <behavior href="diagram.datadictionary#43"/>
+  </nodes>
+</dataflowdiagram:DataFlowDiagram>
