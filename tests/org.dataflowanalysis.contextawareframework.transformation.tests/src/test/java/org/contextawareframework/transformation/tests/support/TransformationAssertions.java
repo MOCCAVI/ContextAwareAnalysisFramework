@@ -1,8 +1,8 @@
-package org.contextawareframework.transformation.tests;
+package org.contextawareframework.transformation.tests.support;
 
 import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.dsl.result.DSLResult;
-import org.dataflowanalysis.contextawareframework.transformation.AssignmentLabels;
+import org.dataflowanalysis.contextawareframework.transformation.label.AssignmentLabels;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.examplemodels.results.ExpectedViolation;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;

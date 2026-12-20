@@ -1,4 +1,4 @@
-package org.dataflowanalysis.contextawareframework.transformation;
+package org.dataflowanalysis.contextawareframework.transformation.label;
 
 import org.dataflowanalysis.dfd.datadictionary.AbstractAssignment;
 import org.dataflowanalysis.dfd.datadictionary.Behavior;

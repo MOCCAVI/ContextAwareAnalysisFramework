@@ -1,9 +1,10 @@
-package org.dataflowanalysis.contextawareframework.transformation;
+package org.dataflowanalysis.contextawareframework.transformation.variant;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextBinding;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
+import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import java.util.List;

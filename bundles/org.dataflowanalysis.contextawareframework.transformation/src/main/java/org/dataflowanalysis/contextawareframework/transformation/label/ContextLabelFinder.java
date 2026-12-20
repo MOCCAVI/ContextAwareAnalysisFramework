@@ -1,7 +1,7 @@
-package org.dataflowanalysis.contextawareframework.transformation;
+package org.dataflowanalysis.contextawareframework.transformation.label;
 
-import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication.BehaviorContextLabelApplication;
-import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication.NodeContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.label.ContextLabelApplication.BehaviorContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.label.ContextLabelApplication.NodeContextLabelApplication;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.AbstractAssignment;
 import org.dataflowanalysis.dfd.datadictionary.Label;

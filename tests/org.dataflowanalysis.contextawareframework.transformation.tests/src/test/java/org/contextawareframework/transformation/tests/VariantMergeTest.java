@@ -1,5 +1,8 @@
 package org.contextawareframework.transformation.tests;
 
+import org.contextawareframework.transformation.tests.support.TestModels;
+import org.contextawareframework.transformation.tests.support.TransformationAssertions;
+import org.contextawareframework.transformation.tests.support.TransformedModelGenerator;
 import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dfd.core.DFDVertex;
@@ -8,7 +11,7 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
-import org.dataflowanalysis.contextawareframework.transformation.DFDVariantMerger;
+import org.dataflowanalysis.contextawareframework.transformation.variant.DFDVariantMerger;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.Label;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
@@ -52,7 +55,7 @@ public class VariantMergeTest {
      * @param variantNames the variants of the group, e.g. {@code [jferrater_0, jferrater_2, jferrater_7, jferrater_8]}
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhVariantGroups")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhVariantGroups")
     public void testTuhhVariantContextsKeepCharacteristics(List<String> variantNames) {
         List<Map<String, Set<String>>> originalCharacteristics = variantNames.stream()
                 .map(TestModels::loadTuhhModel)
@@ -80,7 +83,7 @@ public class VariantMergeTest {
      * @param variantNames the variants of the group, e.g. {@code [jferrater_0, jferrater_2, jferrater_7, jferrater_8]}
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhVariantGroups")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhVariantGroups")
     public void testTuhhCatalogueModelsKeepCharacteristics(List<String> variantNames) {
         for (String variantName : variantNames) {
             DataFlowDiagramAndDictionary variant = TestModels.loadTuhhModel(variantName);
@@ -103,7 +106,7 @@ public class VariantMergeTest {
      * @throws IOException if a file cannot be written or read
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhVariantGroups")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhVariantGroups")
     public void testSavedTuhhVariantsMatchCatalogueModels(List<String> variantNames) throws IOException {
         TestModels.saveTuhhVariants(TestModels.mergeTuhhVariants(variantNames), variantNames, folder);
 

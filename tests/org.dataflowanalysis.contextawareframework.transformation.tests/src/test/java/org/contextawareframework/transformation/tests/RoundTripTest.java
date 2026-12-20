@@ -1,7 +1,9 @@
 package org.contextawareframework.transformation.tests;
 
+import org.contextawareframework.transformation.tests.support.TestModels;
+import org.contextawareframework.transformation.tests.support.TransformationAssertions;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
-import org.dataflowanalysis.contextawareframework.transformation.AssignmentLabels;
+import org.dataflowanalysis.contextawareframework.transformation.label.AssignmentLabels;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDRemoveContext;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
@@ -42,7 +44,7 @@ public class RoundTripTest {
      * @param example the example model
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#examplesWithExpectedViolations")
     public void testRoundTripKeepsExpectedViolations(DFDExampleModelResult example) {
         DataFlowDiagramAndDictionary restored = assertRoundTripRestoresLabels(TestModels.loadExampleModel(example), false);
 
@@ -57,7 +59,7 @@ public class RoundTripTest {
      * @param modelName the TUHH variant, e.g. {@code sqshq_18}
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhModels")
     public void testTuhhRoundTripRestoresLabels(String modelName) {
         assertRoundTripRestoresLabels(TestModels.loadTuhhModel(modelName), false);
     }
@@ -69,7 +71,7 @@ public class RoundTripTest {
      * @param example the example model
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#examplesWithExpectedViolations")
     public void testRoundTripWithBehaviorsKeepsExpectedViolations(DFDExampleModelResult example) {
         DataFlowDiagramAndDictionary restored = assertRoundTripRestoresLabels(TestModels.loadExampleModel(example), true);
 
@@ -84,7 +86,7 @@ public class RoundTripTest {
      * @param modelName the TUHH variant, e.g. {@code sqshq_18}
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhModels")
     public void testTuhhRoundTripWithBehaviorsRestoresLabels(String modelName) {
         assertRoundTripRestoresLabels(TestModels.loadTuhhModel(modelName), true);
     }

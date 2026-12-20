@@ -1,5 +1,8 @@
 package org.contextawareframework.transformation.tests;
 
+import org.contextawareframework.transformation.tests.support.TestModels;
+import org.contextawareframework.transformation.tests.support.TransformationAssertions;
+import org.contextawareframework.transformation.tests.support.TransformedModelGenerator;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
@@ -39,7 +42,7 @@ public class SaveTest {
      * @throws IOException if a file cannot be written
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#examplesWithExpectedViolations")
     public void testSavedModelKeepsExpectedViolations(DFDExampleModelResult example) throws IOException {
         ContextDataFlowDiagramUtil loaded = assertSavedModelCanBeLoaded(TestModels.transform(TestModels.loadExampleModel(example)));
 
@@ -56,7 +59,7 @@ public class SaveTest {
      * @throws IOException if a file cannot be written
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#examplesWithExpectedViolations")
     public void testSavedModelWithBehaviorsKeepsExpectedViolations(DFDExampleModelResult example) throws IOException {
         ContextDataFlowDiagramUtil loaded = assertSavedModelCanBeLoaded(TestModels.transform(TestModels.loadExampleModel(example), true));
 
@@ -72,7 +75,7 @@ public class SaveTest {
      * @throws IOException if a file cannot be written
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhModels")
     public void testTuhhSavedModelCanBeLoaded(String modelName) throws IOException {
         assertSavedModelCanBeLoaded(TestModels.transform(TestModels.loadTuhhModel(modelName)));
     }
@@ -86,7 +89,7 @@ public class SaveTest {
      * @throws IOException if a file cannot be written or read
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#examplesWithExpectedViolations")
     public void testSavedFilesMatchTestModels(DFDExampleModelResult example) throws IOException {
         TestModels.save(TestModels.transform(TestModels.loadExampleModel(example)), folder);
 
@@ -108,7 +111,7 @@ public class SaveTest {
      * @param example the example model
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#examplesWithExpectedViolations")
     public void testTestModelFindsExpectedViolations(DFDExampleModelResult example) {
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
         TransformationAssertions.assertExpectedViolations(example, constraint.findViolations(TestModels.analyzeTransformedModel(example)));

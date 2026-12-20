@@ -1,4 +1,4 @@
-package org.contextawareframework.transformation.tests;
+package org.contextawareframework.transformation.tests.support;
 
 import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dfd.DFDConfidentialityAnalysis;
@@ -13,12 +13,12 @@ import org.dataflowanalysis.contextawareframework.analysis.core.ContextAwareFlow
 import org.dataflowanalysis.contextawareframework.analysis.resource.URIContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
-import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
-import org.dataflowanalysis.contextawareframework.transformation.ContextVariantGenerator;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
-import org.dataflowanalysis.contextawareframework.transformation.DFDVariantMerger;
-import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.label.ContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.label.ContextLabelFinder;
+import org.dataflowanalysis.contextawareframework.transformation.variant.ContextVariantGenerator;
+import org.dataflowanalysis.contextawareframework.transformation.variant.DFDVariantMerger;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.examplemodels.Activator;
 import org.dataflowanalysis.examplemodels.TuhhModels;

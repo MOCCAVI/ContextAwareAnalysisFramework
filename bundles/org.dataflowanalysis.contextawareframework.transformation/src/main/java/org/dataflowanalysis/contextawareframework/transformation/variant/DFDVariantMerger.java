@@ -1,9 +1,14 @@
-package org.dataflowanalysis.contextawareframework.transformation;
+package org.dataflowanalysis.contextawareframework.transformation.variant;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
+import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
+import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
+import org.dataflowanalysis.contextawareframework.transformation.label.AssignmentLabels;
+import org.dataflowanalysis.contextawareframework.transformation.label.ContextLabelApplication;
+import org.dataflowanalysis.contextawareframework.transformation.label.ContextLabelFinder;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.AbstractAssignment;
 import org.dataflowanalysis.dfd.datadictionary.Assignment;

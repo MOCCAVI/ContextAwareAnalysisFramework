@@ -1,6 +1,8 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.*;
+import org.dataflowanalysis.contextawareframework.transformation.label.AssignmentLabels;
+import org.dataflowanalysis.contextawareframework.transformation.variant.ContextVariantGenerator;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.AbstractAssignment;
 import org.dataflowanalysis.dfd.datadictionary.Behavior;

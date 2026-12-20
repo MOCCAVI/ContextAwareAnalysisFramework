@@ -1,10 +1,11 @@
 package org.contextawareframework.transformation.tests;
 
+import org.contextawareframework.transformation.tests.support.TestModels;
 import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
-import org.dataflowanalysis.contextawareframework.transformation.ContextVariantGenerator;
+import org.dataflowanalysis.contextawareframework.transformation.variant.ContextVariantGenerator;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
 import org.junit.jupiter.api.Test;

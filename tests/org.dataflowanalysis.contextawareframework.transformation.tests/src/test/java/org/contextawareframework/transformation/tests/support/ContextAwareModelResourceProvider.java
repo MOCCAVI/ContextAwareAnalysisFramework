@@ -1,4 +1,4 @@
-package org.contextawareframework.transformation.tests;
+package org.contextawareframework.transformation.tests.support;
 
 import org.dataflowanalysis.contextawareframework.analysis.resource.ContextAwareResourceProvider;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;

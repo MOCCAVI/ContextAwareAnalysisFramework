@@ -1,5 +1,7 @@
 package org.contextawareframework.transformation.tests;
 
+import org.contextawareframework.transformation.tests.support.TestModels;
+import org.contextawareframework.transformation.tests.support.TransformationAssertions;
 import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dfd.core.DFDVertex;
@@ -26,7 +28,7 @@ public class ContextAnalysisEquivalenceTest {
      * @param modelName the TUHH variant, e.g. {@code sqshq_18}
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhModels")
     public void testTuhhContextAnalysisKeepsCharacteristics(String modelName) {
         ContextAnalysisEquivalenceTest.assertContextAnalysisKeepsCharacteristics(TestModels.loadTuhhModel(modelName), false);
     }
@@ -39,7 +41,7 @@ public class ContextAnalysisEquivalenceTest {
      * @param modelName the TUHH variant, e.g. {@code sqshq_18}
      */
     @ParameterizedTest
-    @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
+    @MethodSource("org.contextawareframework.transformation.tests.support.TestModels#tuhhModels")
     public void testTuhhContextAnalysisWithBehaviorsKeepsCharacteristics(String modelName) {
         ContextAnalysisEquivalenceTest.assertContextAnalysisKeepsCharacteristics(TestModels.loadTuhhModel(modelName), true);
     }

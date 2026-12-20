@@ -1,5 +1,7 @@
-package org.contextawareframework.transformation.tests;
+package org.contextawareframework.transformation.tests.support;
 
+import org.contextawareframework.transformation.tests.SaveTest;
+import org.contextawareframework.transformation.tests.VariantMergeTest;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 
 import java.io.IOException;
@@ -8,7 +10,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Saves the transformed example models into the transformation test models project, one folder per model. {@link SaveTest} compares the output of the transformation against these files.
+ * Saves the transformed example models and the merged TUHH variants into the transformation test models project, one folder per model. {@link SaveTest} and {@link VariantMergeTest} compare the output of the transformation against these files.
  * <p>
  * Run it again only when the output of the transformation changes on purpose, and commit the new files. It must run with the tests module as working directory, which is the default in Maven and IntelliJ.
  */

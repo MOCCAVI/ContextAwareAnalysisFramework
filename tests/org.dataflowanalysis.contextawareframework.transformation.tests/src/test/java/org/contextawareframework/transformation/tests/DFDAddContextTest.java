@@ -1,5 +1,7 @@
 package org.contextawareframework.transformation.tests;
 
+import org.contextawareframework.transformation.tests.support.TestModels;
+import org.contextawareframework.transformation.tests.support.TransformationAssertions;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.analysis.dsl.result.DSLResult;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextFactory;
@@ -8,7 +10,7 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
-import org.dataflowanalysis.contextawareframework.transformation.AssignmentLabels;
+import org.dataflowanalysis.contextawareframework.transformation.label.AssignmentLabels;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
