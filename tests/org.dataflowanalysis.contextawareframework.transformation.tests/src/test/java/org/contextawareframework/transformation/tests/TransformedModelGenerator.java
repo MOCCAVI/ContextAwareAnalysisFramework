@@ -8,14 +8,11 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * Saves the transformed example models into the transformation test models project, one folder per model.
- * {@link SaveTest} compares the output of the transformation against these files.
+ * Saves the transformed example models into the transformation test models project, one folder per model. {@link SaveTest} compares the output of the transformation against these files.
  * <p>
- * Run it again only when the output of the transformation changes on purpose, and commit the new files. It must run
- * with the tests module as working directory, which is the default in Maven and IntelliJ.
+ * Run it again only when the output of the transformation changes on purpose, and commit the new files. It must run with the tests module as working directory, which is the default in Maven and IntelliJ.
  */
 public final class TransformedModelGenerator {
-
     // relative to the tests module
     private static final Path TEST_MODELS_PROJECT = Path.of("../org.dataflowanalysis.contextawareframework.transformation.testmodels");
     private static final Path MODELS_FOLDER = TEST_MODELS_PROJECT.resolve("src/main/resources/models");
@@ -31,6 +28,7 @@ public final class TransformedModelGenerator {
      * @throws IOException if a file cannot be written
      */
     public static void main(String[] args) throws IOException {
+        // check if test model project exists
         if (!Files.isDirectory(TEST_MODELS_PROJECT)) {
             throw new IllegalStateException("Test models project not found at " + TEST_MODELS_PROJECT.toAbsolutePath()
                     + ", run the generator from the tests module");

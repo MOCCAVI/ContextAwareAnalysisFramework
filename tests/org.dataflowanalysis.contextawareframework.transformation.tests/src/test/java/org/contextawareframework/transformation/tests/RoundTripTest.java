@@ -25,7 +25,6 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  * Tests the round trip DFD → context DFD → DFD with {@code DFDAddContext} and {@link DFDRemoveContext}.
  */
 public class RoundTripTest {
-
     private DFDRemoveContext removeContext;
 
     /**
@@ -63,12 +62,7 @@ public class RoundTripTest {
         assertRoundTripRestoresLabels(TestModels.loadTuhhModel(modelName));
     }
 
-    /**
-     * Transforms a model into a context DFD and back, and checks that every node has exactly its original labels again.
-     *
-     * @param model the model to transform; it is modified in place
-     * @return the restored model
-     */
+    // Transforms a model into a context DFD and back, and checks that every node has exactly its original labels again
     private DFDModel assertRoundTripRestoresLabels(DFDModel model) {
         // remember the original labels, because the transformation removes them in place
         Map<String, Set<String>> originalLabels = labelIdsByNodeId(model.dfd());
@@ -86,12 +80,7 @@ public class RoundTripTest {
         return restored;
     }
 
-    /**
-     * Collects for each node of a DFD the IDs of its labels.
-     *
-     * @param dfd the data flow diagram
-     * @return the label IDs per node ID
-     */
+    // Collects for each node of a DFD the IDs of its labels.
     private static Map<String, Set<String>> labelIdsByNodeId(DataFlowDiagram dfd) {
         return dfd.getNodes().stream()
                 .collect(Collectors.toMap(Node::getId, node -> node.getProperties().stream()

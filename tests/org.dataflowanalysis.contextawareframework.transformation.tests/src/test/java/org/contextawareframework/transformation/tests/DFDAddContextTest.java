@@ -33,14 +33,12 @@ import static org.contextawareframework.transformation.tests.TransformationAsser
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests the transformation of DFDs into context DFDs with {@link DFDAddContext}, using the DataFlowAnalysis example
- * models.
+ * Tests the transformation of DFDs into context DFDs with {@link DFDAddContext},
+ * using the DataFlowAnalysis example models.
  */
 public class DFDAddContextTest {
-
     private DFDAddContext addContext;
     private ContextLabelFinder findContextLabels;
-
 
     /**
      * Creates fresh transformation objects for every test.
@@ -59,6 +57,7 @@ public class DFDAddContextTest {
         // dummy objects for dfd
         DataFlowDiagram dfd = dataflowdiagramFactory.eINSTANCE.createDataFlowDiagram();
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
+        // TODO: use the utility class in the DFA here
         DFDModel model = new DFDModel(dfd, dd);
 
         List<ContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
@@ -78,12 +77,12 @@ public class DFDAddContextTest {
     }
 
     /**
-     * Transforms OnlineShop and checks the created Location context. The context-aware analysis of the result must
-     * find the expected violation, and only because of the context.
+     * Transforms OnlineShop and checks the created Location context. The context-aware analysis of
+     * the result must find the expected violation, and only because of the context.
      */
     @Test
     public void testTransformedOnlineShopFindsExpectedViolations() {
-        // OnlineShop model from the DataFlowAnalysis example models
+        // load OnlineShop model from the DataFlowAnalysis example models
         DFDExampleModelResult example = new OnlineShopResult();
         DFDModel model = TestModels.loadExampleModel(example);
 
@@ -113,9 +112,18 @@ public class DFDAddContextTest {
         assertContextCausesExpectedViolations(example, contextDFD, firstContext);
     }
 
+    // Collects for each value of a context type the names of the nodes bound to it
+    private static Map<String, Set<String>> nodeNamesByValue(ContextType contextType) {
+        return contextType.getContextValue().stream()
+                .collect(Collectors.toMap(ContextValue::getName, value -> value.getContextBinding()
+                        .getContextBindingPredicates().stream()
+                        .map(predicate -> ((NodeNameContextBindingPredicate) predicate).getName())
+                        .collect(Collectors.toSet())));
+    }
+
     /**
-     * Transforms IF-Hospital and checks the created Zone context, where many nodes share one value. The context-aware
-     * analysis of the result must find the expected violation, and only because of the context.
+     * Transforms IF-Hospital and checks the created Zone context, where many nodes share one value.
+     * The context-aware analysis of the result must find the expected violation, and only because of the context.
      */
     @Test
     public void testTransformedHospitalFindsExpectedViolations() {
@@ -129,6 +137,7 @@ public class DFDAddContextTest {
 
         ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
+
         Context firstContext = contextDFD.getContexts().getFirst();
 
         // check context
@@ -152,30 +161,8 @@ public class DFDAddContextTest {
         assertContextCausesExpectedViolations(example, contextDFD, firstContext);
     }
 
-    /**
-     * Collects for each value of a context type the names of the nodes bound to it.
-     *
-     * @param contextType the context type whose values are collected
-     * @return the node names per context value name
-     */
-    private static Map<String, Set<String>> nodeNamesByValue(ContextType contextType) {
-        return contextType.getContextValue().stream()
-                .collect(Collectors.toMap(ContextValue::getName, value -> value.getContextBinding()
-                        .getContextBindingPredicates().stream()
-                        .map(predicate -> ((NodeNameContextBindingPredicate) predicate).getName())
-                        .collect(Collectors.toSet())));
-    }
-
-    /**
-     * Checks that the analysis of the transformed DFD finds exactly the expected violations of the example model,
-     * and that these violations disappear when the analysis runs with an empty context.
-     *
-     * @param example    the example model that defines the constraint and the expected violations
-     * @param contextDFD the transformed DFD
-     * @param context    the context created by the transformation
-     */
-    private static void assertContextCausesExpectedViolations(DFDExampleModelResult example,
-                                                              ContextDataFlowDiagramUtil contextDFD, Context context) {
+    // Checks that the analysis of the transformed DFD finds exactly the expected violations of the example model, and that these violations disappear when the analysis runs with an empty context
+    private static void assertContextCausesExpectedViolations(DFDExampleModelResult example, ContextDataFlowDiagramUtil contextDFD, Context context) {
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
 
         // analyze the transformed DFD which should find the expected violations with the constraint

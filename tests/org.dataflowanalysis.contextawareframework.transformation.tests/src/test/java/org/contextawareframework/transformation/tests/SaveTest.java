@@ -26,8 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Tests saving context DFDs with {@link DFDSaveContext#save}, and the saved transformed example models in the
- * transformation test models project.
+ * Tests saving context DFDs with {@link DFDSaveContext#save}, and the saved transformed example models in the transformation test models project.
  */
 public class SaveTest {
 
@@ -83,7 +82,7 @@ public class SaveTest {
 
         for (Resource expected : testModelResources) {
             String fileName = expected.getURI().lastSegment();
-            assertEquals(readFile(expected), Files.readString(folder.resolve(fileName)),
+            assertEquals(SaveTest.readFile(expected), Files.readString(folder.resolve(fileName)),
                     fileName + " differs from the test model, run TransformedModelGenerator if the change is wanted");
         }
     }
@@ -98,17 +97,11 @@ public class SaveTest {
     @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
     public void testTestModelFindsExpectedViolations(DFDExampleModelResult example) {
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
-        assertExpectedViolations(example, constraint.findViolations(TestModels.analyzeTransformedModel(example)));
+        TransformationAssertions.assertExpectedViolations(example, constraint.findViolations(TestModels.analyzeTransformedModel(example)));
     }
 
-    /**
-     * Transforms a model, saves it into the temporary folder and loads it again. Checks that all files were written,
-     * that the loaded model equals the saved one and that the context references the nodes of the saved DFD.
-     *
-     * @param model the model to transform; it is modified in place
-     * @return the loaded model
-     * @throws IOException if a file cannot be written
-     */
+    // Transforms a model, saves it into the temporary folder and loads it again
+    // Checks that all files were written, that the loaded model equals the saved one and that the context references the nodes of the saved DFD
     private ContextDataFlowDiagramUtil assertSavedModelCanBeLoaded(DFDModel model) throws IOException {
         ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         TestModels.save(contextDFD, folder);
@@ -127,6 +120,7 @@ public class SaveTest {
         assertTrue(EcoreUtil.equals(contextDFD.getDd(), loaded.getDd()), "The loaded data dictionary should equal the saved one");
         assertTrue(EcoreUtil.equals(context, loadedContext), "The loaded context should equal the saved one");
 
+        // TODO: add behavior too
         // the context must reference the saved DFD, not the DFD the model was loaded from
         for (var definition : loadedContext.getContextDefinitions()) {
             if (definition instanceof DFDNodeContextApplication nodeApplication) {
@@ -134,16 +128,11 @@ public class SaveTest {
                         "The context should reference the nodes of the saved DFD");
             }
         }
+
         return loaded;
     }
 
-    /**
-     * Reads the file of a loaded resource.
-     *
-     * @param resource the loaded resource
-     * @return the content of its file
-     * @throws IOException if the file cannot be read
-     */
+    // Reads the file of a loaded resource
     private static String readFile(Resource resource) throws IOException {
         // the resource set knows where files of the test models project are, also inside a jar
         try (InputStream input = resource.getResourceSet().getURIConverter().createInputStream(resource.getURI())) {

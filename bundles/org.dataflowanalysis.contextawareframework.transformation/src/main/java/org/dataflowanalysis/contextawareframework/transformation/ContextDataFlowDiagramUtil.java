@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A data flow diagram whose node labels were moved into contexts, together with its data dictionary and contexts.
+ * A data flow diagram whose labels were moved into contexts, together with its data dictionary and contexts.
  */
 public class ContextDataFlowDiagramUtil {
     private final DFDModel model;

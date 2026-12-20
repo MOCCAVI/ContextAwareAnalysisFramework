@@ -34,12 +34,7 @@ public class ContextAnalysisEquivalenceTest {
         assertContextAnalysisKeepsVertexCharacteristics(TestModels.loadTuhhModel(modelName));
     }
 
-    /**
-     * Transforms a model into a context DFD and checks that the context-aware analysis of the context DFD sees the
-     * same vertex characteristics as the analysis of the original model.
-     *
-     * @param model the model to transform; it is modified in place
-     */
+    // Transforms a model into a context DFD and checks that the context-aware analysis of the context DFD sees the same vertex characteristics as the analysis of the original model.
     private static void assertContextAnalysisKeepsVertexCharacteristics(DFDModel model) {
         // analyze the original model first, because the transformation removes the labels in place
         Map<String, Set<String>> originalCharacteristics = vertexCharacteristicsByNodeId(TestModels.analyze(model));
@@ -54,12 +49,7 @@ public class ContextAnalysisEquivalenceTest {
         assertEquals(originalCharacteristics, vertexCharacteristicsByNodeId(contextFlowGraphs));
     }
 
-    /**
-     * Collects for each node in the evaluated flow graphs its vertex characteristics, written as {@code Type.Value}.
-     *
-     * @param flowGraphs the evaluated flow graphs
-     * @return the vertex characteristics per node ID
-     */
+    // Collects for each node in the evaluated flow graphs its vertex characteristics, written as Type.Value
     private static Map<String, Set<String>> vertexCharacteristicsByNodeId(FlowGraphCollection flowGraphs) {
         return flowGraphs.getTransposeFlowGraphs().stream()
                 .<AbstractVertex<?>>flatMap(flowGraph -> flowGraph.getVertices().stream())

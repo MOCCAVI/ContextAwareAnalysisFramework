@@ -30,6 +30,27 @@ public class DFDAddContext {
     }
 
     /**
+     * Creates a context from the given labels, without changing the DFD.
+     * <p>
+     * Currently only node labels are turned into context; behavior labels are skipped.
+     *
+     * @param applications the labels to turn into context
+     * @return the created context
+     */
+    public Context createContext(List<ContextLabelApplication> applications) {
+        Context context = contextFactory.createContext();
+        for (ContextLabelApplication application : applications) {
+            switch (application) {
+                case NodeContextLabelApplication nodeApplication -> addNodeContext(context, nodeApplication);
+                // TODO: behavior labels are not turned into context yet, add them here
+                case BehaviorContextLabelApplication behaviorApplication -> { }
+            }
+        }
+
+        return context;
+    }
+
+    /**
      * Removes the given labels from their DFD elements.
      * <p>
      * Currently only node labels are removed; behavior labels stay in the model.
@@ -48,27 +69,6 @@ public class DFDAddContext {
     }
 
     /**
-     * Creates a context from the given labels, without changing the DFD.
-     * <p>
-     * Currently only node labels are turned into context; behavior labels are skipped.
-     *
-     * @param applications the labels to turn into context
-     * @return the created context
-     */
-    public Context createContext(List<ContextLabelApplication> applications) {
-        Context context = contextFactory.createContext();
-        for (ContextLabelApplication application : applications) {
-            switch (application) {
-                case NodeContextLabelApplication nodeApplication -> addNodeContext(context, nodeApplication);
-                // behavior labels are not turned into context yet
-                case BehaviorContextLabelApplication behaviorApplication -> { }
-            }
-        }
-
-        return context;
-    }
-
-    /**
      * Adds the label of a node to the context.
      * <p>
      * The label type becomes a context type and the label a context value. The node gets a context application
@@ -84,7 +84,7 @@ public class DFDAddContext {
         ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
 
         // link a node to an active context type
-        addApplicationNodeIfMissing(context, node, contextType);
+        addNodeApplicationIfMissing(context, node, contextType);
 
         ContextBinding binding = getOrCreateBinding(context, contextValue);
 
@@ -101,18 +101,16 @@ public class DFDAddContext {
      */
     private ContextType getOrCreateContextType(Context context, String typeName) {
         // only create context type, if not already created
-        ContextType contextType = null;
         for (ContextType existingType : context.getContextTypes()) {
             if (existingType.getName().equals(typeName)) {
-                contextType = existingType;
-                break;
+                return existingType;
             }
         }
-        if (contextType == null) {
-            contextType = contextFactory.createContextType();
-            contextType.setName(typeName);
-            context.getContextTypes().add(contextType);
-        }
+
+        ContextType contextType = contextFactory.createContextType();
+        contextType.setName(typeName);
+        context.getContextTypes().add(contextType);
+
         return contextType;
     }
 
@@ -125,18 +123,16 @@ public class DFDAddContext {
      */
     private ContextValue getOrCreateContextValue(ContextType contextType, String valueName) {
         // only create context value, if not already created
-        ContextValue contextValue = null;
         for (ContextValue existingValue : contextType.getContextValue()) {
             if (existingValue.getName().equals(valueName)) {
-                contextValue = existingValue;
-                break;
+                return existingValue;
             }
         }
-        if (contextValue == null) {
-            contextValue = contextFactory.createContextValue();
-            contextValue.setName(valueName);
-            contextType.getContextValue().add(contextValue);
-        }
+
+        ContextValue contextValue = contextFactory.createContextValue();
+        contextValue.setName(valueName);
+        contextType.getContextValue().add(contextValue);
+
         return contextValue;
     }
 
@@ -147,8 +143,8 @@ public class DFDAddContext {
      * @param node        the node the context type applies to
      * @param contextType the context type to apply
      */
-    private void addApplicationNodeIfMissing(Context context, Node node, ContextType contextType) {
-        // only create a ContextApplication, if not already created in context
+    private void addNodeApplicationIfMissing(Context context, Node node, ContextType contextType) {
+        // only create a context application, if not already created in the context
         for (ContextApplication existingApplication : context.getContextDefinitions()) {
             if (existingApplication instanceof DFDNodeContextApplication nodeApplication) {
                 if (nodeApplication.getNode() == node && nodeApplication.getContextType() == contextType) {
@@ -156,6 +152,7 @@ public class DFDAddContext {
                 }
             }
         }
+
         DFDNodeContextApplication application = contextFactory.createDFDNodeContextApplication();
         application.setNode(node);
         application.setContextType(contextType);
@@ -170,12 +167,13 @@ public class DFDAddContext {
      */
     private void addNodePredicateIfMissing(ContextBinding binding, Node node) {
         // only create predicate, if node is not in the binding
-        for (ContextBindingPredicate p : binding.getContextBindingPredicates()) {
-            if (p instanceof NodeNameContextBindingPredicate n
-                    && n.getName().equals(node.getEntityName())) {
+        for (ContextBindingPredicate predicate : binding.getContextBindingPredicates()) {
+            if (predicate instanceof NodeNameContextBindingPredicate nodeNameContextBindingPredicate
+                    && nodeNameContextBindingPredicate.getName().equals(node.getEntityName())) {
                 return;
             }
         }
+
         NodeNameContextBindingPredicate predicate = contextFactory.createNodeNameContextBindingPredicate();
         predicate.setName(node.getEntityName());
         binding.getContextBindingPredicates().add(predicate);

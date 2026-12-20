@@ -16,12 +16,12 @@ public sealed interface ContextLabelApplication {
 
     Label label();
 
-
+    /** Returns the name of the context type, which is the name of the label type, e.g. {@code Location}. */
     default String contextType() {
         return ((LabelType) label().eContainer()).getEntityName();
     }
 
-
+    /** Returns the name of the context value, which is the name of the label, e.g. {@code nonEU}. */
     default String contextValue() {
         return label().getEntityName();
     }

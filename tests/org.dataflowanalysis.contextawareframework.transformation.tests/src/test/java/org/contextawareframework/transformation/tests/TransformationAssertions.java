@@ -14,10 +14,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Assertions shared by the transformation tests.
  */
 public final class TransformationAssertions {
-
-    /**
-     * Only static helpers, no instances.
-     */
     private TransformationAssertions() {
     }
 

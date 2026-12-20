@@ -14,7 +14,7 @@ public class ContextLabelFinder {
     /**
      * Identify the labels which are context-dependent and their application to DFD components.
      * <p>
-     * Currently, every node label is treated as context-dependent. Behavior and flow labels are not searched yet.
+     * Currently, every node label is treated as context-dependent. Behavior labels are not searched yet.
      *
      * @param model the data flow diagram whose labels are searched, and its data dictionary
      * @return one application for each label of each node
@@ -31,6 +31,8 @@ public class ContextLabelFinder {
                 applications.add(application);
             }
         }
+
+        // TODO: add behaviors here too
 
         return applications;
     }

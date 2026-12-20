@@ -34,7 +34,6 @@ import java.util.stream.Stream;
  * Loads, transforms and analyzes the DataFlowAnalysis example models for the transformation tests.
  */
 public final class TestModels {
-
     // all models are loaded from the DataFlowAnalysis example models project
     private static final String EXAMPLE_MODELS_PROJECT = "org.dataflowanalysis.examplemodels";
     private static final String TUHH_LOCATION = "scenarios/dfd/TUHH-Models";
@@ -46,9 +45,6 @@ public final class TestModels {
             org.dataflowanalysis.contextawareframework.transformation.testmodels.Activator.class;
     private static final String TRANSFORMED_MODELS_LOCATION = "models";
 
-    /**
-     * Only static helpers, no instances.
-     */
     private TestModels() {
     }
 
@@ -96,6 +92,7 @@ public final class TestModels {
     }
 
     /**
+     * TODO: check if this is redundant
      * Transforms a model into a context DFD, moving all node labels into one context.
      *
      * @param model the model to transform; it is modified in place
@@ -162,6 +159,7 @@ public final class TestModels {
                 .useDataDictionary(transformedModelPath(example, DFDSaveContext.DATA_DICTIONARY_FILE))
                 .useContext(transformedModelPath(example, DFDSaveContext.CONTEXT_FILE))
                 .build();
+
         analysis.initializeAnalysis();
 
         FlowGraphCollection flowGraphs = analysis.findFlowGraphs();
@@ -177,6 +175,7 @@ public final class TestModels {
      */
     public static FlowGraphCollection analyze(DFDModel model) {
         DFDConfidentialityAnalysis analysis = buildAnalysis(new DFDModelResourceProvider(model.dd(), model.dfd()));
+
         analysis.initializeAnalysis();
 
         FlowGraphCollection flowGraphs = analysis.findFlowGraphs();
@@ -184,14 +183,8 @@ public final class TestModels {
         return flowGraphs;
     }
 
-    /**
-     * Runs the context-aware analysis on a transformed DFD with the given context.
-     *
-     * @param contextDFD the transformed DFD
-     * @param context    the context to analyze with
-     * @return the evaluated flow graphs
-     */
-    public static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
+     // Runs the context-aware analysis on a transformed DFD with the given context.
+     public static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
         var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getModel(), context);
 
         ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
@@ -207,13 +200,7 @@ public final class TestModels {
         return flowGraphs;
     }
 
-    /**
-     * Loads a data flow diagram and its data dictionary from the DataFlowAnalysis example models.
-     *
-     * @param dataFlowDiagram the path of the data flow diagram inside the example models project
-     * @param dataDictionary  the path of the data dictionary inside the example models project
-     * @return the loaded model
-     */
+    // Loads a data flow diagram and its data dictionary from the DataFlowAnalysis example models
     private static DFDModel loadModel(String dataFlowDiagram, String dataDictionary) {
         // create own provider
         var provider = new DFDURIResourceProvider(
@@ -225,29 +212,14 @@ public final class TestModels {
         return new DFDModel(provider.getDataFlowDiagram(), provider.getDataDictionary());
     }
 
-    /**
-     * Returns the path of a file of the saved transformed model of an example, e.g.
-     * {@code models/OnlineShop/default.context}.
-     *
-     * @param example  the example model
-     * @param fileName the name of the file in the model folder
-     * @return the path inside the transformation test models project
-     */
+    // Returns the path of a file of the saved transformed model of an example model, e.g. models/OnlineShop/default.context
     private static String transformedModelPath(DFDExampleModelResult example, String fileName) {
         return TRANSFORMED_MODELS_LOCATION + "/" + example.getModelName() + "/" + fileName;
     }
 
-    /**
-     * Loads a context DFD with the given provider, by initializing a context-aware analysis.
-     *
-     * @param provider         the provider of the DFD, data dictionary and context files
-     * @param modelProjectName the project the files are found in
-     * @param activator        the plugin activator of that project
-     * @return the loaded model with its context
-     */
-    private static ContextDataFlowDiagramUtil loadContextModel(URIContextAwareResourceProvider provider,
-                                                               String modelProjectName,
-                                                               Class<? extends Plugin> activator) {
+
+    // Loads a context DFD with the given provider, by initializing a context-aware analysis
+    private static ContextDataFlowDiagramUtil loadContextModel(URIContextAwareResourceProvider provider, String modelProjectName, Class<? extends Plugin> activator) {
         new ContextAwareDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(modelProjectName)
                 .usePluginActivator(activator)
@@ -259,12 +231,7 @@ public final class TestModels {
         return new ContextDataFlowDiagramUtil(model, List.of(provider.getContext()));
     }
 
-    /**
-     * Builds the normal DFD analysis for the example models project.
-     *
-     * @param provider the provider of the DFD and data dictionary
-     * @return the analysis, not yet initialized
-     */
+    // Builds the normal DFD analysis for the example models project
     private static DFDConfidentialityAnalysis buildAnalysis(DFDResourceProvider provider) {
         return new DFDDataFlowAnalysisBuilder().standalone()
                 .modelProjectName(EXAMPLE_MODELS_PROJECT)
