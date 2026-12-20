@@ -1,22 +1,20 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * This class provides functionality to save a context DFD into a folder.
@@ -45,7 +43,7 @@ public class DFDSaveContext {
      * {@value #CONTEXT_FILE}.
      *
      * @param contextDFD the context DFD to save
-     * @param folder     the folder to save into, e.g. {@code URI.createFileURI("/path/to/OnlineShop")}
+     * @param folder     the folder to save into, as a file URI, e.g. {@code URI.createFileURI("/path/to/OnlineShop")}
      * @throws IOException if a file cannot be written
      * @see #save(ContextDataFlowDiagramUtil, URI, String)
      */
@@ -59,13 +57,14 @@ public class DFDSaveContext {
      * the first context as {@code OnlineShop.context}. Further contexts are saved as {@code OnlineShop-1.context},
      * {@code OnlineShop-2.context}, and so on.
      * <p>
-     * The files reference each other with relative paths, so the folder can be moved as a whole.
+     * The data flow diagram and data dictionary are saved with {@link DataFlowDiagramAndDictionary#save}. The files
+     * reference each other with relative paths, so the folder can be moved as a whole.
      * <p>
      * Note: the data flow diagram, the data dictionary and the contexts are moved to the new files, so saving their
      * resources again writes into the given folder.
      *
      * @param contextDFD the context DFD to save
-     * @param folder     the folder to save into, e.g. {@code URI.createFileURI("/path/to/OnlineShop")}
+     * @param folder     the folder to save into, as a file URI, e.g. {@code URI.createFileURI("/path/to/OnlineShop")}
      * @param name       the name of the files, without file extension
      * @throws IOException if a file cannot be written
      */
@@ -78,25 +77,16 @@ public class DFDSaveContext {
         EcoreUtil.resolveAll(dfd);
         EcoreUtil.resolveAll(dd);
 
-        // keep new files in the resource set of the DFD, if it was loaded from a file
-        ResourceSet resourceSet = Optional.ofNullable(dfd.eResource())
-                .map(Resource::getResourceSet)
-                .orElseGet(ResourceSetImpl::new);
+        // the DFA moves the data flow diagram and data dictionary into new files in a new resource set
+        contextDFD.getModel().save(folder.toFileString(), name);
+        ResourceSet resourceSet = dfd.eResource().getResourceSet();
 
-        // move file into correct folder and add resource to list
-        List<Resource> resources = new ArrayList<>();
-        resources.add(moveToFile(dfd, folder.appendSegment(name + DATA_FLOW_DIAGRAM_EXTENSION), resourceSet));
-        resources.add(moveToFile(dd, folder.appendSegment(name + DATA_DICTIONARY_EXTENSION), resourceSet));
-
-        // add .context files as resource from list of contexts with different names per context
+        // save the contexts only after the DFD has its new location, so they reference its nodes relatively
         List<Context> contexts = contextDFD.getContexts();
         for (int i = 0; i < contexts.size(); i++) {
             String contextName = i == 0 ? name : name + "-" + i;
-            resources.add(moveToFile(contexts.get(i), folder.appendSegment(contextName + CONTEXT_EXTENSION), resourceSet));
-        }
-
-        // save only after all files have their new location, so the references between them are relative
-        for (Resource resource : resources) {
+            Resource resource = moveToFile(contexts.get(i), folder.appendSegment(contextName + CONTEXT_EXTENSION),
+                    resourceSet);
             resource.save(Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));
         }
     }
