@@ -92,7 +92,6 @@ public final class TestModels {
     }
 
     /**
-     * TODO: check if this is redundant
      * Transforms a model into a context DFD, moving all node labels into one context.
      *
      * @param model the model to transform; it is modified in place

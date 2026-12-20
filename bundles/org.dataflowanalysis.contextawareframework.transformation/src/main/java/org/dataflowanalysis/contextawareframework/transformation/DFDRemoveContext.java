@@ -18,11 +18,13 @@ public class DFDRemoveContext {
      * <p>
      * Note: the DFD of {@code contextDFD} is modified in place. Afterwards it contains both the labels and the context,
      * so it should not be analyzed together with that context again.
+     * <p>
+     * Data context applications and binding predicates other than node names are skipped for now.
      *
      * @param contextDFD the transformed DFD with at least one context
      * @return the model of {@code contextDFD}, now with the restored node labels
-     * @throws UnsupportedOperationException if the context contains applications or predicates
-     *                                       that {@link DFDAddContext} does not create
+     * @throws UnsupportedOperationException if the context contains a context application that is neither a node
+     *                                       nor a data context application
      * @throws IllegalStateException         if a context value has no matching label in the data dictionary
      */
     public DataFlowDiagramAndDictionary createDataFlowDiagram(ContextDataFlowDiagramUtil contextDFD) {
@@ -34,7 +36,6 @@ public class DFDRemoveContext {
                 case DFDNodeContextApplication nodeApplication -> addNodeLabels(nodeApplication, dd);
                 // TODO: also integrate behaviors
                 case DFDDataContextApplication dataApplication -> { }
-                // TODO: magic string?
                 default -> throw new UnsupportedOperationException("No such context application supported: " + application);
             }
         }
@@ -93,7 +94,6 @@ public class DFDRemoveContext {
                 }
             }
         }
-        // TODO: magic strings?
         throw new IllegalStateException("The data dictionary has no label " + contextType.getName() + "." + contextValue.getName());
     }
 

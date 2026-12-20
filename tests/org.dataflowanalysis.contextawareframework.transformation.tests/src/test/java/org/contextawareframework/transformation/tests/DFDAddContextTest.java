@@ -57,7 +57,6 @@ public class DFDAddContextTest {
         // dummy objects for dfd
         DataFlowDiagram dfd = dataflowdiagramFactory.eINSTANCE.createDataFlowDiagram();
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
-        // TODO: use the utility class in the DFA here
         DataFlowDiagramAndDictionary model = new DataFlowDiagramAndDictionary(dfd, dd);
 
         List<ContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
