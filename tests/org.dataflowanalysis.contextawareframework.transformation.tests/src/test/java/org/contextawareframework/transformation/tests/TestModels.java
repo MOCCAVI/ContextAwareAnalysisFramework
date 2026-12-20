@@ -100,7 +100,20 @@ public final class TestModels {
      * @return the context DFD
      */
     public static ContextDataFlowDiagramUtil transform(DataFlowDiagramAndDictionary model) {
-        List<ContextLabelApplication> applications = new ContextLabelFinder().findContextLabelApplications(model);
+        return TestModels.transform(model, false);
+    }
+
+    /**
+     * Transforms a model into a context DFD, moving all node labels into one context, and with
+     * {@code includeBehaviors} also the labels that the behaviors always set.
+     *
+     * @param model            the model to transform; it is modified in place
+     * @param includeBehaviors whether the labels of the behaviors are moved as well
+     * @return the context DFD
+     */
+    public static ContextDataFlowDiagramUtil transform(DataFlowDiagramAndDictionary model, boolean includeBehaviors) {
+        List<ContextLabelApplication> applications =
+                new ContextLabelFinder().findContextLabelApplications(model, includeBehaviors);
         return new DFDAddContext().createContextDataFlowDiagram(model, applications);
     }
 

@@ -5,7 +5,10 @@ import org.dataflowanalysis.analysis.dsl.result.DSLResult;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
+import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
+import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
+import org.dataflowanalysis.contextawareframework.transformation.AssignmentLabels;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
@@ -135,6 +138,84 @@ public class DFDAddContextTest {
 
         // data labeled Level = High must never reach a node with Zone = Attack
         DFDAddContextTest.assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+    }
+
+    /**
+     * Transforms OnlineShop together with the labels that its behaviors always set. Every output pin gets its own
+     * data context type, so the two pins of the User keep their different Sensitivity labels. The context-aware
+     * analysis of the result must find the expected violation, and only because of the context.
+     */
+    @Test
+    public void testTransformedOnlineShopWithBehaviorsFindsExpectedViolations() {
+        DFDExampleModelResult example = new OnlineShopResult();
+        DataFlowDiagramAndDictionary model = TestModels.loadExampleModel(example);
+
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model, true);
+        Context firstContext = contextDFD.getContexts().getFirst();
+
+        // Location for the nodes as without behaviors, and one context type for each of the four output pins
+        assertEquals(5, firstContext.getContextTypes().size());
+        assertEquals(2, firstContext.getContextDefinitions().stream().filter(DFDNodeContextApplication.class::isInstance).count());
+        assertEquals(6, firstContext.getContextBindings().size(), "Two Location values and one value per output pin");
+        assertEquals(Map.of(
+                        "User_out_data", Map.of("Sensitivity.Personal", Set.of("User")),
+                        "User_out_request", Map.of("Sensitivity.Public", Set.of("User")),
+                        "Database_out_items", Map.of("Sensitivity.Public", Set.of("Database")),
+                        "encrypt_out_data", Map.of("Encryption.Encrypted", Set.of("encrypt"))),
+                DFDAddContextTest.nodeNamesByValueByPin(firstContext));
+
+        TransformationAssertions.assertLabelsRemoved(contextDFD);
+        TransformationAssertions.assertBehaviorLabelsRemoved(contextDFD);
+
+        // the Personal data now comes from the context as well
+        DFDAddContextTest.assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+    }
+
+    /**
+     * Transforms IF-Hospital together with the labels that its behaviors always set. The labels that depend on the
+     * incoming data must stay in the behaviors. The context-aware analysis of the result must find the expected
+     * violation, and only because of the context.
+     */
+    @Test
+    public void testTransformedHospitalWithBehaviorsFindsExpectedViolations() {
+        DFDExampleModelResult example = new IFHospitalViolationResult();
+        DataFlowDiagramAndDictionary model = TestModels.loadExampleModel(example);
+
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model, true);
+        Context firstContext = contextDFD.getContexts().getFirst();
+
+        // Zone for the nodes as without behaviors, and one context type for each of the three set assignments
+        assertEquals(4, firstContext.getContextTypes().size());
+        assertEquals(14, firstContext.getContextDefinitions().stream().filter(DFDNodeContextApplication.class::isInstance).count());
+        assertEquals(Map.of(
+                        "Employee_out_PatientList", Map.of("Level.High", Set.of("Employee")),
+                        "HospitalApp_out_AppCode", Map.of("Level.Low", Set.of("HospitalApp")),
+                        "HospitalApp_out_Policy", Map.of("Level.Low", Set.of("HospitalApp"))),
+                DFDAddContextTest.nodeNamesByValueByPin(firstContext));
+
+        TransformationAssertions.assertLabelsRemoved(contextDFD);
+        TransformationAssertions.assertBehaviorLabelsRemoved(contextDFD);
+
+        // the eight assignments that depend on the incoming Level keep their labels
+        long conditionalAssignmentsWithLabels = contextDFD.getDd().getBehavior().stream()
+                .flatMap(behavior -> behavior.getAssignment().stream())
+                .filter(assignment -> !AssignmentLabels.isUnconditional(assignment))
+                .filter(assignment -> !AssignmentLabels.outputLabels(assignment).isEmpty())
+                .count();
+        assertEquals(8, conditionalAssignmentsWithLabels);
+
+        DFDAddContextTest.assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+    }
+
+    // Collects for each output pin of a data context application the values of its context type, written as Type.Value, with the names of the nodes bound to them
+    private static Map<String, Map<String, Set<String>>> nodeNamesByValueByPin(Context context) {
+        return context.getContextDefinitions().stream()
+                .filter(DFDDataContextApplication.class::isInstance)
+                .map(DFDDataContextApplication.class::cast)
+                .collect(Collectors.toMap(application -> application.getPin().getEntityName(),
+                        application -> DFDAddContextTest.nodeNamesByValue(application.getContextType()).entrySet().stream()
+                                .collect(Collectors.toMap(entry -> application.getContextType().getName() + "." + entry.getKey(),
+                                        Map.Entry::getValue))));
     }
 
     // Checks that the analysis of the transformed DFD finds exactly the expected violations of the example model, and that these violations disappear when the analysis runs with an empty context

@@ -15,13 +15,13 @@ public class DFDAddContext {
     private final ContextFactory contextFactory = ContextFactory.eINSTANCE;
 
     /**
-     * Creates a context from the given label applications and removes those labels from their nodes.
+     * Creates a context from the given label applications and removes those labels from their nodes and behaviors.
      * <p>
-     * Note: the data flow diagram of the given {@code model} is modified in place.
+     * Note: the data flow diagram and data dictionary of the given {@code model} are modified in place.
      *
-     * @param model        the data flow diagram and its data dictionary; the nodes lose the converted labels,
-     *                     the data dictionary is left unchanged
-     * @param applications the labels to turn into context; currently only node labels are converted
+     * @param model        the data flow diagram and its data dictionary; the nodes and the assignments of the
+     *                     behaviors lose the converted labels, the label types are left unchanged
+     * @param applications the labels to turn into context
      * @return the model together with the created context
      */
     public ContextDataFlowDiagramUtil createContextDataFlowDiagram(DataFlowDiagramAndDictionary model, List<ContextLabelApplication> applications) {
@@ -33,7 +33,8 @@ public class DFDAddContext {
     /**
      * Creates a context from the given labels, without changing the DFD.
      * <p>
-     * Currently only node labels are turned into context; behavior labels are skipped.
+     * Node labels become node context applications, labels set by behaviors become data context applications. Each
+     * output pin gets its own context types for its labels, because a binding can only select nodes, not pins.
      *
      * @param applications the labels to turn into context
      * @return the created context
@@ -43,8 +44,7 @@ public class DFDAddContext {
         for (ContextLabelApplication application : applications) {
             switch (application) {
                 case NodeContextLabelApplication nodeApplication -> addNodeContext(context, nodeApplication);
-                // TODO: behavior labels are not turned into context yet, add them here
-                case BehaviorContextLabelApplication behaviorApplication -> { }
+                case BehaviorContextLabelApplication behaviorApplication -> addBehaviorContext(context, behaviorApplication);
             }
         }
 
@@ -52,9 +52,7 @@ public class DFDAddContext {
     }
 
     /**
-     * Removes the given labels from their DFD elements.
-     * <p>
-     * Currently only node labels are removed; behavior labels stay in the model.
+     * Removes the given labels from their DFD elements, i.e. from the nodes and from the assignments of the behaviors.
      *
      * @param applications the labels to remove
      */
@@ -63,8 +61,9 @@ public class DFDAddContext {
             switch (application) {
                 case NodeContextLabelApplication nodeApplication ->
                         nodeApplication.node().getProperties().remove(nodeApplication.label());
-                // behavior is not moved into the context yet
-                case BehaviorContextLabelApplication behaviorApplication -> { }
+                // the assignment stays, so that the pin keeps its other labels and the label can be restored
+                case BehaviorContextLabelApplication behaviorApplication ->
+                        AssignmentLabels.outputLabels(behaviorApplication.assignment()).remove(behaviorApplication.label());
             }
         }
     }
@@ -73,7 +72,7 @@ public class DFDAddContext {
     private void addNodeContext(Context context, NodeContextLabelApplication application) {
         Node node = application.node();
 
-        ContextType contextType = getOrCreateContextType(context, application.contextType());
+        ContextType contextType = getOrCreateNodeContextType(context, application.contextType());
         ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
 
         // link a node to an active context type
@@ -85,15 +84,54 @@ public class DFDAddContext {
         addNodePredicateIfMissing(binding, node);
     }
 
-    // Returns the context type with the given name, and creates it if the context does not have it yet
-    private ContextType getOrCreateContextType(Context context, String typeName) {
-        // only create context type, if not already created
-        for (ContextType existingType : context.getContextTypes()) {
-            if (existingType.getName().equals(typeName)) {
-                return existingType;
+    // Adds the label that a behavior sets on the data of an output pin to the context
+    private void addBehaviorContext(Context context, BehaviorContextLabelApplication application) {
+        ContextType contextType = getOrCreateDataContextType(context, application);
+        ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
+
+        // the value applies to the pin at every node with the behavior
+        ContextBinding binding = getOrCreateBinding(context, contextValue);
+        addNodePredicateIfMissing(binding, application.node());
+    }
+
+    // Returns the context type with the given name that is applied to nodes, and creates it if the context does not have it yet
+    private ContextType getOrCreateNodeContextType(Context context, String typeName) {
+        // only create context type, if no node has it yet; context types of pins may have the same name
+        for (ContextApplication existingApplication : context.getContextDefinitions()) {
+            if (existingApplication instanceof DFDNodeContextApplication
+                    && existingApplication.getContextType().getName().equals(typeName)) {
+                return existingApplication.getContextType();
             }
         }
 
+        return createContextType(context, typeName);
+    }
+
+    // Returns the context type of the label type that is applied to the output pin of the behavior, and creates it together with its data context application if the context does not have it yet
+    private ContextType getOrCreateDataContextType(Context context, BehaviorContextLabelApplication application) {
+        for (ContextApplication existingApplication : context.getContextDefinitions()) {
+            if (existingApplication instanceof DFDDataContextApplication dataApplication
+                    && dataApplication.getBehavior() == application.behavior()
+                    && dataApplication.getPin() == application.pin()
+                    && dataApplication.getContextType().getName().equals(application.contextType())) {
+                return dataApplication.getContextType();
+            }
+        }
+
+        // named after the label type like all context types, because the analysis finds the labels by that name
+        ContextType contextType = createContextType(context, application.contextType());
+
+        DFDDataContextApplication dataApplication = contextFactory.createDFDDataContextApplication();
+        dataApplication.setBehavior(application.behavior());
+        dataApplication.setPin(application.pin());
+        dataApplication.setContextType(contextType);
+        context.getContextDefinitions().add(dataApplication);
+
+        return contextType;
+    }
+
+    // Creates a context type with the given name in the context
+    private ContextType createContextType(Context context, String typeName) {
         ContextType contextType = contextFactory.createContextType();
         contextType.setName(typeName);
         context.getContextTypes().add(contextType);

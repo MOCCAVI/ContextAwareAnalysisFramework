@@ -1,5 +1,6 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
+import org.dataflowanalysis.dfd.datadictionary.AbstractAssignment;
 import org.dataflowanalysis.dfd.datadictionary.Behavior;
 import org.dataflowanalysis.dfd.datadictionary.Label;
 import org.dataflowanalysis.dfd.datadictionary.LabelType;
@@ -9,8 +10,8 @@ import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 /**
  * A label of a DFD element that should be moved into a context.
  * <p>
- * Each kind of DFD element has its own application. Currently, only {@link NodeContextLabelApplication} is turned
- * into context; {@link BehaviorContextLabelApplication} is a placeholder.
+ * Each kind of DFD element has its own application: {@link NodeContextLabelApplication} for the labels of nodes and
+ * {@link BehaviorContextLabelApplication} for the labels that behaviors set on data.
  */
 public sealed interface ContextLabelApplication {
 
@@ -37,14 +38,23 @@ public sealed interface ContextLabelApplication {
 
     /**
      * A label that a behavior sets on the data leaving one of its pins, which should be moved into a context.
-     * <p>
-     * Placeholder: it is not turned into context yet. Later it would become a {@code DFDDataContextApplication}.
+     * It becomes a {@code DFDDataContextApplication} of the behavior and the pin.
      *
-     * @param behavior the behavior that sets the label
-     * @param pin      the output pin of the data
-     * @param label    the label, which becomes a context value
+     * @param node       the node that has the behavior, which the context value is bound to
+     * @param assignment the assignment of the behavior that sets the label
+     * @param label      the label, which becomes a context value
      */
-    record BehaviorContextLabelApplication(Behavior behavior, Pin pin, Label label)
+    record BehaviorContextLabelApplication(Node node, AbstractAssignment assignment, Label label)
             implements ContextLabelApplication {
+
+        /** Returns the behavior that sets the label, which is the behavior of the node. */
+        public Behavior behavior() {
+            return node.getBehavior();
+        }
+
+        /** Returns the output pin of the data that gets the label. */
+        public Pin pin() {
+            return assignment.getOutputPin();
+        }
     }
 }

@@ -2,6 +2,7 @@ package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.dsl.result.DSLResult;
+import org.dataflowanalysis.contextawareframework.transformation.AssignmentLabels;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.examplemodels.results.ExpectedViolation;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
@@ -25,6 +26,20 @@ public final class TransformationAssertions {
     public static void assertLabelsRemoved(ContextDataFlowDiagramUtil contextDFD) {
         assertTrue(contextDFD.getDfd().getNodes().stream().allMatch(node -> node.getProperties().isEmpty()),
                 "All node labels should have been moved into the context");
+    }
+
+    /**
+     * Checks that the transformation moved all labels that behaviors always set into the context. This holds for
+     * models where no assignment can remove such a label again, like all test models.
+     *
+     * @param contextDFD the DFD transformed with behaviors
+     */
+    public static void assertBehaviorLabelsRemoved(ContextDataFlowDiagramUtil contextDFD) {
+        assertTrue(contextDFD.getDd().getBehavior().stream()
+                        .flatMap(behavior -> behavior.getAssignment().stream())
+                        .filter(AssignmentLabels::isUnconditional)
+                        .allMatch(assignment -> AssignmentLabels.outputLabels(assignment).isEmpty()),
+                "All labels that behaviors always set should have been moved into the context");
     }
 
     /**

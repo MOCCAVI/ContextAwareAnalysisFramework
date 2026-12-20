@@ -2,10 +2,10 @@ package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
-import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -43,7 +43,24 @@ public class SaveTest {
     @ParameterizedTest
     @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
     public void testSavedModelKeepsExpectedViolations(DFDExampleModelResult example) throws IOException {
-        ContextDataFlowDiagramUtil loaded = assertSavedModelCanBeLoaded(TestModels.loadExampleModel(example));
+        ContextDataFlowDiagramUtil loaded = assertSavedModelCanBeLoaded(TestModels.transform(TestModels.loadExampleModel(example)));
+
+        AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
+        Context context = loaded.getContexts().getFirst();
+        TransformationAssertions.assertExpectedViolations(example, constraint.findViolations(TestModels.analyzeWithContext(loaded, context)));
+    }
+
+    /**
+     * Saves an example model transformed together with the labels of its behaviors and loads it again. The loaded
+     * model must equal the saved one, and the context-aware analysis of it must find the expected violations.
+     *
+     * @param example the example model
+     * @throws IOException if a file cannot be written
+     */
+    @ParameterizedTest
+    @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
+    public void testSavedModelWithBehaviorsKeepsExpectedViolations(DFDExampleModelResult example) throws IOException {
+        ContextDataFlowDiagramUtil loaded = assertSavedModelCanBeLoaded(TestModels.transform(TestModels.loadExampleModel(example), true));
 
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
         Context context = loaded.getContexts().getFirst();
@@ -59,7 +76,7 @@ public class SaveTest {
     @ParameterizedTest
     @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
     public void testTuhhSavedModelCanBeLoaded(String modelName) throws IOException {
-        assertSavedModelCanBeLoaded(TestModels.loadTuhhModel(modelName));
+        assertSavedModelCanBeLoaded(TestModels.transform(TestModels.loadTuhhModel(modelName)));
     }
 
     /**
@@ -99,10 +116,9 @@ public class SaveTest {
         TransformationAssertions.assertExpectedViolations(example, constraint.findViolations(TestModels.analyzeTransformedModel(example)));
     }
 
-    // Transforms a model, saves it into the temporary folder and loads it again
-    // Checks that all files were written, that the loaded model equals the saved one and that the context references the nodes of the saved DFD
-    private ContextDataFlowDiagramUtil assertSavedModelCanBeLoaded(DataFlowDiagramAndDictionary model) throws IOException {
-        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
+    // Saves a transformed model into the temporary folder and loads it again
+    // Checks that all files were written, that the loaded model equals the saved one and that the context references the nodes and behaviors of the saved model
+    private ContextDataFlowDiagramUtil assertSavedModelCanBeLoaded(ContextDataFlowDiagramUtil contextDFD) throws IOException {
         TestModels.save(contextDFD, folder);
 
         for (String fileName : List.of(DFDSaveContext.DATA_FLOW_DIAGRAM_FILE, DFDSaveContext.DATA_DICTIONARY_FILE,
@@ -119,12 +135,16 @@ public class SaveTest {
         assertTrue(EcoreUtil.equals(contextDFD.getDd(), loaded.getDd()), "The loaded data dictionary should equal the saved one");
         assertTrue(EcoreUtil.equals(context, loadedContext), "The loaded context should equal the saved one");
 
-        // TODO: add behavior too
-        // the context must reference the saved DFD, not the DFD the model was loaded from
+        // the context must reference the saved model, not the model it was loaded from
         for (var definition : loadedContext.getContextDefinitions()) {
             if (definition instanceof DFDNodeContextApplication nodeApplication) {
                 assertSame(loaded.getDfd().eResource(), nodeApplication.getNode().eResource(),
                         "The context should reference the nodes of the saved DFD");
+            } else if (definition instanceof DFDDataContextApplication dataApplication) {
+                assertSame(loaded.getDd().eResource(), dataApplication.getBehavior().eResource(),
+                        "The context should reference the behaviors of the saved data dictionary");
+                assertSame(loaded.getDd().eResource(), dataApplication.getPin().eResource(),
+                        "The context should reference the pins of the saved data dictionary");
             }
         }
 
