@@ -5,10 +5,10 @@
     <contextValue name="nonEU" contextBinding="//@contextBindings.1"/>
   </contextTypes>
   <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
-    <node xsi:type="dataflowdiagram:External" href="dfd.dataflowdiagram#_LX33QL6CEe6fAKdvyu1GEg"/>
+    <node xsi:type="dataflowdiagram:External" href="diagram.dataflowdiagram#_LX33QL6CEe6fAKdvyu1GEg"/>
   </contextDefinitions>
   <contextDefinitions xsi:type="Context:DFDNodeContextApplication" contextType="//@contextTypes.0">
-    <node xsi:type="dataflowdiagram:Store" href="dfd.dataflowdiagram#_U27Lor6CEe6fAKdvyu1GEg"/>
+    <node xsi:type="dataflowdiagram:Store" href="diagram.dataflowdiagram#_U27Lor6CEe6fAKdvyu1GEg"/>
   </contextDefinitions>
   <contextBindings contextValue="//@contextTypes.0/@contextValue.0">
     <contextBindingPredicates xsi:type="Context:NodeNameContextBindingPredicate" name="User"/>

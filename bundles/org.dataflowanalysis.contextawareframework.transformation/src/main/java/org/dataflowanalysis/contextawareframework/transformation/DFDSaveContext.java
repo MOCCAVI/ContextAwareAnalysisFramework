@@ -25,19 +25,19 @@ import java.util.Optional;
 public class DFDSaveContext {
     // TODO: different names for different diagrams
     /** File name of the data flow diagram written by {@link #save(ContextDataFlowDiagramUtil, URI)}. */
-    public static final String DATA_FLOW_DIAGRAM_FILE = "dfd.dataflowdiagram";
+    public static final String DATA_FLOW_DIAGRAM_FILE = "diagram.dataflowdiagram";
 
     /** File name of the data dictionary written by {@link #save(ContextDataFlowDiagramUtil, URI)}. */
-    public static final String DATA_DICTIONARY_FILE = "dfd.datadictionary";
+    public static final String DATA_DICTIONARY_FILE = "diagram.datadictionary";
 
     /** File name of the first context written by {@link #save(ContextDataFlowDiagramUtil, URI)}. */
-    public static final String CONTEXT_FILE = "dfd.context";
+    public static final String CONTEXT_FILE = "diagram.context";
 
 
     /**
      * Saves a context DFD into a folder: the data flow diagram as {@value #DATA_FLOW_DIAGRAM_FILE}, the data
      * dictionary as {@value #DATA_DICTIONARY_FILE} and the first context as {@value #CONTEXT_FILE}. Further contexts
-     * are saved as {@code dfd-1.context}, {@code dfd-2.context}, and so on.
+     * are saved as {@code diagram-1.context}, {@code diagram-2.context}, and so on.
      * <p>
      * The files reference each other with relative paths, so the folder can be moved as a whole.
      * <p>
@@ -71,7 +71,7 @@ public class DFDSaveContext {
         // add .context files as resource from list of contexts with different names per context
         List<Context> contexts = contextDFD.getContexts();
         for (int i = 0; i < contexts.size(); i++) {
-            String contextFile = i == 0 ? CONTEXT_FILE : "dfd-" + i + ".context";
+            String contextFile = i == 0 ? CONTEXT_FILE : "diagram-" + i + ".context";
             resources.add(moveToFile(contexts.get(i), folder.appendSegment(contextFile), resourceSet));
         }
 

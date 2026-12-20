@@ -212,7 +212,7 @@ public final class TestModels {
         return new DataFlowDiagramAndDictionary(provider.getDataFlowDiagram(), provider.getDataDictionary());
     }
 
-    // Returns the path of a file of the saved transformed model of an example model, e.g. models/OnlineShop/dfd.context
+    // Returns the path of a file of the saved transformed model of an example model, e.g. models/OnlineShop/diagram.context
     private static String transformedModelPath(DFDExampleModelResult example, String fileName) {
         return TRANSFORMED_MODELS_LOCATION + "/" + example.getModelName() + "/" + fileName;
     }
