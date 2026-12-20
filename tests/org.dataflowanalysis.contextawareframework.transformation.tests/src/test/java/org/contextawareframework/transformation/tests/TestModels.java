@@ -15,8 +15,8 @@ import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlow
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
 import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
-import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.examplemodels.Activator;
 import org.dataflowanalysis.examplemodels.TuhhModels;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
@@ -74,7 +74,7 @@ public final class TestModels {
      * @param example the example model to load
      * @return the loaded model
      */
-    public static DFDModel loadExampleModel(DFDExampleModelResult example) {
+    public static DataFlowDiagramAndDictionary loadExampleModel(DFDExampleModelResult example) {
         return loadModel(example.getDataFlowDiagram(), example.getDataDictionary());
     }
 
@@ -84,7 +84,7 @@ public final class TestModels {
      * @param modelName the name of the variant, e.g. {@code sqshq_18}
      * @return the loaded model
      */
-    public static DFDModel loadTuhhModel(String modelName) {
+    public static DataFlowDiagramAndDictionary loadTuhhModel(String modelName) {
         // e.g. sqshq_18 lies in TUHH-Models/sqshq/
         String repository = modelName.substring(0, modelName.lastIndexOf('_'));
         String path = TUHH_LOCATION + "/" + repository + "/" + modelName;
@@ -98,7 +98,7 @@ public final class TestModels {
      * @param model the model to transform; it is modified in place
      * @return the context DFD
      */
-    public static ContextDataFlowDiagramUtil transform(DFDModel model) {
+    public static ContextDataFlowDiagramUtil transform(DataFlowDiagramAndDictionary model) {
         List<ContextLabelApplication> applications = new ContextLabelFinder().findContextLabelApplications(model);
         return new DFDAddContext().createContextDataFlowDiagram(model, applications);
     }
@@ -173,8 +173,8 @@ public final class TestModels {
      * @param model the DFD and data dictionary to analyze
      * @return the evaluated flow graphs
      */
-    public static FlowGraphCollection analyze(DFDModel model) {
-        DFDConfidentialityAnalysis analysis = buildAnalysis(new DFDModelResourceProvider(model.dd(), model.dfd()));
+    public static FlowGraphCollection analyze(DataFlowDiagramAndDictionary model) {
+        DFDConfidentialityAnalysis analysis = buildAnalysis(new DFDModelResourceProvider(model.dataDictionary(), model.dataFlowDiagram()));
 
         analysis.initializeAnalysis();
 
@@ -201,7 +201,7 @@ public final class TestModels {
     }
 
     // Loads a data flow diagram and its data dictionary from the DataFlowAnalysis example models
-    private static DFDModel loadModel(String dataFlowDiagram, String dataDictionary) {
+    private static DataFlowDiagramAndDictionary loadModel(String dataFlowDiagram, String dataDictionary) {
         // create own provider
         var provider = new DFDURIResourceProvider(
                 ResourceUtils.createRelativePluginURI(dataFlowDiagram, EXAMPLE_MODELS_PROJECT),
@@ -209,10 +209,10 @@ public final class TestModels {
 
         // load the model data using the custom provider
         buildAnalysis(provider).initializeAnalysis();
-        return new DFDModel(provider.getDataFlowDiagram(), provider.getDataDictionary());
+        return new DataFlowDiagramAndDictionary(provider.getDataFlowDiagram(), provider.getDataDictionary());
     }
 
-    // Returns the path of a file of the saved transformed model of an example model, e.g. models/OnlineShop/default.context
+    // Returns the path of a file of the saved transformed model of an example model, e.g. models/OnlineShop/dfd.context
     private static String transformedModelPath(DFDExampleModelResult example, String fileName) {
         return TRANSFORMED_MODELS_LOCATION + "/" + example.getModelName() + "/" + fileName;
     }
@@ -227,7 +227,7 @@ public final class TestModels {
                 .build()
                 .initializeAnalysis();
 
-        DFDModel model = new DFDModel(provider.getDataFlowDiagram(), provider.getDataDictionary());
+        DataFlowDiagramAndDictionary model = new DataFlowDiagramAndDictionary(provider.getDataFlowDiagram(), provider.getDataDictionary());
         return new ContextDataFlowDiagramUtil(model, List.of(provider.getContext()));
     }
 

@@ -1,6 +1,7 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.*;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.Label;
 import org.dataflowanalysis.dfd.datadictionary.LabelType;
@@ -24,7 +25,7 @@ public class DFDRemoveContext {
      *                                       that {@link DFDAddContext} does not create
      * @throws IllegalStateException         if a context value has no matching label in the data dictionary
      */
-    public DFDModel createDataFlowDiagram(ContextDataFlowDiagramUtil contextDFD) {
+    public DataFlowDiagramAndDictionary createDataFlowDiagram(ContextDataFlowDiagramUtil contextDFD) {
         Context context = contextDFD.getContexts().getFirst();
         DataDictionary dd = contextDFD.getDd();
 
@@ -36,14 +37,6 @@ public class DFDRemoveContext {
                 // TODO: magic string?
                 default -> throw new UnsupportedOperationException("No such context application supported: " + application);
             }
-
-            /*
-            if (!(application instanceof DFDNodeContextApplication nodeApplication)) {
-                throw new UnsupportedOperationException("Only node context applications can be turned into labels: " + application);
-            }
-
-            addNodeLabels(nodeApplication, dd);
-             */
         }
 
         return contextDFD.getModel();

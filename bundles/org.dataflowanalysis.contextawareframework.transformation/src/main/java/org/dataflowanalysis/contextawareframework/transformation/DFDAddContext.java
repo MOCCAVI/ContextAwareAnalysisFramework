@@ -3,6 +3,7 @@ package org.dataflowanalysis.contextawareframework.transformation;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.*;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication.BehaviorContextLabelApplication;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication.NodeContextLabelApplication;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class DFDAddContext {
      * @param applications the labels to turn into context; currently only node labels are converted
      * @return the model together with the created context
      */
-    public ContextDataFlowDiagramUtil createContextDataFlowDiagram(DFDModel model, List<ContextLabelApplication> applications) {
+    public ContextDataFlowDiagramUtil createContextDataFlowDiagram(DataFlowDiagramAndDictionary model, List<ContextLabelApplication> applications) {
         Context context = createContext(applications);
         removeContextLabels(applications);
         return new ContextDataFlowDiagramUtil(model, List.of(context));

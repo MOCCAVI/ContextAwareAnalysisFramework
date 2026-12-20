@@ -1,6 +1,7 @@
 package org.dataflowanalysis.contextawareframework.transformation;
 
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 
@@ -11,7 +12,7 @@ import java.util.List;
  * A data flow diagram whose labels were moved into contexts, together with its data dictionary and contexts.
  */
 public class ContextDataFlowDiagramUtil {
-    private final DFDModel model;
+    private final DataFlowDiagramAndDictionary model;
     private final List<Context> contexts;
 
     /**
@@ -20,7 +21,7 @@ public class ContextDataFlowDiagramUtil {
      * @param model    the data flow diagram and its data dictionary
      * @param contexts the contexts of the diagram; the list is copied
      */
-    public ContextDataFlowDiagramUtil(DFDModel model, List<Context> contexts) {
+    public ContextDataFlowDiagramUtil(DataFlowDiagramAndDictionary model, List<Context> contexts) {
         this.model = model;
         this.contexts = new ArrayList<>(contexts);
     }
@@ -48,25 +49,25 @@ public class ContextDataFlowDiagramUtil {
      *
      * @return the model
      */
-    public DFDModel getModel() {
+    public DataFlowDiagramAndDictionary getModel() {
         return model;
     }
 
     /**
-     * Returns the data flow diagram. Shortcut for {@code getModel().dfd()}.
+     * Returns the data flow diagram. Shortcut for {@code getModel().dataFlowDiagram()}.
      *
      * @return the data flow diagram
      */
     public DataFlowDiagram getDfd() {
-        return model.dfd();
+        return model.dataFlowDiagram();
     }
 
     /**
-     * Returns the data dictionary referenced by the diagram. Shortcut for {@code getModel().dd()}.
+     * Returns the data dictionary referenced by the diagram. Shortcut for {@code getModel().dataDictionary()}.
      *
      * @return the data dictionary
      */
     public DataDictionary getDd() {
-        return model.dd();
+        return model.dataDictionary();
     }
 }

@@ -37,7 +37,7 @@ public class DFDSaveContext {
     /**
      * Saves a context DFD into a folder: the data flow diagram as {@value #DATA_FLOW_DIAGRAM_FILE}, the data
      * dictionary as {@value #DATA_DICTIONARY_FILE} and the first context as {@value #CONTEXT_FILE}. Further contexts
-     * are saved as {@code default-1.context}, {@code default-2.context}, and so on.
+     * are saved as {@code dfd-1.context}, {@code dfd-2.context}, and so on.
      * <p>
      * The files reference each other with relative paths, so the folder can be moved as a whole.
      * <p>
@@ -57,7 +57,6 @@ public class DFDSaveContext {
         EcoreUtil.resolveAll(dfd);
         EcoreUtil.resolveAll(dd);
 
-        // TODO: use the DFD wrapper from the DFA instead for dfd and dd
         // keep new files in the resource set of the DFD, if it was loaded from a file
         ResourceSet resourceSet = Optional.ofNullable(dfd.eResource())
                 .map(Resource::getResourceSet)

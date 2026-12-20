@@ -2,8 +2,8 @@ package org.contextawareframework.transformation.tests;
 
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
-import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.contextawareframework.transformation.DFDRemoveContext;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.dfd.datadictionary.Label;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
@@ -44,7 +44,7 @@ public class RoundTripTest {
     @ParameterizedTest
     @MethodSource("org.contextawareframework.transformation.tests.TestModels#examplesWithExpectedViolations")
     public void testRoundTripKeepsExpectedViolations(DFDExampleModelResult example) {
-        DFDModel restored = assertRoundTripRestoresLabels(TestModels.loadExampleModel(example));
+        DataFlowDiagramAndDictionary restored = assertRoundTripRestoresLabels(TestModels.loadExampleModel(example));
 
         // the restored DFD must give the same violations as the original one
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
@@ -63,20 +63,20 @@ public class RoundTripTest {
     }
 
     // Transforms a model into a context DFD and back, and checks that every node has exactly its original labels again
-    private DFDModel assertRoundTripRestoresLabels(DFDModel model) {
+    private DataFlowDiagramAndDictionary assertRoundTripRestoresLabels(DataFlowDiagramAndDictionary model) {
         // remember the original labels, because the transformation removes them in place
-        Map<String, Set<String>> originalLabels = labelIdsByNodeId(model.dfd());
+        Map<String, Set<String>> originalLabels = labelIdsByNodeId(model.dataFlowDiagram());
 
         // transform into a context DFD
         ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         assertLabelsRemoved(contextDFD);
 
         // transform back into a DFD with labels
-        DFDModel restored = removeContext.createDataFlowDiagram(contextDFD);
+        DataFlowDiagramAndDictionary restored = removeContext.createDataFlowDiagram(contextDFD);
         assertSame(model, restored, "The given model should be restored, not a copy");
 
         // every node must have exactly its original labels again
-        assertEquals(originalLabels, labelIdsByNodeId(restored.dfd()));
+        assertEquals(originalLabels, labelIdsByNodeId(restored.dataFlowDiagram()));
         return restored;
     }
 

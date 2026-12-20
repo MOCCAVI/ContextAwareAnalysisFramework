@@ -4,7 +4,7 @@ import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dfd.core.DFDVertex;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
-import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -35,7 +35,7 @@ public class ContextAnalysisEquivalenceTest {
     }
 
     // Transforms a model into a context DFD and checks that the context-aware analysis of the context DFD sees the same vertex characteristics as the analysis of the original model.
-    private static void assertContextAnalysisKeepsVertexCharacteristics(DFDModel model) {
+    private static void assertContextAnalysisKeepsVertexCharacteristics(DataFlowDiagramAndDictionary model) {
         // analyze the original model first, because the transformation removes the labels in place
         Map<String, Set<String>> originalCharacteristics = vertexCharacteristicsByNodeId(TestModels.analyze(model));
 

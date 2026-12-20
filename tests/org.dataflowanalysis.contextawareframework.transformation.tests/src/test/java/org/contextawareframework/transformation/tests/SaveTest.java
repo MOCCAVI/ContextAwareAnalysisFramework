@@ -5,7 +5,7 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDSaveContext;
-import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -102,7 +102,7 @@ public class SaveTest {
 
     // Transforms a model, saves it into the temporary folder and loads it again
     // Checks that all files were written, that the loaded model equals the saved one and that the context references the nodes of the saved DFD
-    private ContextDataFlowDiagramUtil assertSavedModelCanBeLoaded(DFDModel model) throws IOException {
+    private ContextDataFlowDiagramUtil assertSavedModelCanBeLoaded(DataFlowDiagramAndDictionary model) throws IOException {
         ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         TestModels.save(contextDFD, folder);
 

@@ -48,6 +48,10 @@
 			<artifactId>dfd</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>${dfa.groupId}</groupId>
+			<artifactId>converter</artifactId>
+		</dependency>
+		<dependency>
 			<groupId>org.dataflowanalysis.contextawareframework</groupId>
 			<artifactId>contextawareframework.metamodel</artifactId>
 			<version>${project.version}</version>

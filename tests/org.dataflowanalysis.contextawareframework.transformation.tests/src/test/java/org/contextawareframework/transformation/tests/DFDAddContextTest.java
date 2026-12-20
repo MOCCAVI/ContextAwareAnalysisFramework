@@ -8,7 +8,6 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
-import org.dataflowanalysis.contextawareframework.transformation.DFDModel;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
 import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
@@ -17,6 +16,7 @@ import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import org.dataflowanalysis.dfd.dataflowdiagram.dataflowdiagramFactory;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.Context;
+import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.IFHospitalViolationResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
@@ -58,7 +58,7 @@ public class DFDAddContextTest {
         DataFlowDiagram dfd = dataflowdiagramFactory.eINSTANCE.createDataFlowDiagram();
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
         // TODO: use the utility class in the DFA here
-        DFDModel model = new DFDModel(dfd, dd);
+        DataFlowDiagramAndDictionary model = new DataFlowDiagramAndDictionary(dfd, dd);
 
         List<ContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
         ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
@@ -84,7 +84,7 @@ public class DFDAddContextTest {
     public void testTransformedOnlineShopFindsExpectedViolations() {
         // load OnlineShop model from the DataFlowAnalysis example models
         DFDExampleModelResult example = new OnlineShopResult();
-        DFDModel model = TestModels.loadExampleModel(example);
+        DataFlowDiagramAndDictionary model = TestModels.loadExampleModel(example);
 
         // create contexts in the DFD
         List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
@@ -129,7 +129,7 @@ public class DFDAddContextTest {
     public void testTransformedHospitalFindsExpectedViolations() {
         // Hospital model from the DataFlowAnalysis example models
         DFDExampleModelResult example = new IFHospitalViolationResult();
-        DFDModel model = TestModels.loadExampleModel(example);
+        DataFlowDiagramAndDictionary model = TestModels.loadExampleModel(example);
 
         // create contexts in the DFD
         List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
@@ -149,7 +149,7 @@ public class DFDAddContextTest {
         assertTrue(firstContext.getContextRequirements().isEmpty());
 
         // only the Attacker is in the attack zone, all other nodes are trusted
-        Set<String> trustedNodes = model.dfd().getNodes().stream()
+        Set<String> trustedNodes = model.dataFlowDiagram().getNodes().stream()
                 .map(Node::getEntityName)
                 .filter(name -> !name.equals("Attacker"))
                 .collect(Collectors.toSet());
