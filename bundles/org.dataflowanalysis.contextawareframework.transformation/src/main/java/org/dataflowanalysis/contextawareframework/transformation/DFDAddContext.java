@@ -74,8 +74,8 @@ public class DFDAddContext {
     private void addNodeContext(Context context, NodeContextLabelApplication application) {
         Node node = application.node();
 
-        ContextType contextType = getOrCreateNodeContextType(context, application.contextType());
-        ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
+        ContextType contextType = getOrCreateNodeContextType(context, application.contextTypeName());
+        ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValueName());
 
         // link a node to an active context type
         addNodeApplicationIfMissing(context, node, contextType);
@@ -89,7 +89,7 @@ public class DFDAddContext {
     // Adds the label that a behavior sets on the data of an output pin to the context
     private void addBehaviorContext(Context context, BehaviorContextLabelApplication application) {
         ContextType contextType = getOrCreateDataContextType(context, application);
-        ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValue());
+        ContextValue contextValue = getOrCreateContextValue(contextType, application.contextValueName());
 
         // the value applies to the pin at every node with the behavior
         ContextBinding binding = getOrCreateBinding(context, contextValue);
@@ -114,7 +114,7 @@ public class DFDAddContext {
                         && dataApplication.getBehavior() == application.behavior()
                         && dataApplication.getPin() == application.pin())
                 .map(ContextApplication::getContextType)
-                .filter(existingType -> existingType.getName().equals(application.contextType()))
+                .filter(existingType -> existingType.getName().equals(application.contextTypeName()))
                 .findFirst()
                 .orElseGet(() -> createDataContextType(context, application));
     }
@@ -122,7 +122,7 @@ public class DFDAddContext {
     // Creates a context type for the label type of the application together with a data context application of its output pin
     private ContextType createDataContextType(Context context, BehaviorContextLabelApplication application) {
         // named after the label type like all context types, because the analysis finds the labels by that name
-        ContextType contextType = createContextType(context, application.contextType());
+        ContextType contextType = createContextType(context, application.contextTypeName());
 
         DFDDataContextApplication dataApplication = contextFactory.createDFDDataContextApplication();
         dataApplication.setBehavior(application.behavior());
