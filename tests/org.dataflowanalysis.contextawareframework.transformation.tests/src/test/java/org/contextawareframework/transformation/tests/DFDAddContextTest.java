@@ -8,8 +8,6 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue
 import org.dataflowanalysis.contextawareframework.metamodel.Context.NodeNameContextBindingPredicate;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.contextawareframework.transformation.DFDAddContext;
-import org.dataflowanalysis.contextawareframework.transformation.ContextLabelFinder;
-import org.dataflowanalysis.contextawareframework.transformation.ContextLabelApplication;
 import org.dataflowanalysis.dfd.datadictionary.DataDictionary;
 import org.dataflowanalysis.dfd.datadictionary.datadictionaryFactory;
 import org.dataflowanalysis.dfd.dataflowdiagram.DataFlowDiagram;
@@ -20,7 +18,6 @@ import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
 import org.dataflowanalysis.examplemodels.results.dfd.DFDExampleModelResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.IFHospitalViolationResult;
 import org.dataflowanalysis.examplemodels.results.dfd.scenarios.OnlineShopResult;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -37,17 +34,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * using the DataFlowAnalysis example models.
  */
 public class DFDAddContextTest {
-    private DFDAddContext addContext;
-    private ContextLabelFinder findContextLabels;
-
-    /**
-     * Creates fresh transformation objects for every test.
-     */
-    @BeforeEach
-    public void setUp() {
-        this.addContext = new DFDAddContext();
-        this.findContextLabels = new ContextLabelFinder();
-    }
 
     /**
      * An empty DFD should give one empty context and keep the given DFD and data dictionary.
@@ -59,11 +45,8 @@ public class DFDAddContextTest {
         DataDictionary dd = datadictionaryFactory.eINSTANCE.createDataDictionary();
         DataFlowDiagramAndDictionary model = new DataFlowDiagramAndDictionary(dfd, dd);
 
-        List<ContextLabelApplication>  applications = findContextLabels.findContextLabelApplications(model);
-        ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         Context firstContext = contextDFD.getContexts().getFirst();
-
-        assertTrue(applications.isEmpty(), "An empty DFD should not contain context label applications");
 
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         assertNotNull(firstContext, "Context should not be null");
@@ -86,10 +69,7 @@ public class DFDAddContextTest {
         DataFlowDiagramAndDictionary model = TestModels.loadExampleModel(example);
 
         // create contexts in the DFD
-        List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
-        assertEquals(2, applications.size(), "OnlineShop should have two node labels: User -> EU and Database -> nonEU");
-
-        ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
         Context firstContext = contextDFD.getContexts().getFirst();
 
@@ -98,7 +78,8 @@ public class DFDAddContextTest {
         assertEquals(1, firstContext.getContextTypes().size());
         ContextType location = firstContext.getContextTypes().getFirst();
         assertEquals("Location", location.getName());
-        assertEquals(2, firstContext.getContextDefinitions().size());
+        assertEquals(2, firstContext.getContextDefinitions().size(),
+                "OnlineShop should have two node labels: User -> EU and Database -> nonEU");
         assertEquals(2, firstContext.getContextBindings().size());
         assertTrue(firstContext.getContextRequirements().isEmpty());
 
@@ -131,10 +112,7 @@ public class DFDAddContextTest {
         DataFlowDiagramAndDictionary model = TestModels.loadExampleModel(example);
 
         // create contexts in the DFD
-        List<ContextLabelApplication> applications = findContextLabels.findContextLabelApplications(model);
-        assertEquals(14, applications.size(), "Each of the 14 Hospital nodes should have one Zone label");
-
-        ContextDataFlowDiagramUtil contextDFD = addContext.createContextDataFlowDiagram(model, applications);
+        ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
         assertEquals(1, contextDFD.getContexts().size(), "Exactly one context should be created");
 
         Context firstContext = contextDFD.getContexts().getFirst();
@@ -143,7 +121,8 @@ public class DFDAddContextTest {
         assertEquals(1, firstContext.getContextTypes().size());
         ContextType zone = firstContext.getContextTypes().getFirst();
         assertEquals("Zone", zone.getName());
-        assertEquals(14, firstContext.getContextDefinitions().size(), "Each node should get its own context application");
+        assertEquals(14, firstContext.getContextDefinitions().size(),
+                "Each of the 14 Hospital nodes should have one Zone label and get its own context application");
         assertEquals(2, firstContext.getContextBindings().size(), "Nodes with the same label should share one binding");
         assertTrue(firstContext.getContextRequirements().isEmpty());
 
