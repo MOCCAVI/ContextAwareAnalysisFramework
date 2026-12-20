@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static org.contextawareframework.transformation.tests.TransformationAssertions.assertLabelsRemoved;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -29,22 +28,22 @@ public class ContextAnalysisEquivalenceTest {
     @ParameterizedTest
     @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
     public void testTuhhContextAnalysisKeepsVertexCharacteristics(String modelName) {
-        assertContextAnalysisKeepsVertexCharacteristics(TestModels.loadTuhhModel(modelName));
+        ContextAnalysisEquivalenceTest.assertContextAnalysisKeepsVertexCharacteristics(TestModels.loadTuhhModel(modelName));
     }
 
     // Transforms a model into a context DFD and checks that the context-aware analysis of the context DFD sees the same vertex characteristics as the analysis of the original model.
     private static void assertContextAnalysisKeepsVertexCharacteristics(DataFlowDiagramAndDictionary model) {
         // analyze the original model first, because the transformation removes the labels in place
-        Map<String, Set<String>> originalCharacteristics = vertexCharacteristicsByNodeId(TestModels.analyze(model));
+        Map<String, Set<String>> originalCharacteristics = ContextAnalysisEquivalenceTest.vertexCharacteristicsByNodeId(TestModels.analyze(model));
 
         // transform into a context DFD
         ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
-        assertLabelsRemoved(contextDFD);
+        TransformationAssertions.assertLabelsRemoved(contextDFD);
 
         // the context-aware analysis must see the same vertex characteristics as the original analysis
         FlowGraphCollection contextFlowGraphs =
                 TestModels.analyzeWithContext(contextDFD, contextDFD.getContexts().getFirst());
-        assertEquals(originalCharacteristics, vertexCharacteristicsByNodeId(contextFlowGraphs));
+        assertEquals(originalCharacteristics, ContextAnalysisEquivalenceTest.vertexCharacteristicsByNodeId(contextFlowGraphs));
     }
 
     // Collects for each node in the evaluated flow graphs its vertex characteristics, written as Type.Value

@@ -25,8 +25,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static org.contextawareframework.transformation.tests.TransformationAssertions.assertExpectedViolations;
-import static org.contextawareframework.transformation.tests.TransformationAssertions.assertLabelsRemoved;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -84,12 +82,12 @@ public class DFDAddContextTest {
         assertTrue(firstContext.getContextRequirements().isEmpty());
 
         // each context value must be bound to the node that had the label, independent of the order
-        assertEquals(Map.of("EU", Set.of("User"), "nonEU", Set.of("Database")), nodeNamesByValue(location));
+        assertEquals(Map.of("EU", Set.of("User"), "nonEU", Set.of("Database")), DFDAddContextTest.nodeNamesByValue(location));
 
-        assertLabelsRemoved(contextDFD);
+        TransformationAssertions.assertLabelsRemoved(contextDFD);
 
         // data labeled Sensitivity = Personal must never reach a node with Location = nonEU
-        assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+        DFDAddContextTest.assertContextCausesExpectedViolations(example, contextDFD, firstContext);
     }
 
     // Collects for each value of a context type the names of the nodes bound to it
@@ -131,12 +129,12 @@ public class DFDAddContextTest {
                 .map(Node::getEntityName)
                 .filter(name -> !name.equals("Attacker"))
                 .collect(Collectors.toSet());
-        assertEquals(Map.of("Trust", trustedNodes, "Attack", Set.of("Attacker")), nodeNamesByValue(zone));
+        assertEquals(Map.of("Trust", trustedNodes, "Attack", Set.of("Attacker")), DFDAddContextTest.nodeNamesByValue(zone));
 
-        assertLabelsRemoved(contextDFD);
+        TransformationAssertions.assertLabelsRemoved(contextDFD);
 
         // data labeled Level = High must never reach a node with Zone = Attack
-        assertContextCausesExpectedViolations(example, contextDFD, firstContext);
+        DFDAddContextTest.assertContextCausesExpectedViolations(example, contextDFD, firstContext);
     }
 
     // Checks that the analysis of the transformed DFD finds exactly the expected violations of the example model, and that these violations disappear when the analysis runs with an empty context
@@ -146,7 +144,7 @@ public class DFDAddContextTest {
         // analyze the transformed DFD which should find the expected violations with the constraint
         List<DSLResult> violations = constraint.findViolations(TestModels.analyzeWithContext(contextDFD, context));
         assertFalse(violations.isEmpty());
-        assertExpectedViolations(example, violations);
+        TransformationAssertions.assertExpectedViolations(example, violations);
 
         // without the context the nodes have no labels, so the violations must disappear
         Context emptyContext = ContextFactory.eINSTANCE.createContext();

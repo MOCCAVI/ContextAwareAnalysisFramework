@@ -20,7 +20,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.contextawareframework.transformation.tests.TransformationAssertions.assertExpectedViolations;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -48,7 +47,7 @@ public class SaveTest {
 
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
         Context context = loaded.getContexts().getFirst();
-        assertExpectedViolations(example, constraint.findViolations(TestModels.analyzeWithContext(loaded, context)));
+        TransformationAssertions.assertExpectedViolations(example, constraint.findViolations(TestModels.analyzeWithContext(loaded, context)));
     }
 
     /**

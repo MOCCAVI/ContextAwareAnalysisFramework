@@ -29,13 +29,13 @@ public class DFDSaveContext {
     private static final String CONTEXT_EXTENSION = ".context";
 
     /** File name of the data flow diagram written by {@link #save(ContextDataFlowDiagramUtil, URI)}. */
-    public static final String DATA_FLOW_DIAGRAM_FILE = DEFAULT_NAME + DATA_FLOW_DIAGRAM_EXTENSION;
+    public static final String DATA_FLOW_DIAGRAM_FILE = DFDSaveContext.DEFAULT_NAME + DFDSaveContext.DATA_FLOW_DIAGRAM_EXTENSION;
 
     /** File name of the data dictionary written by {@link #save(ContextDataFlowDiagramUtil, URI)}. */
-    public static final String DATA_DICTIONARY_FILE = DEFAULT_NAME + DATA_DICTIONARY_EXTENSION;
+    public static final String DATA_DICTIONARY_FILE = DFDSaveContext.DEFAULT_NAME + DFDSaveContext.DATA_DICTIONARY_EXTENSION;
 
     /** File name of the first context written by {@link #save(ContextDataFlowDiagramUtil, URI)}. */
-    public static final String CONTEXT_FILE = DEFAULT_NAME + CONTEXT_EXTENSION;
+    public static final String CONTEXT_FILE = DFDSaveContext.DEFAULT_NAME + DFDSaveContext.CONTEXT_EXTENSION;
 
     /**
      * Saves a context DFD into a folder, with the files named {@value #DEFAULT_NAME}: the data flow diagram as
@@ -48,7 +48,7 @@ public class DFDSaveContext {
      * @see #save(ContextDataFlowDiagramUtil, URI, String)
      */
     public void save(ContextDataFlowDiagramUtil contextDFD, URI folder) throws IOException {
-        save(contextDFD, folder, DEFAULT_NAME);
+        save(contextDFD, folder, DFDSaveContext.DEFAULT_NAME);
     }
 
     /**
@@ -85,7 +85,7 @@ public class DFDSaveContext {
         List<Context> contexts = contextDFD.getContexts();
         for (int i = 0; i < contexts.size(); i++) {
             String contextName = i == 0 ? name : name + "-" + i;
-            Resource resource = moveToFile(contexts.get(i), folder.appendSegment(contextName + CONTEXT_EXTENSION),
+            Resource resource = moveToFile(contexts.get(i), folder.appendSegment(contextName + DFDSaveContext.CONTEXT_EXTENSION),
                     resourceSet);
             resource.save(Map.of(XMLResource.OPTION_ENCODING, "UTF-8"));
         }

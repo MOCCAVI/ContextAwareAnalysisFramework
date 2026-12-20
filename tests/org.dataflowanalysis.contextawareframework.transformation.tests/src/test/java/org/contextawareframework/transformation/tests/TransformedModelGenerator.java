@@ -15,7 +15,7 @@ import java.util.List;
 public final class TransformedModelGenerator {
     // relative to the tests module
     private static final Path TEST_MODELS_PROJECT = Path.of("../org.dataflowanalysis.contextawareframework.transformation.testmodels");
-    private static final Path MODELS_FOLDER = TEST_MODELS_PROJECT.resolve("src/main/resources/models");
+    private static final Path MODELS_FOLDER = TransformedModelGenerator.TEST_MODELS_PROJECT.resolve("src/main/resources/models");
 
 
     private TransformedModelGenerator() {
@@ -29,14 +29,14 @@ public final class TransformedModelGenerator {
      */
     public static void main(String[] args) throws IOException {
         // check if test model project exists
-        if (!Files.isDirectory(TEST_MODELS_PROJECT)) {
-            throw new IllegalStateException("Test models project not found at " + TEST_MODELS_PROJECT.toAbsolutePath()
+        if (!Files.isDirectory(TransformedModelGenerator.TEST_MODELS_PROJECT)) {
+            throw new IllegalStateException("Test models project not found at " + TransformedModelGenerator.TEST_MODELS_PROJECT.toAbsolutePath()
                     + ", run the generator from the tests module");
         }
 
         List<DFDExampleModelResult> examples = TestModels.examplesWithExpectedViolations().toList();
         for (DFDExampleModelResult example : examples) {
-            Path folder = MODELS_FOLDER.resolve(example.getModelName());
+            Path folder = TransformedModelGenerator.MODELS_FOLDER.resolve(example.getModelName());
             Files.createDirectories(folder);
 
             TestModels.save(TestModels.transform(TestModels.loadExampleModel(example)), folder);

@@ -16,8 +16,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static org.contextawareframework.transformation.tests.TransformationAssertions.assertExpectedViolations;
-import static org.contextawareframework.transformation.tests.TransformationAssertions.assertLabelsRemoved;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -48,7 +46,7 @@ public class RoundTripTest {
 
         // the restored DFD must give the same violations as the original one
         AnalysisConstraint constraint = example.getDSLConstraints().getFirst();
-        assertExpectedViolations(example, constraint.findViolations(TestModels.analyze(restored)));
+        TransformationAssertions.assertExpectedViolations(example, constraint.findViolations(TestModels.analyze(restored)));
     }
 
     /**
@@ -65,18 +63,18 @@ public class RoundTripTest {
     // Transforms a model into a context DFD and back, and checks that every node has exactly its original labels again
     private DataFlowDiagramAndDictionary assertRoundTripRestoresLabels(DataFlowDiagramAndDictionary model) {
         // remember the original labels, because the transformation removes them in place
-        Map<String, Set<String>> originalLabels = labelIdsByNodeId(model.dataFlowDiagram());
+        Map<String, Set<String>> originalLabels = RoundTripTest.labelIdsByNodeId(model.dataFlowDiagram());
 
         // transform into a context DFD
         ContextDataFlowDiagramUtil contextDFD = TestModels.transform(model);
-        assertLabelsRemoved(contextDFD);
+        TransformationAssertions.assertLabelsRemoved(contextDFD);
 
         // transform back into a DFD with labels
         DataFlowDiagramAndDictionary restored = removeContext.retransformToOriginalDFD(contextDFD);
         assertSame(model, restored, "The given model should be restored, not a copy");
 
         // every node must have exactly its original labels again
-        assertEquals(originalLabels, labelIdsByNodeId(restored.dataFlowDiagram()));
+        assertEquals(originalLabels, RoundTripTest.labelIdsByNodeId(restored.dataFlowDiagram()));
         return restored;
     }
 

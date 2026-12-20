@@ -77,7 +77,7 @@ public final class TestModels {
      * @return the loaded model
      */
     public static DataFlowDiagramAndDictionary loadExampleModel(DFDExampleModelResult example) {
-        return loadModel(example.getDataFlowDiagram(), example.getDataDictionary());
+        return TestModels.loadModel(example.getDataFlowDiagram(), example.getDataDictionary());
     }
 
     /**
@@ -89,8 +89,8 @@ public final class TestModels {
     public static DataFlowDiagramAndDictionary loadTuhhModel(String modelName) {
         // e.g. sqshq_18 lies in TUHH-Models/sqshq/
         String repository = modelName.substring(0, modelName.lastIndexOf('_'));
-        String path = TUHH_LOCATION + "/" + repository + "/" + modelName;
-        return loadModel(path + ".dataflowdiagram", path + ".datadictionary");
+        String path = TestModels.TUHH_LOCATION + "/" + repository + "/" + modelName;
+        return TestModels.loadModel(path + ".dataflowdiagram", path + ".datadictionary");
     }
 
     /**
@@ -123,10 +123,10 @@ public final class TestModels {
      */
     public static ContextDataFlowDiagramUtil loadSavedModel(Path folder) {
         URI folderUri = URI.createFileURI(folder.toAbsolutePath().normalize().toString());
-        return loadContextModel(new URIContextAwareResourceProvider(
+        return TestModels.loadContextModel(new URIContextAwareResourceProvider(
                 folderUri.appendSegment(DFDSaveContext.DATA_FLOW_DIAGRAM_FILE),
                 folderUri.appendSegment(DFDSaveContext.DATA_DICTIONARY_FILE),
-                folderUri.appendSegment(DFDSaveContext.CONTEXT_FILE)), EXAMPLE_MODELS_PROJECT, Activator.class);
+                folderUri.appendSegment(DFDSaveContext.CONTEXT_FILE)), TestModels.EXAMPLE_MODELS_PROJECT, Activator.class);
     }
 
     /**
@@ -136,13 +136,13 @@ public final class TestModels {
      * @return the loaded model with its context
      */
     public static ContextDataFlowDiagramUtil loadTransformedModel(DFDExampleModelResult example) {
-        return loadContextModel(new URIContextAwareResourceProvider(
-                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDSaveContext.DATA_FLOW_DIAGRAM_FILE),
-                        TRANSFORMED_MODELS_PROJECT),
-                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDSaveContext.DATA_DICTIONARY_FILE),
-                        TRANSFORMED_MODELS_PROJECT),
-                ResourceUtils.createRelativePluginURI(transformedModelPath(example, DFDSaveContext.CONTEXT_FILE),
-                        TRANSFORMED_MODELS_PROJECT)), TRANSFORMED_MODELS_PROJECT, TRANSFORMED_MODELS_ACTIVATOR);
+        return TestModels.loadContextModel(new URIContextAwareResourceProvider(
+                ResourceUtils.createRelativePluginURI(TestModels.transformedModelPath(example, DFDSaveContext.DATA_FLOW_DIAGRAM_FILE),
+                        TestModels.TRANSFORMED_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(TestModels.transformedModelPath(example, DFDSaveContext.DATA_DICTIONARY_FILE),
+                        TestModels.TRANSFORMED_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(TestModels.transformedModelPath(example, DFDSaveContext.CONTEXT_FILE),
+                        TestModels.TRANSFORMED_MODELS_PROJECT)), TestModels.TRANSFORMED_MODELS_PROJECT, TestModels.TRANSFORMED_MODELS_ACTIVATOR);
     }
 
     /**
@@ -154,11 +154,11 @@ public final class TestModels {
      */
     public static FlowGraphCollection analyzeTransformedModel(DFDExampleModelResult example) {
         ContextAwareDataFlowAnalysis analysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(TRANSFORMED_MODELS_PROJECT)
-                .usePluginActivator(TRANSFORMED_MODELS_ACTIVATOR)
-                .useDataFlowDiagram(transformedModelPath(example, DFDSaveContext.DATA_FLOW_DIAGRAM_FILE))
-                .useDataDictionary(transformedModelPath(example, DFDSaveContext.DATA_DICTIONARY_FILE))
-                .useContext(transformedModelPath(example, DFDSaveContext.CONTEXT_FILE))
+                .modelProjectName(TestModels.TRANSFORMED_MODELS_PROJECT)
+                .usePluginActivator(TestModels.TRANSFORMED_MODELS_ACTIVATOR)
+                .useDataFlowDiagram(TestModels.transformedModelPath(example, DFDSaveContext.DATA_FLOW_DIAGRAM_FILE))
+                .useDataDictionary(TestModels.transformedModelPath(example, DFDSaveContext.DATA_DICTIONARY_FILE))
+                .useContext(TestModels.transformedModelPath(example, DFDSaveContext.CONTEXT_FILE))
                 .build();
 
         analysis.initializeAnalysis();
@@ -175,7 +175,7 @@ public final class TestModels {
      * @return the evaluated flow graphs
      */
     public static FlowGraphCollection analyze(DataFlowDiagramAndDictionary model) {
-        DFDConfidentialityAnalysis analysis = buildAnalysis(new DFDModelResourceProvider(model.dataDictionary(), model.dataFlowDiagram()));
+        DFDConfidentialityAnalysis analysis = TestModels.buildAnalysis(new DFDModelResourceProvider(model.dataDictionary(), model.dataFlowDiagram()));
 
         analysis.initializeAnalysis();
 
@@ -192,7 +192,7 @@ public final class TestModels {
      * @return the evaluated flow graphs
      */
     public static FlowGraphCollection analyzeWithContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
-        FlowGraphCollection flowGraphs = initializeContextAnalysis(contextDFD, context).findFlowGraphs();
+        FlowGraphCollection flowGraphs = TestModels.initializeContextAnalysis(contextDFD, context).findFlowGraphs();
         flowGraphs.evaluate();
         return flowGraphs;
     }
@@ -207,7 +207,7 @@ public final class TestModels {
      * @return the evaluated flow graphs, one copy of each flow graph per combination of explored context values
      */
     public static FlowGraphCollection analyzeExploringContext(ContextDataFlowDiagramUtil contextDFD, Context context) {
-        ContextAwareFlowGraphCollection flowGraphs = initializeContextAnalysis(contextDFD, context).findFlowGraphs()
+        ContextAwareFlowGraphCollection flowGraphs = TestModels.initializeContextAnalysis(contextDFD, context).findFlowGraphs()
                 .exploreContext();
         flowGraphs.evaluate();
         return flowGraphs;
@@ -219,7 +219,7 @@ public final class TestModels {
         var contextProvider = new ContextAwareModelResourceProvider(contextDFD.getModel(), context);
 
         ContextAwareDataFlowAnalysis contextAnalysis = new ContextAwareDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(EXAMPLE_MODELS_PROJECT)
+                .modelProjectName(TestModels.EXAMPLE_MODELS_PROJECT)
                 .usePluginActivator(Activator.class)
                 .useCustomResourceProvider(contextProvider)
                 .build();
@@ -232,17 +232,17 @@ public final class TestModels {
     private static DataFlowDiagramAndDictionary loadModel(String dataFlowDiagram, String dataDictionary) {
         // create own provider
         var provider = new DFDURIResourceProvider(
-                ResourceUtils.createRelativePluginURI(dataFlowDiagram, EXAMPLE_MODELS_PROJECT),
-                ResourceUtils.createRelativePluginURI(dataDictionary, EXAMPLE_MODELS_PROJECT));
+                ResourceUtils.createRelativePluginURI(dataFlowDiagram, TestModels.EXAMPLE_MODELS_PROJECT),
+                ResourceUtils.createRelativePluginURI(dataDictionary, TestModels.EXAMPLE_MODELS_PROJECT));
 
         // load the model data using the custom provider
-        buildAnalysis(provider).initializeAnalysis();
+        TestModels.buildAnalysis(provider).initializeAnalysis();
         return new DataFlowDiagramAndDictionary(provider.getDataFlowDiagram(), provider.getDataDictionary());
     }
 
     // Returns the path of a file of the saved transformed model of an example model, e.g. models/OnlineShop/diagram.context
     private static String transformedModelPath(DFDExampleModelResult example, String fileName) {
-        return TRANSFORMED_MODELS_LOCATION + "/" + example.getModelName() + "/" + fileName;
+        return TestModels.TRANSFORMED_MODELS_LOCATION + "/" + example.getModelName() + "/" + fileName;
     }
 
 
@@ -262,7 +262,7 @@ public final class TestModels {
     // Builds the normal DFD analysis for the example models project
     private static DFDConfidentialityAnalysis buildAnalysis(DFDResourceProvider provider) {
         return new DFDDataFlowAnalysisBuilder().standalone()
-                .modelProjectName(EXAMPLE_MODELS_PROJECT)
+                .modelProjectName(TestModels.EXAMPLE_MODELS_PROJECT)
                 .usePluginActivator(Activator.class)
                 .useCustomResourceProvider(provider)
                 .build();
