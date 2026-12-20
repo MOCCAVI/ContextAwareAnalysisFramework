@@ -5,7 +5,6 @@ import org.dataflowanalysis.analysis.core.FlowGraphCollection;
 import org.dataflowanalysis.analysis.dfd.core.DFDVertex;
 import org.dataflowanalysis.contextawareframework.transformation.ContextDataFlowDiagramUtil;
 import org.dataflowanalysis.converter.dfd2web.DataFlowDiagramAndDictionary;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -27,7 +26,6 @@ public class ContextAnalysisEquivalenceTest {
      *
      * @param modelName the TUHH variant, e.g. {@code sqshq_18}
      */
-    @Disabled("Needs a fix in ContextAwareVertex: only the sink of a flow graph gets its context characteristics")
     @ParameterizedTest
     @MethodSource("org.contextawareframework.transformation.tests.TestModels#tuhhModels")
     public void testTuhhContextAnalysisKeepsVertexCharacteristics(String modelName) {
