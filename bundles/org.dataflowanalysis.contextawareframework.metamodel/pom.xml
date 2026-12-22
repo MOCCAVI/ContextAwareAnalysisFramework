@@ -29,11 +29,11 @@
 		</dependency>
 		<dependency>
 			<groupId>${dfa.groupId}</groupId>
-			<artifactId>dfd.dataflowdiagram</artifactId>
+			<artifactId>org.dataflowanalysis.dfd.dataflowdiagram</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>${dfa.groupId}</groupId>
-			<artifactId>dfd.datadictionary</artifactId>
+			<artifactId>org.dataflowanalysis.dfd.datadictionary</artifactId>
 		</dependency>
 	</dependencies>
 

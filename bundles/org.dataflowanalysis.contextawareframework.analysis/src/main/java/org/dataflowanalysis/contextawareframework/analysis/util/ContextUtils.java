@@ -17,6 +17,7 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextAppli
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextBindingPredicate;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
+import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDBehaviorContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDFlowContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
@@ -63,6 +64,7 @@ public class ContextUtils {
                             .equals(flowContextApplication.getSourcePin()))
                     .anyMatch(it -> it.getDestinationPin()
                             .equals(flowContextApplication.getDestinationPin()));
+            case DFDBehaviorContextApplication behaviorContextApplication -> vertex.getReferencedElement().equals(behaviorContextApplication.getNode());
             case null, default -> throw new UnsupportedOperationException("Unknown context application");
         };
     }
