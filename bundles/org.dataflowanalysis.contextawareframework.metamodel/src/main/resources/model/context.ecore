@@ -48,14 +48,22 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="pin" lowerBound="1" eType="ecore:EClass ../../../../../org.dataflowanalysis.dfd.datadictionary/model/datadictionary.ecore#//Pin"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="DFDFlowContextApplication" eSuperTypes="#//ContextApplication">
-    <eStructuralFeatures xsi:type="ecore:EReference" name="sourcePin" lowerBound="1"
+    <eStructuralFeatures xsi:type="ecore:EReference" name="requiredContext" eType="#//ContextValue"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="replacingDestination" lowerBound="1"
         eType="ecore:EClass ../../../../../org.dataflowanalysis.dfd.datadictionary/model/datadictionary.ecore#//Pin"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="destinationPin" lowerBound="1"
-        eType="ecore:EClass ../../../../../org.dataflowanalysis.dfd.datadictionary/model/datadictionary.ecore#//Pin"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="targetFlow" lowerBound="1"
+        eType="ecore:EClass ../../../../../org.dataflowanalysis.dfd.dataflowdiagram/model/dataflowdiagram.ecore#//Flow"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="replacingDestinationNode"
+        lowerBound="1" eType="ecore:EClass ../../../../../org.dataflowanalysis.dfd.dataflowdiagram/model/dataflowdiagram.ecore#//Node"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DFDBehaviorContextApplication" eSuperTypes="#//ContextApplication">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="requiredContext" eType="#//ContextValue"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="node" eType="ecore:EClass ../../../../../org.dataflowanalysis.dfd.dataflowdiagram/model/dataflowdiagram.ecore#//Node"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="replacingBehavior" eType="ecore:EClass ../../../../../org.dataflowanalysis.dfd.datadictionary/model/datadictionary.ecore#//Behavior"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="AndContextBindingPredicate" eSuperTypes="#//ContextBindingPredicate">
     <eStructuralFeatures xsi:type="ecore:EReference" name="contextBindingPredicates"
-        lowerBound="2" upperBound="-1" eType="#//ContextBindingPredicate"/>
+        lowerBound="2" upperBound="-1" eType="#//ContextBindingPredicate" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="NodeNameContextBindingPredicate" eSuperTypes="#//ContextBindingPredicate">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

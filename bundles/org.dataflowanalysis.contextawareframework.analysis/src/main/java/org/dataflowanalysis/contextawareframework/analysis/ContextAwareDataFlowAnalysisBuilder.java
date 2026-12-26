@@ -120,7 +120,6 @@ public class ContextAwareDataFlowAnalysisBuilder extends DFDDataFlowAnalysisBuil
      */
     @Override
     protected void validate() {
-        super.validate();
         if (this.customResourceProvider.isEmpty()
                 && (this.dataDictionaryPath == null || this.dataDictionaryPath.isEmpty())) {
             logger.error("A data dictionary is required to run the data flow analysis",

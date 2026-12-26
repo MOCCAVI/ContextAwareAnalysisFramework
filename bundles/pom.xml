@@ -16,5 +16,7 @@
 		<module>org.dataflowanalysis.contextawareframework.metamodel.edit</module>
 		<module>org.dataflowanalysis.contextawareframework.metamodel.editor</module>
 		<module>org.dataflowanalysis.contextawareframework.analysis</module>
+		<module>org.dataflowanalysis.contextawareframework.abuani2context</module>
+		<module>org.dataflowanalysis.contextawareframework.colja2context</module>
 	</modules>
 </project>

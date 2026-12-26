@@ -52,8 +52,15 @@
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDDataContextApplication/pin"/>
     </genClasses>
     <genClasses ecoreClass="context.ecore#//DFDFlowContextApplication">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDFlowContextApplication/node"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDFlowContextApplication/sourcePin"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDFlowContextApplication/destinationPin"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDFlowContextApplication/requiredContext"/>
+    </genClasses>
+    <genClasses ecoreClass="context.ecore#//DFDBehaviorContextApplication">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDBehaviorContextApplication/requiredContext"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDBehaviorContextApplication/node"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//DFDBehaviorContextApplication/replacingBehavior"/>
     </genClasses>
     <genClasses ecoreClass="context.ecore#//AndContextBindingPredicate">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference context.ecore#//AndContextBindingPredicate/contextBindingPredicates"/>
