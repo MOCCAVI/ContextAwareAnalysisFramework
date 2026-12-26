@@ -57,13 +57,13 @@ public class ContextUtils {
             case DFDFlowContextApplication flowContextApplication -> vertex.getReferencedElement()
                     .getBehavior()
                     .getOutPin()
-                    .contains(flowContextApplication.getSourcePin()) && resourceProvider.getDataFlowDiagram()
+                    .contains(flowContextApplication.getTargetFlow().getSourcePin()) && resourceProvider.getDataFlowDiagram()
                     .getFlows()
                     .parallelStream()
                     .filter(it -> it.getSourcePin()
-                            .equals(flowContextApplication.getSourcePin()))
+                            .equals(flowContextApplication.getTargetFlow().getSourcePin()))
                     .anyMatch(it -> it.getDestinationPin()
-                            .equals(flowContextApplication.getDestinationPin()));
+                            .equals(flowContextApplication.getTargetFlow().getDestinationPin()));
             case DFDBehaviorContextApplication behaviorContextApplication -> vertex.getReferencedElement().equals(behaviorContextApplication.getNode());
             case null, default -> throw new UnsupportedOperationException("Unknown context application");
         };

@@ -18,6 +18,7 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataConte
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDFlowContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
 import org.dataflowanalysis.dfd.datadictionary.Pin;
+import org.dataflowanalysis.dfd.dataflowdiagram.Flow;
 import org.dataflowanalysis.dfd.dataflowdiagram.Node;
 import org.dataflowanalysis.dfd.dataflowdiagram.dataflowdiagramFactory;
 import org.junit.jupiter.api.BeforeEach;
@@ -83,6 +84,18 @@ public class ContextUtilsTest {
                 .orElseThrow();
     }
 
+    private Flow findFlow(Pin sourcePin, Pin destinationPin) {
+        return resourceProvider.getDataFlowDiagram()
+                .getFlows()
+                .stream()
+                .filter(flow -> flow.getSourcePin()
+                        .equals(sourcePin)
+                        && flow.getDestinationPin()
+                                .equals(destinationPin))
+                .findFirst()
+                .orElseThrow();
+    }
+
     private boolean isApplicableToAnyFlowGraph(ContextApplication contextApplication) {
         return flowGraphs.stream()
                 .anyMatch(flowGraph -> contextUtils.isApplicable(contextApplication, flowGraph));
@@ -133,8 +146,7 @@ public class ContextUtilsTest {
     public void flowContextApplicationIsApplicableToExistingFlow() {
         DFDFlowContextApplication contextApplication = ContextFactory.eINSTANCE.createDFDFlowContextApplication();
         contextApplication.setContextType(contextType);
-        contextApplication.setSourcePin(findOutPin("Database", "Database_out_items"));
-        contextApplication.setDestinationPin(findInPin("display", "display_in_items"));
+        contextApplication.setTargetFlow(findFlow(findOutPin("Database", "Database_out_items"), findInPin("display", "display_in_items")));
 
         assertTrue(isApplicableToAnyFlowGraph(contextApplication));
     }
@@ -143,8 +155,10 @@ public class ContextUtilsTest {
     public void flowContextApplicationIsNotApplicableToNonExistentFlow() {
         DFDFlowContextApplication contextApplication = ContextFactory.eINSTANCE.createDFDFlowContextApplication();
         contextApplication.setContextType(contextType);
-        contextApplication.setSourcePin(findOutPin("Database", "Database_out_items"));
-        contextApplication.setDestinationPin(findInPin("Database", "Database_in"));
+        Flow nonExistentFlow = dataflowdiagramFactory.eINSTANCE.createFlow();
+        nonExistentFlow.setSourcePin(findOutPin("Database", "Database_out_items"));
+        nonExistentFlow.setDestinationPin(findInPin("Database", "Database_in"));
+        contextApplication.setTargetFlow(nonExistentFlow);
 
         assertFalse(isApplicableToAnyFlowGraph(contextApplication));
     }

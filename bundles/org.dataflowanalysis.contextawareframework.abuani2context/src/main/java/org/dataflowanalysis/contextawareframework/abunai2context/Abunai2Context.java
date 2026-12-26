@@ -257,7 +257,7 @@ public class Abunai2Context {
             DFDConnectorUncertaintyScenario scenario = scenarios.get(i);
             ContextValue scenarioValue = createExploredContextValue(context, contextType, getEntityName(scenario.getTargetNode()));
             if (flow.getSourcePin() != null && scenario.getTargetPin() != null) {
-                createFlowContextApplication(context, sourceNode, flow.getSourcePin(), scenario.getTargetPin(), scenarioValue, contextType);
+                createFlowContextApplication(context, flow, scenario.getTargetNode() , scenario.getTargetPin(), scenarioValue, contextType);
             }
             assignmentsAreReplaced |= !sameAssignments(currentAssignments, scenario.getTargetAssignments());
         }
@@ -339,7 +339,7 @@ public class Abunai2Context {
         for (DFDInterfaceUncertaintyScenario scenario : scenarios) {
             ContextValue scenarioValue = createExploredContextValue(context, contextType, getEntityName(scenario.getTargetNode()));
             if (flow.getSourcePin() != null && scenario.getTargetInPin() != null) {
-                createFlowContextApplication(context, sourceNode, flow.getSourcePin(), scenario.getTargetInPin(), scenarioValue, contextType);
+                createFlowContextApplication(context, flow, scenario.getTargetNode(), scenario.getTargetInPin(), scenarioValue, contextType);
             }
         }
     }
@@ -403,11 +403,11 @@ public class Abunai2Context {
                 .allMatch(assignment -> identifiers.contains(EcoreUtil.getID(assignment)));
     }
 
-    private void createFlowContextApplication(Context context, Node sourceNode, Pin sourcePin, Pin destinationPin, ContextValue requiredContext, ContextType contextType) {
+    private void createFlowContextApplication(Context context, Flow targetFlow, Node replacingDestinationNode, Pin replacingDestination, ContextValue requiredContext, ContextType contextType) {
         DFDFlowContextApplication contextApplication = ContextFactory.eINSTANCE.createDFDFlowContextApplication();
-        contextApplication.setNode(sourceNode);
-        contextApplication.setSourcePin(sourcePin);
-        contextApplication.setDestinationPin(destinationPin);
+        contextApplication.setTargetFlow(targetFlow);
+        contextApplication.setReplacingDestinationNode(replacingDestinationNode);
+        contextApplication.setReplacingDestination(replacingDestination);
         contextApplication.setRequiredContext(requiredContext);
         contextApplication.setContextType(contextType);
         context.getContextDefinitions().add(contextApplication);

@@ -18,6 +18,7 @@ import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextAppli
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextType;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.ContextValue;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDDataContextApplication;
+import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDFlowContextApplication;
 import org.dataflowanalysis.contextawareframework.metamodel.Context.DFDNodeContextApplication;
 
 public class VertexContext {
@@ -35,11 +36,27 @@ public class VertexContext {
         this.exploredContext = new HashMap<>();
     }
 
+    public VertexContext(VertexContext vertexContext) {
+        this.resourceProvider = vertexContext.resourceProvider;
+        this.appliedContext = new ArrayList<>(vertexContext.appliedContext);
+        this.contextUtils = vertexContext.contextUtils;
+        this.exploredContext = new HashMap<>(vertexContext.exploredContext);
+    }
+
     public VertexContext(ContextAwareResourceProvider resourceProvider, List<ContextApplication> appliedContext, Map<ContextType, List<ContextValue>> exploredContext) {
         this.resourceProvider = resourceProvider;
         this.appliedContext = appliedContext;
         this.contextUtils = new ContextUtils(resourceProvider);
         this.exploredContext = exploredContext;
+    }
+
+    public boolean hasFlowContextApplication(ContextAwareVertex vertex) {
+        return this.appliedContext.stream()
+                .filter(DFDFlowContextApplication.class::isInstance)
+                .map(DFDFlowContextApplication.class::cast)
+                .filter(it -> vertex.getReferencedElement().getBehavior().getOutPin().contains(it.getTargetFlow().getSourcePin()))
+                .filter(it -> vertex.getPinFlowMap().get(it.getTargetFlow().getSourcePin()).getDestinationPin().equals(it.getTargetFlow().getDestinationPin()))
+                .anyMatch(it -> this.exploredContext.getOrDefault(it.getContextType(), List.of()).contains(it.getRequiredContext()));
     }
 
     public List<ContextAwareVertex> computeAlternatives(ContextAwareVertex vertex) {

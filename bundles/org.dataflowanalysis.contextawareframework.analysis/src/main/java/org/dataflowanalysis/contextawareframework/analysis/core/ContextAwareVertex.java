@@ -25,6 +25,10 @@ public class ContextAwareVertex extends DFDVertex {
         return vertexContext.computeAlternatives(this);
     }
 
+    public boolean affectsFlow() {
+        return this.vertexContext.hasFlowContextApplication(this);
+    }
+
     @Override
     public void evaluateDataFlow() {
         if (!super.isEvaluated()) {
